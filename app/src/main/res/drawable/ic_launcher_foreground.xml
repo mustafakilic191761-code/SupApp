@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Adaptive Icon Güvenli Alan (26..82): Modern Beyaz Sporcu Shaker / Kalkan Silüeti -->
+    <!-- Shaker Kapak & Ağızlık -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M43,27 L65,27 C67.2,27 69,28.8 69,31 L69,34 L39,34 L39,31 C39,28.8 40.8,27 43,27 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,24 L60,24 C61.1,24 62,24.9 62,26 L62,27.5 L46,27.5 L46,26 C46,24.9 46.9,24 48,24 Z" />
+
+    <!-- Shaker Gövde / Atletik Kalkan -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,35.5 L71,35.5 C72.5,35.5 73.6,36.8 73.4,38.3 L68.8,74.2 C68.4,77.6 65.5,80.2 62,80.2 L46,80.2 C42.5,80.2 39.6,77.6 39.2,74.2 L34.6,38.3 C34.4,36.8 35.5,35.5 37,35.5 Z" />
+
+    <!-- Gövde İç Koyu Mavi Kalkan Çerçevesi (Yıldırımı Öne Çıkaran Kontrast) -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M41.5,41 L66.5,41 L63.5,70.5 C63.3,73.1 61.1,75 58.5,75 L49.5,75 C46.9,75 44.7,73.1 44.5,70.5 Z" />
+
+    <!-- Parlak Zümrüt Yeşili Dinamik Yıldırım (Ana Gövde) -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M56.5,44 L45.5,59 L53,59 L50.5,72 L62.5,56 L55,56 Z" />
+
+    <!-- Altın Vurgulu Yıldırım Parlaması -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M56.5,44 L51,55.5 L55.5,55.5 L50.5,72 L60.5,57 L54.5,57 Z" />
+</vector>

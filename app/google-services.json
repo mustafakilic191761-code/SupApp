@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "860584849997",
+    "project_id": "suppapp-8d6e8",
+    "storage_bucket": "suppapp-8d6e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:860584849997:android:3ade60bcdc06dbab306204",
+        "android_client_info": {
+          "package_name": "com.example.suppapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJ846PCQHDowI77s9j_EdTINC_Kp5LP-c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

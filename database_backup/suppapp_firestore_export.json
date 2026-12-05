@@ -1,0 +1,754 @@
+{
+  "metadata": {
+    "project_id": "suppapp-mobile-commerce",
+    "database": "(default)",
+    "export_format": "Firebase Cloud Firestore NoSQL JSON Export",
+    "course": "KOÜ Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği - TBL223 Mobil Uygulama Geliştirme",
+    "author": "Mustafa Kılıç",
+    "exported_at": "2026-11-19T02:25:00Z"
+  },
+  "__collections__": {
+    "users": {
+      "admin_mustafa_kilic": {
+        "uid": "admin_mustafa_kilic",
+        "name": "Mustafa Kılıç",
+        "email": "admin@suppapp.com",
+        "role": "admin",
+        "isActive": true,
+        "createdAt": 1731950000000
+      },
+      "user_mustafa_kilic": {
+        "uid": "user_mustafa_kilic",
+        "name": "Mustafa Kılıç",
+        "email": "mustafa@suppapp.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950100000
+      },
+      "user_burak_demir": {
+        "uid": "user_burak_demir",
+        "name": "Burak Demir",
+        "email": "burak.demir@gmail.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950200000
+      },
+      "user_zeynep_kaya": {
+        "uid": "user_zeynep_kaya",
+        "name": "Zeynep Kaya",
+        "email": "zeynep.kaya@hotmail.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950300000
+      },
+      "user_emre_sahin": {
+        "uid": "user_emre_sahin",
+        "name": "Emre Şahin",
+        "email": "emre.sahin@kocaeli.edu.tr",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950400000
+      },
+      "user_selin_arslan": {
+        "uid": "user_selin_arslan",
+        "name": "Selin Arslan",
+        "email": "selin.arslan@outlook.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950500000
+      },
+      "user_caner_celik": {
+        "uid": "user_caner_celik",
+        "name": "Caner Çelik",
+        "email": "caner.celik@gmail.com",
+        "role": "user",
+        "isActive": false,
+        "statusNote": "Kullanıcı talebiyle hesap donduruldu (Pasif)",
+        "createdAt": 1731950600000
+      },
+      "user_elif_yildiz": {
+        "uid": "user_elif_yildiz",
+        "name": "Elif Yıldız",
+        "email": "elif.yildiz@gmail.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950700000
+      },
+      "user_mert_ozkan": {
+        "uid": "user_mert_ozkan",
+        "name": "Mert Özkan",
+        "email": "mert.ozkan@yahoo.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950800000
+      },
+      "user_deniz_aydin": {
+        "uid": "user_deniz_aydin",
+        "name": "Deniz Aydın",
+        "email": "deniz.aydin@gmail.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731950900000
+      },
+      "user_hakan_polat": {
+        "uid": "user_hakan_polat",
+        "name": "Hakan Polat",
+        "email": "hakan.polat@gmail.com",
+        "role": "user",
+        "isActive": true,
+        "createdAt": 1731951000000
+      }
+    },
+    "products": {
+      "prod_1": {
+        "id": 1,
+        "name": "Proteinocean Whey Protein",
+        "brand": "Proteinocean",
+        "category": "Protein",
+        "tag": "En Çok Satan / B6 + Enzim",
+        "stock": 145,
+        "totalPrice": 1299.0,
+        "pricePerServing": 81.18,
+        "servings": 16,
+        "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/0edba9fb-0f94-428b-afa3-91114b6e0853/900/whey-protein-chocolate-5600-01.webp",
+        "description": "Servis Başına (1 Ölçek / 25g): 19g Yüksek Biyoyararlanımlı Whey Protein, 4.2g BCAA, 3.6g Glutamin Öncülleri ve B6 Vitamini + Sindirim Enzimi Karışımı İçerir.",
+        "nutritionFacts": "1 Porsiyon (25g / 1 Ölçek):\n• Enerji: 98 kcal\n• Protein: 19g\n• BCAA: 4.2g\n• Glutamin: 3.6g\n• Karbonhidrat: 1.8g\n• Yağ: 1.5g\n• B6 Vitamini: 1.4mg\n• DigeZyme® Enzim Kompleksi: 25mg",
+        "flavors": ["Çikolata", "Bisküvi", "Birthday Cake", "Salted Caramel", "Muz", "Cookie & Cream"],
+        "variants": [
+          {
+            "name": "400g (16 Servis - 81.18 TL / Servis)",
+            "price": 1299.0,
+            "pricePerServing": "81.18 TL / Servis",
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/87f9859d-a545-489a-bbb0-fbede66d3f79/900/whey-protein-chocolate-1500cc.webp"
+          },
+          {
+            "name": "1.6kg (64 Servis - 62.48 TL / Servis)",
+            "price": 3999.0,
+            "pricePerServing": "62.48 TL / Servis",
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/0edba9fb-0f94-428b-afa3-91114b6e0853/900/whey-protein-chocolate-5600-01.webp"
+          }
+        ]
+      },
+      "prod_2": {
+        "id": 2,
+        "name": "Optimum Nutrition Gold Standard 100% Whey",
+        "brand": "Optimum Nutrition",
+        "category": "Protein",
+        "tag": "Dünyanın #1 Numaralı Proteini / BCAA & Glutamin",
+        "stock": 80,
+        "totalPrice": 2599.0,
+        "pricePerServing": 86.63,
+        "servings": 30,
+        "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_gold_standard_whey_protein_tozu_2263_gr_117920.jpeg",
+        "description": "Dünyanın en çok tercih edilen izole ve konsantre whey protein karışımı. Her serviste 24g saf protein, 5.5g doğal BCAA ve 4g glutamin öncülleri sunar.",
+        "nutritionFacts": "1 Porsiyon (30.4g / 1 Ölçek):\n• Enerji: 120 kcal\n• Protein: 24g (Whey Protein İzolatı & Konsantresi)\n• BCAA: 5.5g\n• Glutamin & Glutamik Asit: 4g\n• Şeker: 1g\n• Yağ: 1.5g",
+        "flavors": ["Double Rich Chocolate", "Delicious Strawberry", "Banana Cream", "Cookies & Cream"],
+        "variants": [
+          {
+            "name": "908g (30 Servis - 86.63 TL / Servis)",
+            "price": 2599.0,
+            "pricePerServing": "86.63 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_gold_standard_whey_protein_tozu_900_gr_117722.jpeg"
+          },
+          {
+            "name": "2270g (74 Servis - 64.85 TL / Servis)",
+            "price": 4799.0,
+            "pricePerServing": "64.85 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_gold_standard_whey_protein_tozu_2263_gr_117920.jpeg"
+          }
+        ]
+      },
+      "prod_3": {
+        "id": 3,
+        "name": "Bigjoy Sports Big Whey Classic",
+        "brand": "Bigjoy Sports",
+        "category": "Protein",
+        "tag": "Enzim İlaveli / Yüksek Lezzet",
+        "stock": 95,
+        "totalPrice": 1797.0,
+        "pricePerServing": 59.90,
+        "servings": 30,
+        "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/big_joy_big_whey_classic_whey_protein_2376_gr_98026.jpeg",
+        "description": "Papaîn ve 프로테아제 sindirim enzimleriyle güçlendirilmiş, yüksek biyoyararlanımlı Türk sporcu besini.",
+        "nutritionFacts": "1 Porsiyon (33g / 1 Ölçek):\n• Enerji: 130 kcal\n• Protein: 24g\n• BCAA: 5.3g\n• Glutamin Öncülleri: 4.2g\n• Sindirim Enzimi: Papaîn & Proteaz",
+        "flavors": ["Çikolata", "Muz", "Hindistan Cevizi & Vanilya", "Fıstıklı Dondurma"],
+        "variants": [
+          {
+            "name": "915g (28 Servis - 64.18 TL / Servis)",
+            "price": 1797.0,
+            "pricePerServing": "64.18 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/big_joy_big_whey_classic_whey_protein_915_gr_97095.jpeg"
+          },
+          {
+            "name": "2376g (72 Servis - 47.18 TL / Servis)",
+            "price": 3397.0,
+            "pricePerServing": "47.18 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/big_joy_big_whey_classic_whey_protein_2376_gr_98026.jpeg"
+          }
+        ]
+      },
+      "prod_4": {
+        "id": 4,
+        "name": "Hardline Nutrition Whey 3 Matrix",
+        "brand": "Hardline Nutrition",
+        "category": "Protein",
+        "tag": "İzole + Hidrolize + Konsantre + Kreatin",
+        "stock": 110,
+        "totalPrice": 1949.0,
+        "pricePerServing": 64.97,
+        "servings": 30,
+        "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/hardline_whey_3_matrix_2300_gr_121807.jpeg",
+        "description": "3 farklı whey formu (İzole, Hidrolize, Konsantre) ve saf mikronize kreatin monohidrat içeren ileri seviye kas gelişim formülü.",
+        "nutritionFacts": "1 Porsiyon (30g / 1 Ölçek):\n• Enerji: 118 kcal\n• Protein: 24.3g\n• Kreatin Monohidrat: 2000mg\n• BCAA: 5.4g\n• B6 Vitamini: 1.4mg",
+        "flavors": ["Çikolata", "Çilek", "Muz", "Kurabiye", "Limonlu Kek"],
+        "variants": [
+          {
+            "name": "908g (30 Servis - 64.97 TL / Servis)",
+            "price": 1949.0,
+            "pricePerServing": "64.97 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/hardline_whey_3_matrix_908_gr_121803.jpeg"
+          },
+          {
+            "name": "2300g (76 Servis - 48.67 TL / Servis)",
+            "price": 3699.0,
+            "pricePerServing": "48.67 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/hardline_whey_3_matrix_2300_gr_121807.jpeg"
+          }
+        ]
+      },
+      "prod_5": {
+        "id": 5,
+        "name": "HIQ Nutrition High Pro+ Whey",
+        "brand": "HIQ Nutrition",
+        "category": "Protein",
+        "tag": "Alman Hammaddesi / DigeZyme Enzimli",
+        "stock": 75,
+        "totalPrice": 1899.0,
+        "pricePerServing": 63.30,
+        "servings": 30,
+        "imageUrl": "https://takehiq.com/cdn/shop/files/HIGHPRO2KG-CHOCOBANANA.jpg?v=1753014830&width=1000",
+        "description": "Üstün sindirim kolaylığı sağlayan DigeZyme enzim patentli ve gurme aromalara sahip premium whey protein.",
+        "nutritionFacts": "1 Porsiyon (30g / 1 Ölçek):\n• Enerji: 116 kcal\n• Protein: 23.5g\n• BCAA: 5.2g\n• DigeZyme® Multi-Enzim: 50mg",
+        "flavors": ["Double Milk Chocolate", "Choco Banana", "Almond Coconut", "Latte", "Strawberry"],
+        "variants": [
+          {
+            "name": "900g (30 Servis - 63.30 TL / Servis)",
+            "price": 1899.0,
+            "pricePerServing": "63.30 TL / Servis",
+            "imageUrl": "https://takehiq.com/cdn/shop/files/HIGHPRO900-ALMONDCOCONUT.jpg?v=1764673044&width=1000"
+          },
+          {
+            "name": "2000g (66 Servis - 49.98 TL / Servis)",
+            "price": 3299.0,
+            "pricePerServing": "49.98 TL / Servis",
+            "imageUrl": "https://takehiq.com/cdn/shop/files/HIGHPRO2KG-CHOCOBANANA.jpg?v=1753014830&width=1000"
+          }
+        ]
+      },
+      "prod_12": {
+        "id": 12,
+        "name": "Proteinocean Creatine Monohydrate",
+        "brand": "Proteinocean",
+        "category": "Kreatin",
+        "tag": "%100 Mikronize / 200 Mesh Saf Kreatin",
+        "stock": 210,
+        "totalPrice": 399.0,
+        "pricePerServing": 9.98,
+        "servings": 40,
+        "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/3675dcbb-2cba-49bf-9702-813f748907d7/1950/creatine-800cc-01.webp",
+        "description": "Yüksek yoğunluklu antrenmanlarda kas hücrelerinin ATP üretimini hızlandırarak patlayıcı güç, dayanıklılık ve hacim artışı sağlar.",
+        "nutritionFacts": "1 Porsiyon (3g / 1 Ölçek):\n• Mikronize Kreatin Monohidrat (200 Mesh): 3000mg\n• Enerji: 0 kcal\n• Şeker: 0g",
+        "flavors": ["Aromasız", "Raspberry Pineapple", "Çilek Muz", "Karpuz"],
+        "variants": [
+          {
+            "name": "120g (40 Servis - 9.98 TL / Servis)",
+            "price": 399.0,
+            "pricePerServing": "9.98 TL / Servis",
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/b679aa12-5521-406d-85f4-a086f6e73ceb/900/creatine-aromasz-120.webp"
+          },
+          {
+            "name": "300g (100 Servis - 7.49 TL / Servis)",
+            "price": 749.0,
+            "pricePerServing": "7.49 TL / Servis",
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/3675dcbb-2cba-49bf-9702-813f748907d7/1950/creatine-800cc-01.webp"
+          }
+        ]
+      },
+      "prod_15": {
+        "id": 15,
+        "name": "HIQ Nutrition Creatine Creapure®",
+        "brand": "HIQ Nutrition",
+        "category": "Kreatin",
+        "tag": "Alman Patentli Creapure® Hammadde",
+        "stock": 90,
+        "totalPrice": 899.0,
+        "pricePerServing": 17.98,
+        "servings": 50,
+        "imageUrl": "https://takehiq.com/cdn/shop/files/GORSEL-1_377a0dea-ca6e-4564-a6ff-9463cf2c6803.jpg?v=1781780498&width=1000",
+        "description": "Dünyanın en saf ve altın standart kabul edilen Alman Creapure® kreatini. Sıfır safsızlık, maksimum biyoyararlanım.",
+        "nutritionFacts": "1 Porsiyon (5g / 1 Ölçek):\n• Creapure® Kreatin Monohidrat: 5000mg (%99.99 Saflık)\n• Menşei: Almanya (Alzchem Trostberg GmbH)",
+        "flavors": ["Aromasız"],
+        "variants": [
+          {
+            "name": "250g (50 Servis - 17.98 TL / Servis)",
+            "price": 899.0,
+            "pricePerServing": "17.98 TL / Servis",
+            "imageUrl": "https://takehiq.com/cdn/shop/files/GORSEL-1_129c17e7-9c52-49e7-9d53-ca401b5879d7.jpg?v=1781780758&width=1000"
+          },
+          {
+            "name": "500g (100 Servis - 14.99 TL / Servis)",
+            "price": 1499.0,
+            "pricePerServing": "14.99 TL / Servis",
+            "imageUrl": "https://takehiq.com/cdn/shop/files/GORSEL-1_377a0dea-ca6e-4564-a6ff-9463cf2c6803.jpg?v=1781780498&width=1000"
+          }
+        ]
+      },
+      "prod_16": {
+        "id": 16,
+        "name": "Optimum Nutrition Micronized Creatine Powder",
+        "brand": "Optimum Nutrition",
+        "category": "Kreatin",
+        "tag": "Dünyanın #1 Numaralı Takviye Markası",
+        "stock": 65,
+        "totalPrice": 1199.0,
+        "pricePerServing": 13.32,
+        "servings": 90,
+        "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_micronized_creatine_powder_317_gr_80072.jpeg",
+        "description": "Optimum Nutrition kalitesiyle üretilen saf mikronize kreatin, su veya protein shakelerle pürüzsüz karışır.",
+        "nutritionFacts": "1 Porsiyon (3.4g / 1 Ölçek):\n• Mikronize Kreatin Monohidrat: 3000mg\n• İnstantize Formül",
+        "flavors": ["Aromasız"],
+        "variants": [
+          {
+            "name": "317g (93 Servis - 12.89 TL / Servis)",
+            "price": 1199.0,
+            "pricePerServing": "12.89 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_micronized_creatine_powder_317_gr_80072.jpeg"
+          }
+        ]
+      },
+      "prod_200": {
+        "id": 200,
+        "name": "Proteinocean Supreme Pre-Workout",
+        "brand": "Proteinocean",
+        "category": "Pre-Workout",
+        "tag": "Yüksek Kafein + Sitrülin + Beta Alanin",
+        "stock": 120,
+        "totalPrice": 549.0,
+        "pricePerServing": 18.30,
+        "servings": 30,
+        "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/e3895184-749f-4513-8247-0f97b1febfaf/900/supreme-web-1.webp",
+        "description": "Antrenman öncesi maksimum odak, pump ve patlayıcı enerji sağlayan yüksek dozajlı performans kompleksi.",
+        "nutritionFacts": "1 Porsiyon (12g / 1 Ölçek):\n• L-Sitrülin: 4000mg\n• Beta-Alanin: 3000mg\n• L-Arjinin AKG: 1500mg\n• Kafein: 210mg\n• Taurin: 1000mg",
+        "flavors": ["Love Potion", "Böğürtlen", "Ekşi Elma", "Tiger Blood"],
+        "variants": [
+          {
+            "name": "360g (30 Servis - 18.30 TL / Servis)",
+            "price": 549.0,
+            "pricePerServing": "18.30 TL / Servis",
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/e3895184-749f-4513-8247-0f97b1febfaf/900/supreme-web-1.webp"
+          }
+        ]
+      },
+      "prod_202": {
+        "id": 202,
+        "name": "Kingsize Nutrition Beast Mode Pre-Workout",
+        "brand": "Kingsize Nutrition",
+        "category": "Pre-Workout",
+        "tag": "1000g Dev Boy / Ultra Pump Kompleksi",
+        "stock": 55,
+        "totalPrice": 1199.0,
+        "pricePerServing": 34.26,
+        "servings": 35,
+        "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/kingsize_nutrition_beast_mode_1000_gr_70286.jpeg",
+        "description": "Ağır antrenmanlar için özel geliştirilmiş, yüksek sitrülin, beta-alanin, betain ve kafein içeren profesyonel pre-workout.",
+        "nutritionFacts": "1 Porsiyon (15g / 1 Ölçek):\n• Beta-Alanin: 3500mg\n• L-Arjinin AKG: 3000mg\n• Sitrülin Malat: 2500mg\n• Kafein: 210mg",
+        "flavors": ["Kola", "Cherry Berry"],
+        "variants": [
+          {
+            "name": "525g (35 Servis - 34.26 TL / Servis)",
+            "price": 1199.0,
+            "pricePerServing": "34.26 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/kingsize_nutrition_beast_mode_525_gr_120292.jpeg"
+          },
+          {
+            "name": "1000g (66 Servis - 25.74 TL / Servis)",
+            "price": 1699.0,
+            "pricePerServing": "25.74 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/kingsize_nutrition_beast_mode_1000_gr_70286.jpeg"
+          }
+        ]
+      },
+      "prod_206": {
+        "id": 206,
+        "name": "JNX Sports The Curse! Pre-Workout",
+        "brand": "JNX Sports",
+        "category": "Pre-Workout",
+        "tag": "50 Servis / İthal Efsanevi Pre-Workout",
+        "stock": 40,
+        "totalPrice": 1449.0,
+        "pricePerServing": 28.98,
+        "servings": 50,
+        "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/jnx_sports_the_curse_250_gr_101501.jpeg",
+        "description": "Dünya çapında fenomen olmuş, keskin zihinsel odaklanma ve tükenmeyen antrenman enerjisi sunan ABD menşeili pre-workout.",
+        "nutritionFacts": "1 Porsiyon (5g / 1 Ölçek):\n• Energizing Muscle Fuel Blend (Beta-Alanin, Kreatin, Sitrik Asit): 3000mg\n• Amplifier Blend (L-Sitrülin, L-Arjinin AKG): 900mg\n• Mind Control Matrix (Kafein Anhidrat 155mg, Zeytin Yaprağı Ekstresi): 157mg",
+        "flavors": ["Blue Raspberry", "Lemon Rush", "Green Apple", "Tropical Storm"],
+        "variants": [
+          {
+            "name": "250g (50 Servis - 28.98 TL / Servis)",
+            "price": 1449.0,
+            "pricePerServing": "28.98 TL / Servis",
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/jnx_sports_the_curse_250_gr_101501.jpeg"
+          }
+        ]
+      },
+      "prod_300": {
+        "id": 300,
+        "name": "Proteinocean BCAA+ (2:1:1 + Glutamin)",
+        "brand": "Proteinocean",
+        "category": "Amino Asit",
+        "tag": "BCAA + Glutamin + Taurin Sinerjisi",
+        "stock": 130,
+        "totalPrice": 449.0,
+        "pricePerServing": 14.97,
+        "servings": 30,
+        "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/9abf4479-eea2-4633-81b2-27b34240a754/1080/bcaa-greenapple-300g.webp",
+        "description": "Antrenman sırasında kas yıkımını önleyen ve toparlanmayı hızlandıran 2:1:1 oranında fermente BCAA ve Glutamin formülü.",
+        "nutritionFacts": "1 Porsiyon (10g / 1 Ölçek):\n• Lösin: 2500mg\n• İzolösin: 1250mg\n• Valin: 1250mg\n• L-Glutamin: 2500mg\n• Taurin: 1000mg",
+        "flavors": ["Yeşil Elma", "Karpuz", "Ananas Karpuz"],
+        "variants": [
+          {
+            "name": "300g (30 Servis - 14.97 TL / Servis)",
+            "price": 449.0,
+            "pricePerServing": "14.97 TL / Servis",
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/9abf4479-eea2-4633-81b2-27b34240a754/1080/bcaa-greenapple-300g.webp"
+          }
+        ]
+      },
+      "prod_302": {
+        "id": 302,
+        "name": "HIQ Nutrition EAA+ (Essential Amino Acids)",
+        "brand": "HIQ Nutrition",
+        "category": "Amino Asit",
+        "tag": "9 Temel Amino Asit + Elektrolit + B6",
+        "stock": 85,
+        "totalPrice": 949.0,
+        "pricePerServing": 31.63,
+        "servings": 30,
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/EAA420-LEMON.jpg?v=1752960117",
+        "description": "Vücudun üretemediği 9 esansiyel amino asidin tamamını yüksek dozda sunan antrenman içi hidrasyon ve protein sentezi kompleksi.",
+        "nutritionFacts": "1 Porsiyon (14g / 1 Ölçek):\n• Toplam EAA: 10.000mg\n• BCAA (2:1:1): 6500mg\n• Elektrolit Karışımı (Sodyum, Potasyum, Magnezyum): 550mg",
+        "flavors": ["Lemon", "Mango Pineapple", "Green Apple"],
+        "variants": [
+          {
+            "name": "420g (30 Servis - 31.63 TL / Servis)",
+            "price": 949.0,
+            "pricePerServing": "31.63 TL / Servis",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/EAA420-LEMON.jpg?v=1752960117"
+          }
+        ]
+      },
+      "prod_400": {
+        "id": 400,
+        "name": "HIQ Nutrition Multi Vitamin & Mineral Complex",
+        "brand": "HIQ Nutrition",
+        "category": "Vitamin",
+        "tag": "25 Aktif Bileşen / Koenzim Q10 + Ginseng",
+        "stock": 150,
+        "totalPrice": 499.0,
+        "pricePerServing": 8.32,
+        "servings": 60,
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/MULTIVITAMIN-60.jpg?v=1753110391",
+        "description": "Sporcuların artan mikrobesin ihtiyacını karşılamak üzere Kore Ginsengi ve Koenzim Q10 ile zenginleştirilmiş kapsamlı multivitamin.",
+        "nutritionFacts": "1 Porsiyon (1 Kapsül):\n• C Vitamini: 150mg (%187 BRD)\n• Kore Ginsengi: 50mg\n• Koenzim Q10: 25mg\n• Çinko: 10mg (%100 BRD)\n• D3 Vitamini: 25µg (1000 IU)",
+        "flavors": ["Aromasız"],
+        "variants": [
+          {
+            "name": "60 Kapsül (60 Servis - 8.32 TL / Servis)",
+            "price": 499.0,
+            "pricePerServing": "8.32 TL / Servis",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/MULTIVITAMIN-60.jpg?v=1753110391"
+          }
+        ]
+      },
+      "prod_401": {
+        "id": 401,
+        "name": "HIQ Nutrition Omega-3 IFOS® 5 Yıldızlı Balık Yağı",
+        "brand": "HIQ Nutrition",
+        "category": "Vitamin",
+        "tag": "IFOS 5 Yıldız Sertifikalı / Trigliserid Form",
+        "stock": 175,
+        "totalPrice": 449.0,
+        "pricePerServing": 7.48,
+        "servings": 60,
+        "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/GORSEL-1_29b9d90e-9a85-42b7-9108-80c624ac7c69.jpg?v=1781779668",
+        "description": "Ağır metal içermeyen IFOS 5 yıldız onaylı, yüksek EPA ve DHA oranına sahip doğal trigliserid formda saf balık yağı.",
+        "nutritionFacts": "1 Porsiyon (1 Softjel):\n• Balık Yağı: 1000mg\n• Toplam Omega-3: 650mg\n• EPA: 360mg\n• DHA: 240mg",
+        "flavors": ["Aromasız"],
+        "variants": [
+          {
+            "name": "60 Softjel (60 Servis - 7.48 TL / Servis)",
+            "price": 449.0,
+            "pricePerServing": "7.48 TL / Servis",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/GORSEL-1_29b9d90e-9a85-42b7-9108-80c624ac7c69.jpg?v=1781779668"
+          },
+          {
+            "name": "200 Softjel (200 Servis - 5.50 TL / Servis)",
+            "price": 1099.0,
+            "pricePerServing": "5.50 TL / Servis",
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/OMEGA200.jpg?v=1753110566"
+          }
+        ]
+      }
+    },
+    "orders": {
+      "order_1001": {
+        "id": "order_1001",
+        "userId": "user_mustafa_kilic",
+        "userName": "Mustafa Kılıç",
+        "status": "Onaylandı",
+        "totalPrice": 4748.0,
+        "totalUsdEquivalent": "$94.15 USD",
+        "orderDate": 1731952000000,
+        "items": [
+          {
+            "productId": "1",
+            "productName": "Proteinocean Whey Protein",
+            "brand": "Proteinocean",
+            "flavor": "Bisküvi",
+            "variant": "1.6kg (64 Servis - 62.48 TL / Servis)",
+            "price": 3999.0,
+            "quantity": 1,
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/06ac0651-1d7f-4147-9ab4-f641284600e9/900/wheyproteinbiscuit-5600cc-01.webp"
+          },
+          {
+            "productId": "12",
+            "productName": "Proteinocean Creatine Monohydrate",
+            "brand": "Proteinocean",
+            "flavor": "Aromasız",
+            "variant": "300g (100 Servis - 7.49 TL / Servis)",
+            "price": 749.0,
+            "quantity": 1,
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/3675dcbb-2cba-49bf-9702-813f748907d7/1950/creatine-800cc-01.webp"
+          }
+        ]
+      },
+      "order_1002": {
+        "id": "order_1002",
+        "userId": "user_burak_demir",
+        "userName": "Burak Demir",
+        "status": "Bekliyor",
+        "totalPrice": 5698.0,
+        "totalUsdEquivalent": "$112.99 USD",
+        "orderDate": 1731952500000,
+        "items": [
+          {
+            "productId": "2",
+            "productName": "Optimum Nutrition Gold Standard 100% Whey",
+            "brand": "Optimum Nutrition",
+            "flavor": "Double Rich Chocolate",
+            "variant": "2270g (74 Servis - 64.85 TL / Servis)",
+            "price": 4799.0,
+            "quantity": 1,
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_gold_standard_whey_protein_tozu_2263_gr_117920.jpeg"
+          },
+          {
+            "productId": "15",
+            "productName": "HIQ Nutrition Creatine Creapure®",
+            "brand": "HIQ Nutrition",
+            "flavor": "Aromasız",
+            "variant": "250g (50 Servis - 17.98 TL / Servis)",
+            "price": 899.0,
+            "quantity": 1,
+            "imageUrl": "https://takehiq.com/cdn/shop/files/GORSEL-1_129c17e7-9c52-49e7-9d53-ca401b5879d7.jpg?v=1781780758&width=1000"
+          }
+        ]
+      },
+      "order_1003": {
+        "id": "order_1003",
+        "userId": "user_zeynep_kaya",
+        "userName": "Zeynep Kaya",
+        "status": "Onaylandı",
+        "totalPrice": 2847.0,
+        "totalUsdEquivalent": "$56.45 USD",
+        "orderDate": 1731953000000,
+        "items": [
+          {
+            "productId": "5",
+            "productName": "HIQ Nutrition High Pro+ Whey",
+            "brand": "HIQ Nutrition",
+            "flavor": "Almond Coconut",
+            "variant": "900g (30 Servis - 63.30 TL / Servis)",
+            "price": 1899.0,
+            "quantity": 1,
+            "imageUrl": "https://takehiq.com/cdn/shop/files/HIGHPRO900-ALMONDCOCONUT.jpg?v=1764673044&width=1000"
+          },
+          {
+            "productId": "400",
+            "productName": "HIQ Nutrition Multi Vitamin & Mineral Complex",
+            "brand": "HIQ Nutrition",
+            "flavor": "Aromasız",
+            "variant": "60 Kapsül (60 Servis - 8.32 TL / Servis)",
+            "price": 499.0,
+            "quantity": 1,
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/MULTIVITAMIN-60.jpg?v=1753110391"
+          },
+          {
+            "productId": "401",
+            "productName": "HIQ Nutrition Omega-3 IFOS® 5 Yıldızlı Balık Yağı",
+            "brand": "HIQ Nutrition",
+            "flavor": "Aromasız",
+            "variant": "60 Softjel (60 Servis - 7.48 TL / Servis)",
+            "price": 449.0,
+            "quantity": 1,
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/GORSEL-1_29b9d90e-9a85-42b7-9108-80c624ac7c69.jpg?v=1781779668"
+          }
+        ]
+      },
+      "order_1004": {
+        "id": "order_1004",
+        "userId": "user_emre_sahin",
+        "userName": "Emre Şahin",
+        "status": "Bekliyor",
+        "totalPrice": 2497.0,
+        "totalUsdEquivalent": "$49.51 USD",
+        "orderDate": 1731953500000,
+        "items": [
+          {
+            "productId": "4",
+            "productName": "Hardline Nutrition Whey 3 Matrix",
+            "brand": "Hardline Nutrition",
+            "flavor": "Çikolata",
+            "variant": "908g (30 Servis - 64.97 TL / Servis)",
+            "price": 1949.0,
+            "quantity": 1,
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/hardline_whey_3_matrix_908_gr_121803.jpeg"
+          },
+          {
+            "productId": "200",
+            "productName": "Proteinocean Supreme Pre-Workout",
+            "brand": "Proteinocean",
+            "flavor": "Love Potion",
+            "variant": "360g (30 Servis - 18.30 TL / Servis)",
+            "price": 549.0,
+            "quantity": 1,
+            "imageUrl": "https://cdn.myikas.com/images/00b6c111-71dc-4400-932f-8db87e5da64c/e3895184-749f-4513-8247-0f97b1febfaf/900/supreme-web-1.webp"
+          }
+        ]
+      },
+      "order_1005": {
+        "id": "order_1005",
+        "userId": "user_selin_arslan",
+        "userName": "Selin Arslan",
+        "status": "Onaylandı",
+        "totalPrice": 2398.0,
+        "totalUsdEquivalent": "$47.55 USD",
+        "orderDate": 1731954000000,
+        "items": [
+          {
+            "productId": "206",
+            "productName": "JNX Sports The Curse! Pre-Workout",
+            "brand": "JNX Sports",
+            "flavor": "Blue Raspberry",
+            "variant": "250g (50 Servis - 28.98 TL / Servis)",
+            "price": 1449.0,
+            "quantity": 1,
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/jnx_sports_the_curse_250_gr_101501.jpeg"
+          },
+          {
+            "productId": "302",
+            "productName": "HIQ Nutrition EAA+ (Essential Amino Acids)",
+            "brand": "HIQ Nutrition",
+            "flavor": "Lemon",
+            "variant": "420g (30 Servis - 31.63 TL / Servis)",
+            "price": 949.0,
+            "quantity": 1,
+            "imageUrl": "https://cdn.shopify.com/s/files/1/0579/3795/2829/files/EAA420-LEMON.jpg?v=1752960117"
+          }
+        ]
+      },
+      "order_1006": {
+        "id": "order_1006",
+        "userId": "user_mert_ozkan",
+        "userName": "Mert Özkan",
+        "status": "Bekliyor",
+        "totalPrice": 3397.0,
+        "totalUsdEquivalent": "$67.36 USD",
+        "orderDate": 1731954500000,
+        "items": [
+          {
+            "productId": "3",
+            "productName": "Bigjoy Sports Big Whey Classic",
+            "brand": "Bigjoy Sports",
+            "flavor": "Çikolata",
+            "variant": "2376g (72 Servis - 47.18 TL / Servis)",
+            "price": 3397.0,
+            "quantity": 1,
+            "imageUrl": "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/big_joy_big_whey_classic_whey_protein_2376_gr_98026.jpeg"
+          }
+        ]
+      }
+    },
+    "stores": {
+      "store_1": {
+        "id": 1,
+        "name": "SuppApp Sultanbeyli Şubesi",
+        "city": "İstanbul",
+        "district": "Sultanbeyli",
+        "address": "Abdurrahmangazi Mah. Fatih Bulvarı No: 84, Sultanbeyli / İstanbul",
+        "latitude": 40.9607,
+        "longitude": 29.2671,
+        "phone": "0216 496 34 34",
+        "workingHours": "09:30 - 22:00",
+        "weatherStatus": "Mağaza Açık"
+      },
+      "store_2": {
+        "id": 2,
+        "name": "SuppApp İzmit Şubesi",
+        "city": "Kocaeli",
+        "district": "İzmit",
+        "address": "Yahya Kaptan Mah. Symbol AVM Yanı No: 12, İzmit / Kocaeli",
+        "latitude": 40.7654,
+        "longitude": 29.9408,
+        "phone": "0262 311 41 41",
+        "workingHours": "09:00 - 22:00",
+        "weatherStatus": "Mağaza Açık"
+      },
+      "store_3": {
+        "id": 3,
+        "name": "SuppApp Kadıköy Şubesi",
+        "city": "İstanbul",
+        "district": "Kadıköy",
+        "address": "Caferağa Mah. Bahariye Cad. No: 48, Kadıköy / İstanbul",
+        "latitude": 40.9901,
+        "longitude": 29.0291,
+        "phone": "0216 336 19 07",
+        "workingHours": "09:00 - 23:00",
+        "weatherStatus": "Mağaza Açık"
+      },
+      "store_4": {
+        "id": 4,
+        "name": "SuppApp Trabzon Şubesi",
+        "city": "Trabzon",
+        "district": "Ortahisar",
+        "address": "Kalkınma Mah. Forum Trabzon Yanı No: 25, Ortahisar / Trabzon",
+        "latitude": 40.9958,
+        "longitude": 39.7697,
+        "phone": "0462 330 61 61",
+        "workingHours": "10:00 - 22:00",
+        "weatherStatus": "Mağaza Açık"
+      },
+      "store_5": {
+        "id": 5,
+        "name": "SuppApp Ankara Çankaya Şubesi",
+        "city": "Ankara",
+        "district": "Çankaya",
+        "address": "Kızılay Atatürk Bulvarı No: 112, Çankaya / Ankara",
+        "latitude": 39.9208,
+        "longitude": 32.8541,
+        "phone": "0312 418 06 06",
+        "workingHours": "09:00 - 22:00",
+        "weatherStatus": "Mağaza Açık"
+      }
+    }
+  }
+}

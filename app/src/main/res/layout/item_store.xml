@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="8dp"
+    app:cardBackgroundColor="@color/surface_white"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
+    app:strokeColor="#E2E8F0"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- En Yakın Şube Rozeti -->
+        <TextView
+            android:id="@+id/tv_nearest_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_usd_badge"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="⭐ Size En Yakın Şube"
+            android:textColor="#15803D"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_store_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/text_title"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                tools:text="SuppApp Sultanbeyli Şubesi" />
+
+            <TextView
+                android:id="@+id/tv_store_distance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="#EFF6FF"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/primary_blue"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="📍 4.2 km" />
+        </LinearLayout>
+
+        <!-- Open-Meteo REST Web API Canlı Hava Durumu -->
+        <TextView
+            android:id="@+id/tv_store_weather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#059669"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="🌤️ 19.5°C • Mağaza Açık (Canlı Hava API)" />
+
+        <!-- Açık Adres -->
+        <TextView
+            android:id="@+id/tv_store_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/text_subtitle"
+            android:textSize="13sp"
+            tools:text="Abdurrahmangazi Mah. Fatih Bulvarı No: 84, Sultanbeyli / İstanbul" />
+
+        <!-- Saat ve Telefon -->
+        <TextView
+            android:id="@+id/tv_store_hours_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/text_title"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="🕒 09:30 - 22:00   •   📞 0216 496 34 34" />
+
+        <!-- Aksiyon Butonları (Yol Tarifi ve Arama) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_store_directions"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.3"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Haritada Yol Tarifi Al"
+                android:textSize="12sp"
+                app:cornerRadius="10dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_store_call"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="0.9"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Şubeyi Ara"
+                android:textSize="12sp"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SuppApp — Uygulama Bildirim ve İzin Dosyası (AndroidManifest.xml)
+    Geliştirici: Mustafa Kılıç (KOÜ TBL223 Mobil Uygulama Geliştirme)
+    HOCA SORARSA (NE İŞE YARAR?): Android işletim sistemine uygulamanın kimliğini,
+    hangi donanım/ağ izinlerine ihtiyaç duyduğunu ve başlangıç Activity'sini bildirir.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- HOCA SORARSA (INTERNET İZNİ): Firebase Auth & Cloud Firestore bulut bağlantısı,
+         Frankfurter Canlı Döviz Kuru (USD/TRY) REST API, Open-Meteo Canlı Hava Durumu REST API
+         ve Coil ile 280+ yüksek çözünürlüklü CDN ürün fotoğrafını indirmek için zorunludur. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- HOCA SORARSA (ACCESS_FINE_LOCATION İZNİ): Cihazın GPS donanım sensöründen yüksek hassasiyetli
+         enlem/boylam koordinatı alarak Haversine formülü ile kullanıcıya en yakın SuppApp şubesini
+         (Sultanbeyli, İzmit, Kadıköy, Trabzon, Ankara Çankaya) kilometre cinsinden hesaplamak için kullanılır. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- HOCA SORARSA (ACCESS_COARSE_LOCATION İZNİ): Android 12+ gizlilik kuralları gereği FINE_LOCATION
+         ile birlikte tanımlanması gereken; GPS sinyali zayıf kapalı alanlarda Wi-Fi/baz istasyonu üzerinden
+         yaklaşık konum alarak Mağazalarımız ekranının kesintisiz çalışmasını sağlayan izindir. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Uygulamanın genel tema, ikon, ad ve yedekleme ayarları -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SuppApp">
+
+        <!-- HOCA SORARSA (Single-Activity Mimarisi):
+             - android:name=".MainActivity": Uygulamanın tek ana Activity'sidir; tüm 8 ekran (Fragment) bunun içindeki NavHostFragment üzerinde gösterilir.
+             - android:exported="true": Android ana ekranından (Launcher) uygulamanın başlatılabilmesine izin verir.
+             - android:windowSoftInputMode="adjustResize": Klavye açıldığında (Giriş, Kayıt, Arama, Profil, Admin formları) ekranın yukarı kaydırılarak butonların klavye altında kalmasını önler. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <!-- Uygulamanın başlangıç (Launcher) giriş noktası olduğunu bildirir -->
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

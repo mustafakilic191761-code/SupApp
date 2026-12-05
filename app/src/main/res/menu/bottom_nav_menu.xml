@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Vitrin" />
+    <item
+        android:id="@+id/storesFragment"
+        android:icon="@android:drawable/ic_dialog_map"
+        android:title="Mağazalar" />
+    <item
+        android:id="@+id/cartFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Sepet" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="Profil" />
+    <item
+        android:id="@+id/adminProductFragment"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Admin" />
+</menu>

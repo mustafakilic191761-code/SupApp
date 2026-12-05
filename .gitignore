@@ -1,0 +1,26 @@
+# Android & Gradle build outputs
+*.iml
+.gradle/
+.kotlin/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Local IDE & SDK configuration
+.idea/
+local.properties
+.DS_Store
+
+# Local submission bundle & temporary research/agent files
+/TESLIM_PAKETI/
+/scratch/
+AGENTS.md
+GEMINI.md
+onemli.md
+hiq_images.json
+hiq_verified.json
+proteinocean_creatine.json
+supplementler_extracted.json
+research_whey_images_6_11.md

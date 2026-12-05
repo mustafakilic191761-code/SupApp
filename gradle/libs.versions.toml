@@ -1,0 +1,88 @@
+# ============================================================================
+# SuppApp — Merkezi Kütüphane ve Sürüm Kataloğu (gradle/libs.versions.toml)
+# Geliştirici: Mustafa Kılıç (KOÜ TBL223 Mobil Uygulama Geliştirme)
+# HOCA SORARSA (NE İŞE YARAR?): Tüm kütüphane sürümlerini tek bir merkezi
+# dosyadan yönetmek (Gradle Version Catalog) için kullanılır; sürüm çakışmalarını önler.
+# ============================================================================
+
+[versions]
+# Android Gradle Plugin ve temel AndroidX sürümleri
+agp = "9.4.1"
+coreKtx = "1.19.1"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+appcompat = "1.6.1"
+material = "1.10.0"
+activityKtx = "1.13.0"
+constraintlayout = "2.1.4"
+# Jetpack Navigation (Single-Activity 8 Fragment navigasyonu)
+navigation = "2.8.8"
+# Coil (Yüksek hızlı Kotlin görsel yükleme ve önbellekleme)
+coil = "2.7.0"
+# ViewPager2 (Ürün detay ekranı çoklu fotoğraf galerisi)
+viewpager2 = "1.1.0"
+# Google Services & Firebase BOM (Firebase Auth + Cloud Firestore)
+googleServices = "4.4.2"
+firebaseBom = "33.7.0"
+# Retrofit 2 & Gson Converter (Canlı Döviz Kuru + Hava Durumu REST API)
+retrofit = "2.11.0"
+
+[libraries]
+# HOCA SORARSA (NE İŞE YARAR?): Android çekirdek sınıflarına Kotlin kolaylık (KTX) uzantıları ekler.
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Yerel JVM birim testleri (Haversine, Döviz Kuru, Katalog ve Rol testleri) için JUnit 4 kütüphanesi.
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Emülatör/cihaz üzerinde çalışan AndroidX JUnit test uzantısı.
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Android arayüz bileşenlerini otomatik test eden Espresso UI test kütüphanesi.
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Geriye dönük Android sürüm uyumluluğu ve aydınlık tema (AppCompatDelegate) desteği.
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Google Material Design 3 bileşen seti (CardView, TabLayout, Chip, BottomNavigationView, MaterialButton).
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+
+# HOCA SORARSA (NE İŞE YARAR?): MainActivity yaşam döngüsü ve Activity Result API (örn. GPS izin isteme) desteği.
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Düz ve hızlı arayüz hizalaması sağlayan ConstraintLayout kütüphanesi.
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Jetpack Navigation — 8 farklı Fragment ekranı arasındaki yönlendirmeyi ve argüman aktarımını yönetir.
+androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation" }
+
+# HOCA SORARSA (NE İŞE YARAR?): BottomNavigationView alt menü sekmelerini Navigation Controller ile otomatik eşler.
+androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Ürün detay ekranında kaydırılabilir çoklu ambalaj ve besin tablosu fotoğraf galerisi (ViewPager2).
+androidx-viewpager2 = { group = "androidx.viewpager2", name = "viewpager2", version.ref = "viewpager2" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Asenkron CDN fotoğraf yükleme, bellek/disk önbellekleme ve beyaz fon dekupe Transformation motoru.
+coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Firebase Bill of Materials — tüm Firebase SDK'larını birbiriyle uyumlu sürümlerde kilitler.
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Firebase Authentication — kullanıcı kaydı, girişi, oturum saklama ve şifre sıfırlama e-postası servisi.
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Firebase Cloud Firestore — gerçek zamanlı NoSQL bulut veritabanı (users, products, orders koleksiyonları).
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Retrofit 2 — Frankfurter Döviz Kuru ve Open-Meteo Hava Durumu dış REST Web API istemcisi.
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+
+# HOCA SORARSA (NE İŞE YARAR?): Gson Converter — REST Web API'lerden gelen JSON metinlerini doğrudan Kotlin data class'larına çevirir.
+converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
+
+[plugins]
+# HOCA SORARSA (NE İŞE YARAR?): Uygulama modülünü Android APK'ya derleyen ana eklenti.
+android-application = { id = "com.android.application", version.ref = "agp" }
+
+# HOCA SORARSA (NE İŞE YARAR?): 'app/google-services.json' dosyasını işleyerek Firebase konsoluna bağlantı kuran Google eklentisi.
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

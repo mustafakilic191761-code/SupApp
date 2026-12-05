@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SuppApp — Jetpack Navigation Ekran Geçiş Haritası (nav_graph.xml)
+    Geliştirici: Mustafa Kılıç (KOÜ TBL223 Mobil Uygulama Geliştirme)
+    HOCA SORARSA (NE İŞE YARAR?): Uygulamadaki 8 ekranın (Fragment) tamamını,
+    başlangıç ekranını (startDestination), ekranlar arası geçiş oklarını (<action>)
+    ve tip-güvenli parametre aktarımını (<argument>) tek bir XML grafiğinde yönetir.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/schemas/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/authFragment">
+
+    <!-- 1. EKRAN — GİRİŞ, KAYIT VE ŞİFRE SIFIRLAMA EKRANI (AuthFragment)
+         Uygulama ilk açıldığında kullanıcıyı karşılar. Firebase Auth ile giriş/kayıt/şifre sıfırlama
+         ve test/demo amaçlı hızlı Admin/Müşteri girişi sunar. -->
+    <fragment
+        android:id="@+id/authFragment"
+        android:name="com.example.suppapp.ui.auth.AuthFragment"
+        android:label="Giriş Yap"
+        tools:layout="@layout/fragment_auth">
+        <!-- HOCA SORARSA (popUpTo + popUpToInclusive): Giriş başarılı olup Vitrin'e geçildiğinde
+             AuthFragment geri yığınından (back stack) silinir; böylece kullanıcı geri tuşuna basınca tekrar giriş ekranına düşmez. -->
+        <action
+            android:id="@+id/action_authFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/authFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 2. EKRAN — ANA VİTRİN, ARAMA, SIRALAMA VE FİLTRELEME EKRANI (HomeFragment)
+         Tüm kategorilerdeki ürünleri listeler; Türkçe karakter duyarsız arama, marka/fiyat/stok filtresi,
+         5 seçenekli sıralama ve Grid/Liste görünüm geçişi sağlar. -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.suppapp.ui.home.HomeFragment"
+        android:label="Vitrin"
+        tools:layout="@layout/fragment_home">
+        <!-- Vitrin kartına tıklandığında seçili ürünün ID'sini taşıyarak Ürün Detay ekranına geçer. -->
+        <action
+            android:id="@+id/action_homeFragment_to_productDetailFragment"
+            app:destination="@id/productDetailFragment" />
+    </fragment>
+
+    <!-- 3. EKRAN — ÜRÜN DETAY, GALERİ VE CANLI DÖVİZ KURU EKRANI (ProductDetailFragment)
+         Seçili boyut × aroma ambalajını ViewPager2 galerisinde ve HIQ tarzı aroma arka planıyla gösterir;
+         Frankfurter REST API ile anlık USD/TRY karşılığını, akordeon besin değerlerini ve stok kontrolünü sunar. -->
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.example.suppapp.ui.detail.ProductDetailFragment"
+        android:label="Ürün Detayı"
+        tools:layout="@layout/fragment_product_detail">
+        <!-- HOCA SORARSA (argument): Vitrin ekranından hangi ürünün açılacağını belirten zorunlu productId parametresidir. -->
+        <argument
+            android:name="productId"
+            app:argType="string" />
+    </fragment>
+
+    <!-- 4. EKRAN — MAĞAZALARIMIZ, GPS MESAFE VE HAVA DURUMU EKRANI (StoresFragment)
+         Cihaz GPS sensöründen konum alır, Haversine formülüyle 5 fiziksel şubeyi (Sultanbeyli, İzmit, Kadıköy, Trabzon, Ankara)
+         mesafeye göre sıralar ve Open-Meteo REST API'den canlı hava sıcaklığını çeker. -->
+    <fragment
+        android:id="@+id/storesFragment"
+        android:name="com.example.suppapp.ui.stores.StoresFragment"
+        android:label="Mağazalarımız"
+        tools:layout="@layout/fragment_stores" />
+
+    <!-- 5. EKRAN — ALIŞVERİŞ SEPETİ VE SİPARİŞ ONAY EKRANI (CartFragment)
+         Sepetteki ürünlerin adetlerini yönetir, toplam TL ve Frankfurter API canlı USD karşılığını hesaplar,
+         'Siparişi Tamamla' ile Firestore 'orders' koleksiyonuna canlı sipariş kaydı yazar. -->
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.suppapp.ui.cart.CartFragment"
+        android:label="Sepet"
+        tools:layout="@layout/fragment_cart" />
+
+    <!-- 6. EKRAN — KULLANICI PROFİLİ, SİPARİŞ TAKİBİ VE HESAP DONDURMA EKRANI (ProfileFragment)
+         Ad-soyad, e-posta ve şifre güncelleme, şifre sıfırlama e-postası gönderme, kendi siparişlerinin
+         onay durumunu takip etme ve hesabı pasifleştirme (isActive = false) işlemlerini yürütür. -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.suppapp.ui.profile.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile" />
+
+    <!-- 7. EKRAN — YÖNETİCİ (ADMIN) ÜRÜN VE ENVANTER CRUD EKRANI (AdminProductFragment)
+         Sadece role == "admin" olan kullanıcılara alt menüde açılır. Yeni ürün ekleme, mevcut ürün adı/fiyat/stok/açıklama/fotoğraf
+         güncelleme, satışa sunma/satıştan kaldırma ve ürün silme (CRUD) işlemlerini yapar. -->
+    <fragment
+        android:id="@+id/adminProductFragment"
+        android:name="com.example.suppapp.ui.admin.AdminProductFragment"
+        android:label="Ürün Yönetimi"
+        tools:layout="@layout/fragment_admin_product">
+        <!-- Admin Ürün Yönetimi ekranından Sipariş Onay & Kullanıcı Yönetimi (8. Ekran) sayfasına geçiş aksiyonu. -->
+        <action
+            android:id="@+id/action_adminProductFragment_to_adminOrderUserFragment"
+            app:destination="@id/adminOrderUserFragment" />
+    </fragment>
+
+    <!-- 8. EKRAN — YÖNETİCİ (ADMIN) SİPARİŞ ONAYLAMA VE KULLANICI DENETİM EKRANI (AdminOrderUserFragment)
+         Müşteri siparişlerini canlı listeleyip 'Bekliyor' -> 'Onaylandı' durumuna çeker;
+         10+ kayıtlı kullanıcının ad/e-posta güncelleme, hesap dondurma/aktifleştirme ve silme işlemlerini yürütür. -->
+    <fragment
+        android:id="@+id/adminOrderUserFragment"
+        android:name="com.example.suppapp.ui.admin.AdminOrderUserFragment"
+        android:label="Sipariş &amp; Kullanıcılar"
+        tools:layout="@layout/fragment_admin_order_user" />
+
+</navigation>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SuppApp — TBL223 Proje Raporu</title>
+<!--
+  DÜZENLEME REHBERİ (Mustafa Kılıç):
+  1) Aşağıdaki "ÖĞRENCİ NO", "GITHUB LİNKİ" ve "DRIVE LİNKİ" yazılarını kendi bilgilerinle değiştir.
+  2) Dosyayı kaydet, sonra "Raporu_PDF_Guncelle.bat" dosyasına çift tıkla -> ogrencino.pdf yenilenir.
+  3) Sayfa sayısı 4–6 arasında kalmalıdır (bat dosyası sayfa sayısını ekrana yazar).
+-->
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", "Segoe UI", serif; font-size: 10.3pt; line-height: 1.34; color: #111827; margin: 0; text-align: justify; }
+  .head { text-align: center; border-bottom: 2px solid #1E3A8A; padding-bottom: 6px; margin-bottom: 8px; }
+  .head .uni { font-size: 11pt; font-weight: bold; letter-spacing: .3px; }
+  .head .dept { font-size: 10pt; }
+  .head h1 { font-size: 15pt; margin: 6px 0 2px; color: #1E3A8A; }
+  .head .sub { font-size: 10.5pt; font-style: italic; }
+  .meta { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 9.6pt; }
+  .meta td { border: 1px solid #94A3B8; padding: 3px 7px; vertical-align: top; }
+  .meta td.k { background: #E2E8F0; font-weight: bold; width: 17%; }
+  .edit { background: #FEF9C3; padding: 0 3px; }
+  h2 { font-size: 12pt; color: #1E3A8A; border-bottom: 1px solid #94A3B8; margin: 11px 0 4px; padding-bottom: 1px; page-break-after: avoid; }
+  h3 { font-size: 10.6pt; margin: 7px 0 2px; color: #0F172A; page-break-after: avoid; }
+  p { margin: 0 0 5px; }
+  ul, ol { margin: 2px 0 5px 18px; padding: 0; }
+  li { margin-bottom: 1px; }
+  table.t { width: 100%; border-collapse: collapse; margin: 4px 0 7px; font-size: 9pt; page-break-inside: avoid; }
+  table.t th { background: #1E3A8A; color: #fff; padding: 3px 5px; text-align: left; }
+  table.t td { border: 1px solid #CBD5E1; padding: 2.5px 5px; vertical-align: top; }
+  table.t tr:nth-child(even) td { background: #F1F5F9; }
+  .fig { text-align: center; margin: 5px 0 7px; page-break-inside: avoid; }
+  .fig img { max-width: 100%; border: 1px solid #CBD5E1; }
+  .fig .cap { font-size: 8.8pt; font-style: italic; color: #334155; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 5px 0 7px; page-break-inside: avoid; }
+  .grid .cell { text-align: center; }
+  .grid img { width: 100%; border: 1px solid #94A3B8; border-radius: 4px; }
+  .grid .cap { font-size: 8pt; line-height: 1.15; margin-top: 2px; color: #0F172A; }
+  pre { background: #F1F5F9; border: 1px solid #CBD5E1; padding: 5px 8px; font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; line-height: 1.25; margin: 3px 0 7px; white-space: pre-wrap; page-break-inside: avoid; text-align: left; }
+  .refs { font-size: 9.2pt; }
+  .refs li { margin-bottom: 2px; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="uni">T.C. KOCAELİ ÜNİVERSİTESİ — TEKNOLOJİ FAKÜLTESİ</div>
+  <div class="dept">Bilişim Sistemleri Mühendisliği Bölümü • TBL223 Mobil Uygulama Geliştirme Dersi Proje Raporu</div>
+  <h1>SuppApp: Bulut Tabanlı, Konum Duyarlı ve Canlı Döviz Kuru Entegreli Sporcu Takviye Gıdaları Mobil E-Ticaret Uygulaması</h1>
+  <div class="sub">Android (Kotlin) • Firebase Authentication & Cloud Firestore • Retrofit 2 REST API • GPS</div>
+</div>
+
+<table class="meta">
+  <tr><td class="k">Hazırlayan</td><td>Mustafa Kılıç</td><td class="k">Öğrenci No</td><td><span class="edit">ÖĞRENCİ NO</span></td></tr>
+  <tr><td class="k">GitHub Deposu</td><td colspan="3"><span class="edit">GITHUB LİNKİ (https://github.com/kullanici/SuppApp)</span></td></tr>
+  <tr><td class="k">Google Drive (ZIP)</td><td colspan="3"><span class="edit">DRIVE LİNKİ (Bağlantıya sahip herkes görüntüleyebilir)</span></td></tr>
+</table>
+
+<h2>ÖZET</h2>
+<p>Sporcu besinleri ve gıda takviyeleri alışverişinde kullanıcılar; aynı ürünün farklı boyut ve aroma seçenekleri arasında <i>servis başına gerçek maliyeti</i>, seçtikleri aromanın gerçek ambalajını, döviz bazlı fiyat karşılığını ve ürünü teslim alabilecekleri en yakın fiziksel şubeyi tek bir uygulamada görememektedir. Bu çalışmada Android platformu için <b>Kotlin</b>, <b>Single-Activity Jetpack Navigation</b> ve <b>Material Design 3</b> ile <b>SuppApp</b> adlı bulut tabanlı bir mobil e-ticaret uygulaması geliştirilmiştir. Kimlik doğrulama ve rol tabanlı yetkilendirme (<i>admin</i> / <i>user</i>) için <b>Firebase Authentication</b>, gerçek zamanlı NoSQL veri saklama için <b>Cloud Firestore</b> kullanılmıştır. Uygulama <b>iki dış REST Web API</b> ile haberleşir: Frankfurter canlı USD/TRY döviz kuru ve Open-Meteo canlı hava durumu. Cihazın <b>GPS sensöründen</b> alınan konum ve <b>Haversine</b> algoritması ile beş fiziksel şube kullanıcıya olan mesafeye göre sıralanır. Katalog 8 kategori çipi altında 63 ürün ve 99 boyut varyantı içerir; Admin paneli ürün, kullanıcı ve sipariş yönetimini kapsar.</p>
+<p><b>Anahtar Kelimeler:</b> Android, Kotlin, Firebase Authentication, Cloud Firestore, Retrofit, REST API, GPS, Haversine, Material Design 3.</p>
+
+<h2>1. GİRİŞ</h2>
+<h3>1.1. Problem Tanımı</h3>
+<p>Mevcut e-ticaret uygulamalarında gramaj veya aroma değiştirildiğinde ürün fotoğrafı çoğunlukla sabit kalmakta, birim maliyet (TL/servis) gösterilmemekte, ithal hammaddeye dayalı ürünlerde dolar karşılığı izlenememekte ve fiziksel mağazaya erişim ayrı bir uygulamada çözülmektedir. Yönetici tarafında ise ürün, kullanıcı ve sipariş yönetimi çoğu zaman ayrı panellere dağılmıştır.</p>
+<h3>1.2. Projenin Amacı ve Kapsamı</h3>
+<ul>
+  <li><b>Katalog:</b> Protein, Kreatin, Pre-Workout, Amino Asit, Vitamin, Gainer ve Atıştırmalık kategorilerinde boyut × aroma bazlı ambalaj görselleri, servis başı maliyet ve besin değerleri.</li>
+  <li><b>Bulut:</b> Firebase Authentication ile kayıt, giriş, şifre sıfırlama, profil güncelleme, hesap dondurma; Cloud Firestore ile <i>users</i>, <i>products</i>, <i>orders</i> koleksiyonlarında CRUD.</li>
+  <li><b>Dış servisler:</b> Retrofit 2 ile iki REST API; GPS sensörü ile en yakın şube hesabı.</li>
+  <li><b>Yönetim:</b> Admin rolü için ürün CRUD (ad, açıklama, fiyat, stok, fotoğraf, satışa sunma/kaldırma), kullanıcı yönetimi ve sipariş onayı.</li>
+</ul>
+
+<h2>2. YÖNTEM VE SİSTEM MİMARİSİ</h2>
+<h3>2.1. Mimari ve Kullanılan Kütüphaneler</h3>
+<p>Uygulama tek bir <code>MainActivity</code> ve bir <code>NavHostFragment</code> üzerinde 8 Fragment ekranından oluşur; alt menü rol bilgisine göre Admin sekmesini gösterir veya gizler. Arayüz ViewBinding ile bağlanır, veri katmanı katalog dosyalarına bölünmüştür (<code>data/catalog/*.kt</code>).</p>
+<table class="t">
+  <tr><th style="width:27%">Kütüphane</th><th style="width:13%">Sürüm</th><th>Kullanım amacı</th></tr>
+  <tr><td>Kotlin / Android Gradle Plugin</td><td>2.3.21 / 9.4.1</td><td>Null-safe uygulama geliştirme ve derleme (minSdk 24, targetSdk 37)</td></tr>
+  <tr><td>Material Components</td><td>1.10.0</td><td>Material Design 3 bileşenleri (TabLayout, Chip, CardView, BottomNavigationView)</td></tr>
+  <tr><td>Navigation Component</td><td>2.8.8</td><td>8 ekranlı Single-Activity navigasyon grafiği (<code>nav_graph.xml</code>)</td></tr>
+  <tr><td>Firebase BOM (Auth, Firestore)</td><td>33.7.0</td><td>Kimlik doğrulama, rol yönetimi, NoSQL bulut veritabanı</td></tr>
+  <tr><td>Retrofit + Gson Converter</td><td>2.11.0</td><td>Frankfurter ve Open-Meteo REST API istemcisi, JSON → Kotlin veri sınıfı</td></tr>
+  <tr><td>Coil</td><td>2.7.0</td><td>Asenkron görsel yükleme, önbellekleme, beyaz arka plan dekupe dönüşümü</td></tr>
+  <tr><td>ViewPager2</td><td>1.1.0</td><td>Ürün detayında kaydırılabilir fotoğraf galerisi</td></tr>
+  <tr><td>Android LocationManager</td><td>SDK 37</td><td>GPS konum okuma (<code>ACCESS_FINE_LOCATION</code>)</td></tr>
+  <tr><td>JUnit 4</td><td>4.13.2</td><td>21 birim testi (5 test sınıfı)</td></tr>
+</table>
+
+<h3>2.2. Veritabanı Tasarımı — Varlık-İlişki Diyagramı (ERD)</h3>
+<p>Cloud Firestore belge tabanlı olduğundan ürün varyantları ve sipariş kalemleri ilgili belge içinde gömülü tutulur. Kullanıcı–sipariş ilişkisi 1:N, sipariş–sipariş kalemi 1:N, ürün–varyant 1:N şeklindedir. Şube bilgileri uygulama içi katalogdan sağlanır ve yedek dosyada <i>stores</i> koleksiyonu olarak da yer alır.</p>
+<div class="fig"><img src="../Ekran_Goruntuleri/09_Veritabani_ERD_Diyagrami.png" alt="ERD" style="width:92%"><div class="cap">Şekil 1. SuppApp Cloud Firestore Varlık-İlişki Diyagramı (ERD)</div></div>
+
+<h3>2.3. Sistem Akış Diyagramı</h3>
+<p>Kullanıcı Firebase Auth ile giriş yaptıktan sonra Firestore’daki <code>isActive</code> ve <code>role</code> alanları denetlenir. Dondurulmuş hesap girişi engellenir; <i>user</i> müşteri akışına, <i>admin</i> yönetici akışına yönlendirilir.</p>
+<div class="fig"><img src="../Ekran_Goruntuleri/10_Sistem_Akis_Diyagrami.png" alt="Akış" style="width:86%"><div class="cap">Şekil 2. SuppApp sistem akış diyagramı (Flowchart)</div></div>
+
+<h3>2.4. Kritik Algoritmalar (Pseudocode)</h3>
+<p><b>Haversine ile en yakın şube.</b> Dünya yarıçapı R = 6371 km kabul edilerek kullanıcı ile her şube arasındaki kuş uçuşu mesafe hesaplanır ve artan sırada listelenir.</p>
+<pre>FOR EACH store IN stores:
+    dLat = rad(store.lat - user.lat) ; dLon = rad(store.lon - user.lon)
+    a = sin²(dLat/2) + cos(rad(user.lat)) * cos(rad(store.lat)) * sin²(dLon/2)
+    store.distanceKm = 2 * R * atan2(√a, √(1-a))
+SORT stores BY distanceKm ASC ; ASYNC fetch Open-Meteo temperature(store) ; fallback = 19.5 °C</pre>
+<p><b>Canlı döviz ve görsel senkronu.</b> Boyut veya aroma seçildiğinde fiyat, servis başı maliyet, USD karşılığı ve galeri birlikte güncellenir.</p>
+<pre>rate = CurrencyRepository.getUsdTryRate()  // Frankfurter; hata/çevrimdışı -> güvenli varsayılan kur
+usd  = variant.price / rate
+image = variant.flavorImages[flavor] ?: variant.imageUrl ?: product.imageUrl
+gallery = [image] + variant.galleryImages ; viewPager.scrollTo(0)</pre>
+<p><b>Beyaz arka plan dekupe.</b> Düz beyaz zeminli JPEG görseller için dört köşe pikseli kontrol edilir; zemin beyaz değilse (şeffaf WebP veya renkli stüdyo fonu) görsele dokunulmaz. Beyaz ise dış kenarlardan başlayan BFS (flood-fill) yalnızca bağlantılı dış beyaz pikselleri şeffaflaştırır, kutu üzerindeki beyaz yazılar korunur.</p>
+<p><b>Rol tabanlı yetkilendirme.</b> <code>login()</code> başarılı Auth sonrası <code>users/{uid}</code> belgesini okur; <code>isActive == false</code> ise <code>signOut()</code> çağrılır. <code>role == "admin"</code> ise alt menüde Admin sekmesi görünür kılınır.</p>
+
+<h2>3. DENEYSEL SONUÇLAR VE UYGULAMA ARAYÜZLERİ</h2>
+<p>Aşağıdaki ekran görüntüleri uygulamanın Android emülatöründe (Medium Phone, API 37) çalışan debug sürümünden alınmıştır.</p>
+<div class="grid">
+  <div class="cell"><img src="../Ekran_Goruntuleri/01_Giris_ve_Kayit_Ekrani.png"><div class="cap">(a) Giriş / Kayıt</div></div>
+  <div class="cell"><img src="../Ekran_Goruntuleri/02_Ana_Vitrin_ve_Arama_Ekrani.png"><div class="cap">(b) Vitrin, arama, sırala/filtrele</div></div>
+  <div class="cell"><img src="../Ekran_Goruntuleri/03_Urun_Detay_ve_Canli_Kur_Ekrani.png"><div class="cap">(c) Ürün detay, canlı USD kuru</div></div>
+  <div class="cell"><img src="../Ekran_Goruntuleri/04_Magazalar_GPS_ve_Hava_Durumu_Ekrani.png"><div class="cap">(d) Mağazalar, GPS, hava durumu</div></div>
+</div>
+<div class="grid">
+  <div class="cell"><img src="../Ekran_Goruntuleri/05_Sepet_ve_Odeme_Ekrani.png"><div class="cap">(e) Sepet ve sipariş</div></div>
+  <div class="cell"><img src="../Ekran_Goruntuleri/06_Profil_ve_Siparis_Takibi_Ekrani.png"><div class="cap">(f) Profil ve sipariş takibi</div></div>
+  <div class="cell"><img src="../Ekran_Goruntuleri/07_Admin_Urun_ve_Stok_Yonetimi_Ekrani.png"><div class="cap">(g) Admin ürün/stok yönetimi</div></div>
+  <div class="cell"><img src="../Ekran_Goruntuleri/08_Admin_Siparis_ve_Kullanici_CRUD_Ekrani.png"><div class="cap">(h) Admin sipariş ve kullanıcı yönetimi</div></div>
+</div>
+<p style="text-align:center;font-size:8.8pt;font-style:italic;margin-top:-2px">Şekil 3. SuppApp’in 8 ana ekranı</p>
+
+<h3>3.1. Ekranların Teknik Özeti</h3>
+<ol>
+  <li><b>Giriş/Kayıt (AuthFragment):</b> TabLayout ile iki mod; kayıtta Ad Soyad zorunlu; Firebase hata kodları Türkçeye çevrilir; şifre sıfırlama e-postası gönderilir.</li>
+  <li><b>Vitrin (HomeFragment):</b> Türkçe karakter duyarsız arama (180 ms debounce), 5 seçenekli sıralama, marka/fiyat/stok filtresi, Grid/Liste geçişi.</li>
+  <li><b>Ürün Detay:</b> Boyut × aroma ambalaj galerisi, aromaya göre renklendirme ve arka plan, servis başı maliyet, Frankfurter API ile USD karşılığı, stok durumuna göre sepet butonu.</li>
+  <li><b>Mağazalar:</b> 5 şube (Sultanbeyli, İzmit, Kadıköy, Trabzon, Ankara Çankaya); GPS izni çalışma zamanında istenir; Open-Meteo sıcaklığı; harita ve arama kısayolları.</li>
+  <li><b>Sepet:</b> Adet yönetimi, TL ve USD toplam, Firestore <i>orders</i> koleksiyonuna sipariş yazma.</li>
+  <li><b>Profil:</b> Ad, e-posta, şifre güncelleme; şifre sıfırlama; sipariş durumu takibi; hesabı dondurma.</li>
+  <li><b>Admin Ürün:</b> Ürün ekleme, düzenleme (açıklama, fiyat, stok, fotoğraf), satışa sunma/kaldırma, silme.</li>
+  <li><b>Admin Sipariş &amp; Kullanıcı:</b> Siparişi “Bekliyor → Onaylandı” yapma; 10+ kullanıcıda güncelle, dondur, sil.</li>
+</ol>
+
+<h3>3.2. Test ve Doğrulama Sonuçları</h3>
+<table class="t">
+  <tr><th style="width:34%">Doğrulama</th><th style="width:26%">Yöntem</th><th>Sonuç</th></tr>
+  <tr><td>Birim testleri</td><td><code>gradlew :app:testDebugUnitTest</code></td><td>21 test, 0 hata (AuthAndCatalogRole 6, Currency 5, StoreRepository 5, FirebaseModel 4, Example 1)</td></tr>
+  <tr><td>Derleme</td><td><code>gradlew :app:assembleDebug</code></td><td>BUILD SUCCESSFUL; debug APK üretildi</td></tr>
+  <tr><td>Katalog görselleri</td><td><code>scripts/verify_images.ps1</code></td><td>Tüm katalog URL’leri HTTP 200 ve <i>image/*</i>; aynı varyantta tekrarlanan aroma/boyut görseli yok</td></tr>
+  <tr><td>REST API 1 — Frankfurter</td><td>Retrofit <code>enqueue()</code></td><td>Canlı USD/TRY alınır; hata durumunda güvenli varsayılan kur kullanılır</td></tr>
+  <tr><td>REST API 2 — Open-Meteo</td><td>Retrofit <code>enqueue()</code></td><td>Şube sıcaklığı alınır; hata durumunda varsayılan 19.5 °C</td></tr>
+  <tr><td>Veri miktarı</td><td>Katalog + Firestore tohumlama</td><td>63 ürün, 99 varyant; 10+ kullanıcı, 5+ sipariş, 15 ürün Firestore’a tohumlanır</td></tr>
+</table>
+
+<h2>4. SONUÇ VE KAZANIMLAR</h2>
+<p>Çalışmada Firebase tabanlı kimlik doğrulama ve rol yönetimi, Cloud Firestore ile çok kullanıcılı veri yönetimi, iki dış REST API tüketimi ve GPS sensörü tek bir Android uygulamasında birleştirilmiştir. Boyut × aroma bazlı görsel eşleme, servis başı maliyet ve canlı dolar karşılığı, kullanıcının ürün seçimini kolaylaştırırken; Admin paneli işletme tarafındaki ürün, kullanıcı ve sipariş süreçlerini tek yerden yönetilebilir hale getirmiştir. Kazanımlar: modern Android mimarisi (Single-Activity, ViewBinding, Navigation), asenkron ağ iletişimi ve hata toleransı (varsayılan kur/sıcaklık), çalışma zamanı izin yönetimi ve otomatik doğrulama betikleri. Gelecek çalışmalar: sanal POS ödeme, FCM ile sipariş bildirimi, barkod tarama.</p>
+
+<h2>5. KAYNAKÇA</h2>
+<ol class="refs">
+  <li>Google, “Guide to app architecture,” Android Developers, [Online]. Available: https://developer.android.com/topic/architecture</li>
+  <li>Google, “Firebase Authentication and Cloud Firestore for Android,” Firebase Documentation, [Online]. Available: https://firebase.google.com/docs/android/setup</li>
+  <li>Square, Inc., “Retrofit — a type-safe HTTP client for Android and Java,” [Online]. Available: https://square.github.io/retrofit/</li>
+  <li>Frankfurter, “Foreign exchange rates and currency conversion API,” [Online]. Available: https://www.frankfurter.app/docs/</li>
+  <li>Open-Meteo, “Free weather forecast API,” [Online]. Available: https://open-meteo.com/en/docs</li>
+  <li>Google, “Material Design 3,” [Online]. Available: https://m3.material.io/</li>
+  <li>R. W. Sinnott, “Virtues of the Haversine,” <i>Sky and Telescope</i>, vol. 68, no. 2, p. 159, 1984.</li>
+  <li>Coil Contributors, “Coil — image loading for Android backed by Kotlin Coroutines,” [Online]. Available: https://coil-kt.github.io/coil/</li>
+</ol>
+
+</body>
+</html>
