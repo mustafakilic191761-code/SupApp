@@ -194,7 +194,7 @@ def make_erd():
     W, H = 1400, 850
     img = Image.new("RGB", (W, H), hex2rgb("#F8FAFC"))
     d = ImageDraw.Draw(img)
-    d.text((W / 2, 36), "SuppApp — Cloud Firestore NoSQL Varlık-İlişki Diyagramı (ERD)", font=font(30, True), fill=hex2rgb("#0F172A"), anchor="mm")
+    d.text((W / 2, 36), "SuppApp - Cloud Firestore NoSQL Varlık-İlişki Diyagramı (ERD)", font=font(30, True), fill=hex2rgb("#0F172A"), anchor="mm")
     d.text((W / 2, 70), "Kocaeli Üniversitesi • TBL223 Mobil Uygulama Geliştirme • Mustafa Kılıç", font=font(17), fill=hex2rgb("#64748B"), anchor="mm")
 
     users = table_box(d, 40, 100, 320, "USERS", hex2rgb("#2563EB"), [
@@ -271,7 +271,7 @@ def make_flow():
     W, H = 1400, 900
     img = Image.new("RGB", (W, H), hex2rgb("#F8FAFC"))
     d = ImageDraw.Draw(img)
-    d.text((W / 2, 34), "SuppApp — Sistem Akış Diyagramı (Flowchart)", font=font(30, True), fill=hex2rgb("#0F172A"), anchor="mm")
+    d.text((W / 2, 34), "SuppApp - Sistem Akış Diyagramı (Flowchart)", font=font(30, True), fill=hex2rgb("#0F172A"), anchor="mm")
     d.text((W / 2, 66), "Kocaeli Üniversitesi • TBL223 Mobil Uygulama Geliştirme • Mustafa Kılıç", font=font(17), fill=hex2rgb("#64748B"), anchor="mm")
 
     BLUE, BLUE_D = hex2rgb("#2563EB"), hex2rgb("#1E3A8A")
