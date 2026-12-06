@@ -2,203 +2,394 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>SuppApp - TBL223 Proje Raporu</title>
-<!--
-  DUZENLEME NOTU (Mustafa Kilic):
-  1) Asagidaki tabloda sari renkle isaretlenen "OGRENCI NO" ve "DRIVE LINKI" kisimlarini kendi bilgilerinizle degistirin.
-  2) Dosyayi kaydedip klasordeki "Raporu_PDF_Guncelle.bat" dosyasina cift tiklayin.
--->
+<title>251307013 - Mustafa Kılıç - SuppApp TBL223 Proje Raporu</title>
 <style>
-  @page { size: A4; margin: 15mm 16mm 15mm 16mm; }
-  * { box-sizing: border-box; }
+  @page {
+    size: A4;
+    margin: 14mm 13mm 14mm 13mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
   body {
-    font-family: "Times New Roman", serif;
-    font-size: 10.5pt;
-    line-height: 1.38;
-    color: #111111;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 9.8pt;
+    line-height: 1.29;
+    color: #000000;
     margin: 0;
+    padding: 0;
     text-align: justify;
   }
-  .head {
+
+  /* IEEE Ust Baslik ve Yazar Blogu (Tam Genislik, Ortali) */
+  .paper-header {
     text-align: center;
-    border-bottom: 1.5px solid #1E3A8A;
-    padding-bottom: 6px;
     margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 0.8pt solid #94A3B8;
   }
-  .head .uni { font-size: 11pt; font-weight: bold; }
-  .head .dept { font-size: 10pt; margin-top: 1px; }
-  .head h1 { font-size: 14pt; margin: 6px 0 3px; color: #1E3A8A; }
-  .meta { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-size: 9.8pt; }
-  .meta td { border: 1px solid #94A3B8; padding: 3.5px 7px; vertical-align: top; }
-  .meta td.k { background: #E2E8F0; font-weight: bold; width: 18%; }
-  .edit { background: #FEF9C3; padding: 0 3px; }
-  h2 {
-    font-size: 11.8pt;
-    color: #1E3A8A;
-    border-bottom: 1px solid #CBD5E1;
-    margin: 11px 0 5px;
-    padding-bottom: 2px;
-    page-break-after: avoid;
+  .paper-course {
+    font-size: 9pt;
+    letter-spacing: 0.2px;
+    color: #1E293B;
+    margin-bottom: 4px;
   }
-  h3 {
-    font-size: 10.6pt;
-    margin: 8px 0 3px;
+  .paper-title {
+    font-size: 17.5pt;
+    font-weight: bold;
+    line-height: 1.18;
+    color: #000000;
+    margin: 3px 0 7px 0;
+  }
+  .paper-author-name {
+    font-size: 11pt;
+    font-weight: bold;
+    margin-bottom: 1px;
+  }
+  .paper-author-affil {
+    font-size: 9.6pt;
+    font-style: italic;
+    line-height: 1.25;
     color: #111827;
+  }
+  .links-box {
+    margin: 7px auto 2px auto;
+    padding: 5px 10px;
+    border: 0.8pt solid #CBD5E1;
+    background-color: #F8FAFC;
+    text-align: left;
+    font-size: 8.9pt;
+    line-height: 1.35;
+  }
+  .links-box div {
+    margin: 1px 0;
+    word-break: break-all;
+  }
+  .links-box a {
+    color: #1D4ED8;
+    text-decoration: none;
+  }
+
+  /* IEEE Cift Sutunlu Govde */
+  .two-col {
+    column-count: 2;
+    column-gap: 7mm;
+    column-fill: balance;
+  }
+
+  /* IEEE Ozet ve Anahtar Kelimeler */
+  .abstract-p {
+    font-size: 9.2pt;
+    line-height: 1.26;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+  }
+  .abstract-label {
+    font-style: italic;
+  }
+  .keywords-p {
+    font-size: 9.2pt;
+    line-height: 1.26;
+    font-weight: bold;
+    margin: 0 0 8px 0;
+  }
+
+  /* IEEE Bolum Basliklari (Romen Rakamli, Ortali, Kucuk Buyuk Harf) */
+  h2.ieee-sec {
+    font-size: 10.2pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 9px 0 4px 0;
+    break-after: avoid;
     page-break-after: avoid;
   }
-  p { margin: 0 0 6px; }
-  ol.plain { margin: 3px 0 6px 18px; padding: 0; }
-  ol.plain li { margin-bottom: 2px; }
-  table.t { width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 9.2pt; page-break-inside: avoid; }
-  table.t th { background: #1E3A8A; color: #ffffff; padding: 3.5px 6px; text-align: left; }
-  table.t td { border: 1px solid #CBD5E1; padding: 3px 6px; vertical-align: top; }
-  table.t tr:nth-child(even) td { background: #F8FAFC; }
-  .fig { text-align: center; margin: 6px 0 8px; page-break-inside: avoid; }
-  .fig img { max-width: 100%; border: 1px solid #CBD5E1; }
-  .fig .cap { font-size: 9pt; font-style: italic; color: #334155; margin-top: 3px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 5px 0 7px; page-break-inside: avoid; }
-  .grid .cell { text-align: center; }
-  .grid img { width: 100%; border: 1px solid #94A3B8; border-radius: 3px; }
-  .grid .cap { font-size: 8.2pt; line-height: 1.18; margin-top: 2px; color: #111827; }
-  pre {
-    background: #F8FAFC;
-    border: 1px solid #CBD5E1;
-    padding: 5px 8px;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 8.5pt;
-    line-height: 1.28;
-    margin: 4px 0 7px;
-    white-space: pre-wrap;
+  /* IEEE Alt Bolum Basliklari (A., B., Italik Sola Dayali) */
+  h3.ieee-sub {
+    font-size: 9.8pt;
+    font-weight: normal;
+    font-style: italic;
+    text-align: left;
+    margin: 6px 0 3px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 5px 0;
+    text-indent: 3.5mm;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  ol.screen-list {
+    margin: 3px 0 6px 15px;
+    padding: 0;
+  }
+  ol.screen-list li {
+    margin-bottom: 3px;
+    text-align: justify;
+  }
+
+  /* Tam Genislik Tablo ve Sekil Bloklari (column-span: all) */
+  .span-block {
+    column-span: all;
+    margin: 7px 0;
+    break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .table-cap {
+    text-align: center;
+    font-size: 8.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    margin-bottom: 3px;
+    font-weight: bold;
+  }
+  table.ieee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+    line-height: 1.24;
+  }
+  table.ieee-table th {
+    border-top: 1.2pt solid #000000;
+    border-bottom: 0.8pt solid #000000;
+    padding: 3px 5px;
+    text-align: left;
+    font-weight: bold;
+    background-color: #F8FAFC;
+  }
+  table.ieee-table td {
+    border-bottom: 0.5pt solid #CBD5E1;
+    padding: 2.8px 5px;
+    vertical-align: top;
     text-align: left;
   }
-  .refs { font-size: 9.2pt; margin: 3px 0 0 18px; padding: 0; }
-  .refs li { margin-bottom: 2.5px; }
+  table.ieee-table tr:last-child td {
+    border-bottom: 1.2pt solid #000000;
+  }
+
+  .fig-box {
+    text-align: center;
+  }
+  .fig-box img {
+    max-width: 100%;
+    border: 0.6pt solid #CBD5E1;
+  }
+  .fig-cap {
+    font-size: 8.8pt;
+    margin-top: 3px;
+    text-align: center;
+    color: #111827;
+  }
+
+  /* 8 Ekran 4x2 Izgara */
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+  .screens-grid .cell {
+    text-align: center;
+  }
+  .screens-grid img {
+    width: 100%;
+    border: 0.6pt solid #94A3B8;
+    border-radius: 2px;
+  }
+  .screens-grid .sc-cap {
+    font-size: 7.8pt;
+    line-height: 1.15;
+    margin-top: 2px;
+  }
+
+  /* Pseudocode Kutulari (Sutun Ici) */
+  pre.pseudo {
+    background-color: #F8FAFC;
+    border: 0.6pt solid #94A3B8;
+    padding: 4.5px 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.8pt;
+    line-height: 1.24;
+    margin: 3px 0 6px 0;
+    white-space: pre-wrap;
+    text-align: left;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* IEEE Kaynakca ([1], [2]...) */
+  .ref-list {
+    list-style: none;
+    margin: 3px 0 0 0;
+    padding: 0;
+    font-size: 8.6pt;
+    line-height: 1.25;
+  }
+  .ref-list li {
+    padding-left: 18px;
+    text-indent: -18px;
+    margin-bottom: 3px;
+    text-align: left;
+  }
 </style>
 </head>
 <body>
 
-<div class="head">
-  <div class="uni">T.C. KOCAELİ ÜNİVERSİTESİ - TEKNOLOJİ FAKÜLTESİ</div>
-  <div class="dept">Bilişim Sistemleri Mühendisliği Bölümü - TBL223 Mobil Uygulama Geliştirme Dersi Proje Raporu</div>
-  <h1>SuppApp: Sporcu Takviye Gıdaları Mobil Alışveriş ve Mağaza Yönetim Uygulaması</h1>
+<div class="paper-header">
+  <div class="paper-course">T.C. Kocaeli Üniversitesi - Teknoloji Fakültesi - TBL223 Mobil Uygulama Geliştirme Dersi Proje Raporu</div>
+  <div class="paper-title">SuppApp: Sporcu Takviye Gıdaları Mobil Alışveriş ve Mağaza Yönetim Uygulaması</div>
+  <div class="paper-author-name">Mustafa Kılıç (Öğrenci No: 251307013)</div>
+  <div class="paper-author-affil">
+    Bilişim Sistemleri Mühendisliği Bölümü, Teknoloji Fakültesi<br>
+    Kocaeli Üniversitesi, Kocaeli, Türkiye
+  </div>
+  <div class="links-box">
+    <div><b>GitHub Deposu:</b> <a href="https://github.com/mustafakilic191761-code/SupApp">https://github.com/mustafakilic191761-code/SupApp</a></div>
+    <div><b>Google Drive (Kaynak Kod + Veritabanı Yedeği + APK ZIP):</b> <a href="https://drive.google.com/file/d/17fa22BQ5R6aDIaUgddPhzfyZtfv7quQ2/view?usp=sharing">https://drive.google.com/file/d/17fa22BQ5R6aDIaUgddPhzfyZtfv7quQ2/view?usp=sharing</a></div>
+  </div>
 </div>
 
-<table class="meta">
-  <tr><td class="k">Hazırlayan</td><td>Mustafa Kılıç</td><td class="k">Öğrenci No</td><td><span class="edit">ÖĞRENCİ NO</span></td></tr>
-  <tr><td class="k">GitHub Deposu</td><td colspan="3"><a href="https://github.com/mustafakilic191761-code/SupApp" style="color:#1D4ED8;text-decoration:none;">https://github.com/mustafakilic191761-code/SupApp</a></td></tr>
-  <tr><td class="k">Google Drive (ZIP)</td><td colspan="3"><span class="edit">DRIVE LİNKİ (Bağlantıya sahip herkes görüntüleyebilir)</span></td></tr>
-</table>
+<div class="two-col">
 
-<h2>ÖZET</h2>
-<p>Bu projede sporcu takviye ürünleri (protein tozu, kreatin, pre-workout, amino asit, vitamin ve gainer) satan bir mağaza için Android tabanlı mobil alışveriş ve yönetim uygulaması olan SuppApp geliştirilmiştir. Uygulama Kotlin diliyle yazılmış olup kullanıcı girişi ve rol ayrımı (yönetici ve müşteri) için Firebase Authentication, verilerin bulutta tutulması için ise Cloud Firestore veritabanı kullanılmıştır. Ürün detay ve sepet ekranlarında TL fiyatlarının güncel dolar karşılığını göstermek amacıyla Frankfurter döviz API servisi, fiziksel mağaza şubelerinin hava sıcaklığını göstermek amacıyla da Open-Meteo hava durumu API servisi Retrofit kütüphanesi ile projeye bağlanmıştır. Ayrıca cihazın GPS konum bilgisinden yararlanılarak kullanıcının beş farklı şubeye olan uzaklığı Haversine formülü ile hesaplanmış ve şubeler yakından uzağa doğru sıralanmıştır. Yönetici hesabıyla giriş yapıldığında ürün ekleme, güncelleme, stok kapatma, silme, müşteri siparişlerini onaylama ve kayıtlı kullanıcıları yönetme işlemleri uygulama içinden yapılabilmektedir.</p>
-<p><b>Anahtar Kelimeler:</b> Android, Kotlin, Firebase Authentication, Cloud Firestore, Retrofit, REST API, GPS, Mobil Uygulama.</p>
+  <p class="abstract-p no-indent"><span class="abstract-label">Özet:</span> Bu çalışmada sporcu takviye ürünleri (protein tozu, kreatin, pre-workout, amino asit, vitamin ve gainer) satan bir mağaza için Android tabanlı mobil alışveriş ve yönetim uygulaması olan SuppApp geliştirilmiştir. Uygulama Kotlin programlama dili ile yazılmış, kullanıcı girişi ve rol ayrımı (yönetici ve müşteri) için Firebase Authentication, verilerin bulutta tutulması için ise Cloud Firestore veritabanı kullanılmıştır. Ürün detay ve sepet ekranlarında TL fiyatlarının güncel dolar karşılığını göstermek amacıyla Frankfurter döviz API servisi, fiziksel mağaza şubelerinin hava sıcaklığını göstermek amacıyla da Open-Meteo hava durumu API servisi Retrofit kütüphanesi ile projeye bağlanmıştır. Ayrıca cihazın GPS sensöründen alınan konum bilgisiyle kullanıcının beş farklı şubeye olan uzaklığı Haversine formülü ile hesaplanmış ve şubeler yakından uzağa sıralanmıştır. Yönetici hesabıyla giriş yapıldığında ürün ekleme, güncelleme, stok kapatma, silme, müşteri siparişlerini onaylama ve kayıtlı kullanıcıları yönetme işlemleri uygulama içinden yapılabilmektedir.</p>
 
-<h2>1. GİRİŞ</h2>
-<p>Sporcu besinleri alışverişinde aynı ürünün farklı gramajları ve aromaları bulunduğundan, kullanıcıların toplam fiyat yanında servis başına düşen ücreti görmesi karar verme açısından önem taşımaktadır. Birçok alışveriş uygulamasında kullanıcı gramajı veya aromayı değiştirdiğinde ekrandaki ürün kutusu aynı kalmakta, seçilen boyuta ait ambalaj ve içerik bilgisi net olarak incelenememektedir. Buna ek olarak ithal hammaddeli ürünlerde döviz karşılığını görmek ve ürünü elden teslim alabilmek için en yakın fiziksel mağazayı bulmak kullanıcıların sık ihtiyaç duyduğu özellikler arasındadır.</p>
-<p>Bu çalışmanın amacı, TBL223 Mobil Uygulama Geliştirme dersi kapsamında hem müşterilerin hem de mağaza yöneticisinin kullanabileceği bulut veritabanlı bir Android uygulaması hazırlamaktır. Müşteri tarafında kategori filtreleme, arama, sıralama, boyut ve aromaya göre değişen ürün görselleri, sepet yönetimi, sipariş takibi ve profil işlemleri yer almaktadır. Yönetici tarafında ise envanterdeki ürünleri düzenleme, satışa açıp kapatma, yeni ürün ekleme, gelen siparişleri onaylama ve kullanıcı hesaplarını kontrol etme işlevleri bir araya getirilmiştir.</p>
+  <p class="keywords-p no-indent"><span class="abstract-label">Anahtar Kelimeler:</span> Android, Kotlin, Firebase Authentication, Cloud Firestore, Retrofit, REST API, GPS, Mobil Uygulama.</p>
 
-<h2>2. YÖNTEM</h2>
-<h3>2.1. Uygulama Mimarisi ve Kullanılan Teknolojiler</h3>
-<p>Proje Android Studio ortamında Kotlin programlama dili ile geliştirilmiştir. Uygulamada tek bir ana etkinlik (MainActivity) üzerinde çalışan sekiz farklı ekran (Fragment) yapısı tercih edilmiş ve ekran geçişleri Jetpack Navigation bileşeni ile yönetilmiştir. Arayüz elemanlarına erişim için ViewBinding kullanılmış, alt gezinme menüsündeki yönetici sekmesi ise giriş yapan hesabın rolüne göre gizlenip açılacak şekilde ayarlanmıştır. Projede kullanılan temel kütüphaneler Tablo 1'de verilmiştir.</p>
+  <h2 class="ieee-sec">I. GİRİŞ</h2>
+  <p>Sporcu besinleri alışverişinde aynı ürünün farklı gramajları ve aromaları bulunduğundan, kullanıcıların toplam fiyat yanında servis başına düşen ücreti görmesi ürün karşılaştırması açısından önem taşımaktadır. Pek çok alışveriş uygulamasında kullanıcı gramajı veya aromayı değiştirdiğinde ekrandaki ürün kutusu sabit kalmakta, seçilen boyuta ait ambalaj ve besin etiketi net biçimde incelenememektedir. Bunun yanında ithal hammaddeli takviyelerde döviz karşılığını görmek ve ürünü elden teslim alabilmek için en yakın fiziksel şubeyi konum üzerinden bulmak da kullanıcıların sık ihtiyaç duyduğu özellikler arasındadır.</p>
+  <p>Bu projenin amacı, TBL223 Mobil Uygulama Geliştirme dersi isterleri doğrultusunda hem müşterilerin hem de mağaza yöneticisinin kullanabileceği bulut veritabanlı bir Android uygulaması geliştirmektir. Müşteri tarafında kategori filtreleme, arama, sıralama, boyut ve aromaya göre değişen ürün görselleri, sepet yönetimi, sipariş takibi ve profil güncelleme işlemleri yer almaktadır. Yönetici tarafında ise envanterdeki ürünleri düzenleme, stok kontrolü ile satışa açıp kapatma, yeni ürün ekleme, gelen siparişleri onaylama ve kayıtlı kullanıcı hesaplarını yönetme işlevleri bir araya getirilmiştir.</p>
 
-<table class="t">
-  <tr><th style="width:28%">Teknoloji / Kütüphane</th><th style="width:14%">Sürüm</th><th>Projede Kullanım Amacı</th></tr>
-  <tr><td>Kotlin ve Android SDK</td><td>2.3.21 / API 37</td><td>Uygulama iş mantığının yazılması (minimum Android 7.0 - API 24 desteği)</td></tr>
-  <tr><td>Material Design 3</td><td>1.10.0</td><td>Kart yapıları, sekmeler, kategori çipleri, giriş kutuları ve alt menü tasarımı</td></tr>
-  <tr><td>Jetpack Navigation</td><td>2.8.8</td><td>Sekiz ekran arasındaki geçişlerin ve ürün kimliği aktarımının yönetimi</td></tr>
-  <tr><td>Firebase Authentication</td><td>BOM 33.7.0</td><td>E-posta ve şifre ile kayıt olma, giriş yapma ve şifre sıfırlama işlemleri</td></tr>
-  <tr><td>Cloud Firestore</td><td>BOM 33.7.0</td><td>Kullanıcılar, ürünler ve siparişlerin tutulduğu NoSQL bulut veritabanı</td></tr>
-  <tr><td>Retrofit 2 ve Gson</td><td>2.11.0</td><td>Döviz kuru ve hava durumu REST API servislerinden JSON veri çekilmesi</td></tr>
-  <tr><td>Coil ve ViewPager2</td><td>2.7.0 / 1.1.0</td><td>Ürün fotoğraflarının internetten yüklenmesi ve kaydırılabilir ürün galerisi</td></tr>
-  <tr><td>Android LocationManager</td><td>SDK 37</td><td>Cihazın GPS sensöründen enlem ve boylam koordinatlarının alınması</td></tr>
-</table>
+  <h2 class="ieee-sec">II. YÖNTEM</h2>
+  <h3 class="ieee-sub">A. Uygulama Mimarisi ve Kullanılan Teknolojiler</h3>
+  <p>Uygulama Android Studio ortamında Kotlin dili ile geliştirilmiştir. Tek bir ana etkinlik (MainActivity) üzerinde çalışan sekiz farklı ekran (Fragment) mimarisi tercih edilmiş ve ekranlar arası geçişler Jetpack Navigation bileşeni ile kurgulanmıştır. Arayüz elemanlarına erişimde ViewBinding kullanılmış, alt gezinme menüsündeki yönetici sekmesi ise giriş yapan hesabın rolüne göre otomatik olarak gösterilip gizlenecek biçimde ayarlanmıştır. Ürün kataloğu bakım kolaylığı sağlaması amacıyla kategori bazlı ayrı modül dosyalarına bölünmüştür. Projede kullanılan temel kütüphaneler Tablo I'de özetlenmiştir.</p>
 
-<h3>2.2. Veritabanı Yapısı ve Varlık-İlişki Diyagramı (ERD)</h3>
-<p>Veritabanı olarak belge tabanlı çalışan Google Cloud Firestore kullanılmıştır. Sistemde kullanıcı kayıtları <i>users</i>, ürün verileri <i>products</i>, müşteri siparişleri <i>orders</i> koleksiyonlarında saklanmakta; mağaza bilgileri ise uygulama verisi ve yedek dosyasında <i>stores</i> yapısında tutulmaktadır. Bir kullanıcı birden fazla sipariş verebilmekte (1:N), her sipariş birden fazla ürün kalemi içermekte (1:N) ve her ürünün kendi altında farklı gramaj varyantları yer almaktadır. Veritabanı şeması Şekil 1'de gösterilmiştir.</p>
+  <div class="span-block">
+    <div class="table-cap">Tablo I: Projede Kullanılan Temel Teknolojiler ve Kütüphaneler</div>
+    <table class="ieee-table">
+      <tr><th style="width:27%">Teknoloji / Kütüphane</th><th style="width:14%">Sürüm</th><th>Projede Kullanım Amacı</th></tr>
+      <tr><td>Kotlin ve Android SDK</td><td>2.3.21 / API 37</td><td>Uygulama iş mantığının geliştirilmesi (minimum Android 7.0 - API 24 desteği)</td></tr>
+      <tr><td>Material Design 3</td><td>1.10.0</td><td>Kart yapıları, sekmeler, kategori çipleri, metin giriş alanları ve alt menü bileşenleri</td></tr>
+      <tr><td>Jetpack Navigation</td><td>2.8.8</td><td>Sekiz Fragment ekranı arasındaki geçişlerin ve ürün kimliği aktarımının yönetimi</td></tr>
+      <tr><td>Firebase Authentication</td><td>BOM 33.7.0</td><td>E-posta ve şifre ile kayıt olma, giriş yapma, oturum saklama ve şifre sıfırlama</td></tr>
+      <tr><td>Cloud Firestore</td><td>BOM 33.7.0</td><td>Kullanıcılar, ürünler ve siparişlerin tutulduğu gerçek zamanlı NoSQL bulut veritabanı</td></tr>
+      <tr><td>Retrofit 2 ve Gson</td><td>2.11.0</td><td>Döviz kuru (Frankfurter) ve hava durumu (Open-Meteo) REST API'lerinden JSON veri çekilmesi</td></tr>
+      <tr><td>Coil ve ViewPager2</td><td>2.7.0 / 1.1.0</td><td>Ürün fotoğraflarının internetten önbellekli yüklenmesi ve kaydırılabilir ürün galerisi</td></tr>
+      <tr><td>Android LocationManager ve JUnit</td><td>SDK 37 / 4.13.2</td><td>Cihaz GPS sensöründen konum okunması ve birim testlerinin çalıştırılması</td></tr>
+    </table>
+  </div>
 
-<div class="fig"><img src="../Ekran_Goruntuleri/09_Veritabani_ERD_Diyagrami.png" alt="ERD" style="width:90%"><div class="cap">Şekil 1. Veritabanı varlık-ilişki diyagramı (ERD)</div></div>
+  <h3 class="ieee-sub">B. Veritabanı Yapısı ve Varlık-İlişki Diyagramı</h3>
+  <p>Uygulamada belge tabanlı çalışan Google Cloud Firestore NoSQL veritabanı kullanılmıştır. Kullanıcı hesapları <i>users</i>, ürün bilgileri <i>products</i>, müşteri siparişleri ise <i>orders</i> koleksiyonlarında saklanmakta; fiziksel şube verileri uygulama içinde ve veritabanı yedeğinde <i>stores</i> yapısında tutulmaktadır. Bir kullanıcı birden fazla sipariş oluşturabilmekte (1:N), her sipariş birden fazla sipariş kalemi barındırmakta (1:N) ve her ürünün altında farklı gramaj varyantları yer almaktadır. Sistemin ilk açılışında koleksiyonlarda yeterli veri yoksa örnek kullanıcı, ürün ve sipariş kayıtları otomatik olarak veritabanına eklenmektedir. Veritabanı şeması Şekil 1'de verilmiştir.</p>
 
-<h3>2.3. Sistem İşleyişi ve Akış Diyagramı</h3>
-<p>Uygulama açıldığında kullanıcı giriş veya kayıt ekranı ile karşılaşır. Giriş işlemi sonrasında Firestore üzerinden kullanıcının aktiflik durumu ve rolü okunur. Hesabı dondurulmuş olan kullanıcıların girişi engellenir; aktif kullanıcılardan müşteri rolünde olanlar alışveriş ekranlarına, yönetici rolünde olanlar ise ek olarak yönetim paneline erişir. Genel sistem akışı Şekil 2'de yer almaktadır.</p>
+  <div class="span-block fig-box" style="margin: 10px 0;">
+    <img src="../Ekran_Goruntuleri/09_Veritabani_ERD_Diyagrami.png" alt="ERD" style="width:98%">
+    <div class="fig-cap">Şekil 1. SuppApp Cloud Firestore veritabanı varlık-ilişki diyagramı (ERD).</div>
+  </div>
 
-<div class="fig"><img src="../Ekran_Goruntuleri/10_Sistem_Akis_Diyagrami.png" alt="Sistem Akışı" style="width:84%"><div class="cap">Şekil 2. Uygulama genel akış diyagramı</div></div>
+  <h3 class="ieee-sub">C. Sistem İşleyişi ve Akış Diyagramı</h3>
+  <p>Uygulama başlatıldığında kullanıcı giriş ve kayıt ekranı açılır. Firebase Authentication ile doğrulama yapıldıktan sonra Firestore üzerindeki kullanıcı belgesinden <i>isActive</i> ve <i>role</i> alanları okunur. Hesabı dondurulmuş (pasif) olan kullanıcıların oturumu kapatılarak girişe izin verilmez. Aktif hesaplardan <i>user</i> rolüne sahip olanlar müşteri ekranlarına yönlendirilirken, <i>admin</i> rolüne sahip yönetici hesabında alt menüdeki yönetim sekmesi aktif hale gelir. Uygulamanın genel işleyişi Şekil 2'de gösterilmiştir.</p>
 
-<h3>2.4. Temel Algoritmalar (Pseudocode)</h3>
-<p>Mağazalar ekranında kullanıcının GPS konumuna göre beş şubenin (Sultanbeyli, İzmit, Kadıköy, Trabzon ve Ankara) mesafesini bulmak için küresel Haversine formülü kullanılmıştır. Ardından her şubenin koordinatı için Open-Meteo servisinden sıcaklık bilgisi çekilir.</p>
-<pre>SABIT R = 6371.0 // Dunya yaricapi (km)
+  <div class="span-block fig-box" style="margin: 10px 0;">
+    <img src="../Ekran_Goruntuleri/10_Sistem_Akis_Diyagrami.png" alt="Akış Diyagramı" style="width:94%">
+    <div class="fig-cap">Şekil 2. Kimlik doğrulama, müşteri işlemleri ve yönetici paneli sistem akış diyagramı.</div>
+  </div>
+
+  <h3 class="ieee-sub">D. Temel Algoritmalar (Pseudocode)</h3>
+  <p>Mağazalar ekranında kullanıcının GPS koordinatlarına göre beş şubenin (Sultanbeyli, İzmit, Kadıköy, Trabzon ve Ankara) kuş uçuşu uzaklığını kilometre cinsinden bulmak için küresel Haversine formülü uygulanmıştır. Hesaplama sonrasında şubeler en yakından en uzağa sıralanmakta ve her şube için Open-Meteo REST API üzerinden güncel sıcaklık değeri çekilmektedir.</p>
+
+  <pre class="pseudo">SABIT R = 6371.0 // Dunya yaricapi (km)
 HER sube ICIN subelerListesi:
-    dLat = radyan(sube.enlem - kullaniciEnlem)
-    dLon = radyan(sube.boylam - kullaniciBoylam)
-    a = sin(dLat/2)^2 + cos(radyan(kullaniciEnlem)) * cos(radyan(sube.enlem)) * sin(dLon/2)^2
-    sube.mesafeKm = 2 * R * atan2(karekok(a), karekok(1 - a))
-    sube.sicaklik = OpenMeteoAPI.sicaklikGetir(sube.enlem, sube.boylam)
+  dLat = radyan(sube.enlem - kullaniciEnlem)
+  dLon = radyan(sube.boylam - kullaniciBoylam)
+  a = sin(dLat/2)^2 + cos(radyan(kullaniciEnlem))
+      * cos(radyan(sube.enlem)) * sin(dLon/2)^2
+  sube.mesafeKm = 2 * R * atan2(kok(a), kok(1-a))
+  sube.sicaklik = OpenMeteoAPI.getir(sube.enlem,
+                                     sube.boylam)
 SIRALA subelerListesi ARTAN(sube.mesafeKm)</pre>
 
-<p>Giriş işleminde kimlik doğrulaması yapıldıktan sonra hesabın pasif (dondurulmuş) olup olmadığı ve kullanıcı rolü aşağıdaki adımlarla kontrol edilir.</p>
-<pre>FONKSIYON GirisVeRolKontrolu(eposta, sifre):
-    sonuc = FirebaseAuth.girisYap(eposta, sifre)
-    EGER sonuc BASARISIZ ISE DONDUR Hata("E-posta veya sifre hatali")
-    belge = Firestore.koleksiyon("users").belge(sonuc.uid).oku()
-    EGER belge.isActive == false ISE:
-        FirebaseAuth.cikisYap()
-        DONDUR Hata("Hesap dondurulmus durumdadir")
-    EGER belge.role == "admin" ISE AltMenudeAdminSekmesiniGoster()
-    DONDUR Basarili(belge)</pre>
+  <p>Kullanıcı girişinde dondurulmuş hesapların engellenmesi ve yönetici yetkisinin belirlenmesi ise aşağıdaki sözde kod adımlarıyla yürütülmektedir.</p>
 
-<h2>3. DENEYSEL SONUÇLAR</h2>
-<p>Geliştirilen uygulama Android Studio emülatöründe (API 37) çalıştırılarak tüm müşteri ve yönetici senaryoları test edilmiştir. Uygulamaya ait sekiz ekranın çalışma anındaki görüntüleri Şekil 3'te verilmiştir.</p>
+  <pre class="pseudo">FONKSIYON GirisVeRolKontrolu(eposta, sifre):
+  sonuc = FirebaseAuth.girisYap(eposta, sifre)
+  EGER sonuc BASARISIZ ISE
+    DONDUR Hata("E-posta veya sifre hatali")
+  belge = Firestore.users.belge(sonuc.uid).oku()
+  EGER belge.isActive == false ISE:
+    FirebaseAuth.cikisYap()
+    DONDUR Hata("Hesabiniz dondurulmustur")
+  EGER belge.role == "admin" ISE
+    AltMenudeAdminSekmesiniGoster()
+  DONDUR Basarili(belge)</pre>
 
-<div class="grid">
-  <div class="cell"><img src="../Ekran_Goruntuleri/01_Giris_ve_Kayit_Ekrani.png"><div class="cap">(a) Giriş ve kayıt ekranı</div></div>
-  <div class="cell"><img src="../Ekran_Goruntuleri/02_Ana_Vitrin_ve_Arama_Ekrani.png"><div class="cap">(b) Ana vitrin ve filtreleme</div></div>
-  <div class="cell"><img src="../Ekran_Goruntuleri/03_Urun_Detay_ve_Canli_Kur_Ekrani.png"><div class="cap">(c) Ürün detay ve dolar kuru</div></div>
-  <div class="cell"><img src="../Ekran_Goruntuleri/04_Magazalar_GPS_ve_Hava_Durumu_Ekrani.png"><div class="cap">(d) Mağazalar ve GPS mesafe</div></div>
+  <h2 class="ieee-sec">III. DENEYSEL SONUÇLAR</h2>
+  <p>Geliştirilen uygulama Android Studio emülatörü (Medium Phone, API 37) üzerinde çalıştırılarak müşteri ve yönetici akışlarının tamamı test edilmiştir. Sekiz ekranın çalışma anındaki görüntüleri Şekil 3'te sunulmuştur.</p>
+
+  <div class="span-block fig-box">
+    <div class="screens-grid">
+      <div class="cell"><img src="../Ekran_Goruntuleri/01_Giris_ve_Kayit_Ekrani.png" alt="Giriş"><div class="sc-cap">(a) Giriş ve kayıt ekranı</div></div>
+      <div class="cell"><img src="../Ekran_Goruntuleri/02_Ana_Vitrin_ve_Arama_Ekrani.png" alt="Vitrin"><div class="sc-cap">(b) Ana vitrin ve filtreleme</div></div>
+      <div class="cell"><img src="../Ekran_Goruntuleri/03_Urun_Detay_ve_Canli_Kur_Ekrani.png" alt="Detay"><div class="sc-cap">(c) Ürün detay ve canlı kur</div></div>
+      <div class="cell"><img src="../Ekran_Goruntuleri/04_Magazalar_GPS_ve_Hava_Durumu_Ekrani.png" alt="Mağazalar"><div class="sc-cap">(d) Mağazalar ve GPS mesafe</div></div>
+    </div>
+    <div class="screens-grid">
+      <div class="cell"><img src="../Ekran_Goruntuleri/05_Sepet_ve_Odeme_Ekrani.png" alt="Sepet"><div class="sc-cap">(e) Sepet ve sipariş özeti</div></div>
+      <div class="cell"><img src="../Ekran_Goruntuleri/06_Profil_ve_Siparis_Takibi_Ekrani.png" alt="Profil"><div class="sc-cap">(f) Profil ve sipariş durumu</div></div>
+      <div class="cell"><img src="../Ekran_Goruntuleri/07_Admin_Urun_ve_Stok_Yonetimi_Ekrani.png" alt="Admin Ürün"><div class="sc-cap">(g) Admin ürün yönetimi</div></div>
+      <div class="cell"><img src="../Ekran_Goruntuleri/08_Admin_Siparis_ve_Kullanici_CRUD_Ekrani.png" alt="Admin Sipariş"><div class="sc-cap">(h) Admin sipariş ve kullanıcılar</div></div>
+    </div>
+    <div class="fig-cap">Şekil 3. SuppApp mobil uygulamasının sekiz ana ekranına ait çalışma görüntüleri.</div>
+  </div>
+
+  <h3 class="ieee-sub">A. Uygulama Ekranlarının İşlevleri</h3>
+  <ol class="screen-list">
+    <li>Giriş ve kayıt ekranında kullanıcılar yeni hesap oluşturabilmekte, e-posta ve şifreleriyle oturum açabilmekte ve şifre sıfırlama e-postası gönderebilmektedir.</li>
+    <li>Ana vitrin ekranında ürünler sekiz kategori çipi ile ayrılmakta, arama kutusu ile ürün veya marka aranabilmekte, fiyata ve isme göre sıralama ile liste ya da ızgara görünümü seçilebilmektedir.</li>
+    <li>Ürün detay ekranında gramaj veya aroma değiştirildiğinde o seçime ait ambalaj fotoğrafı, aromaya uyumlu renk teması, servis başı maliyet ve Frankfurter API'den alınan güncel dolar karşılığı ekranda güncellenmektedir.</li>
+    <li>Mağazalar ekranında GPS konumuna göre en yakın şube üstte listelenmekte, Open-Meteo API ile anlık hava sıcaklığı gösterilmekte ve haritada yol tarifi veya şubeyi arama kısayolları çalıştırılabilmektedir.</li>
+    <li>Sepet ekranında ürün adetleri değiştirilebilmekte, toplam tutarın TL ve USD karşılığı hesaplanarak sipariş Firestore veritabanına kaydedilebilmektedir.</li>
+    <li>Profil ekranında kullanıcı ad-soyad, e-posta ve şifre bilgilerini güncelleyebilmekte, verdiği siparişlerin onay durumunu takip edebilmekte ve hesabını dondurabilmektedir.</li>
+    <li>Admin ürün yönetimi ekranında yönetici yeni ürün ekleyebilmekte, seçili ürünün ad, fiyat, stok, açıklama ve fotoğrafını düzenleyebilmekte veya ürünü satıştan kaldırıp silebilmektedir.</li>
+    <li>Admin sipariş ve kullanıcı ekranında bekleyen müşteri siparişleri onaylanabilmekte ve kayıtlı ondan fazla kullanıcının bilgileri güncellenip hesapları dondurulabilmektedir.</li>
+  </ol>
+
+  <h3 class="ieee-sub">B. Gereksinim ve Test Doğrulaması</h3>
+  <p>Uygulamadaki hesaplama mantığını ve veri tutarlılığını kontrol etmek amacıyla JUnit 4 ile beş ayrı test sınıfı yazılmıştır. Döviz kuru dönüşümü, Haversine mesafe sıralaması, kullanıcı rol kontrolü, ürün varyant fiyat sıralaması ve yerel sipariş/hesap dondurma senkronizasyonu otomatik birim testlerinden hatasız geçmiştir. Gerçekleştirilen doğrulama testleri Tablo II'de verilmiştir.</p>
+
+  <div class="span-block">
+    <div class="table-cap">Tablo II: Uygulama Gereksinim ve Test Doğrulama Sonuçları</div>
+    <table class="ieee-table">
+      <tr><th style="width:30%">Kontrol Edilen Özellik</th><th style="width:26%">Uygulanan Yöntem</th><th>Gözlenen Sonuç</th></tr>
+      <tr><td>Kimlik doğrulama ve rol ayrımı</td><td>Firebase Auth ve Firestore</td><td>Kayıt, giriş, şifre sıfırlama ve admin/müşteri menü ayrımı doğrulandı.</td></tr>
+      <tr><td>Yönetici ve müşteri CRUD işlemleri</td><td>Uygulama formları ve Firestore</td><td>Ürün ekleme/güncelleme/silme, stok kapatma, sipariş onayı ve hesap dondurma çalıştı.</td></tr>
+      <tr><td>Dış REST API servisleri (2 adet)</td><td>Retrofit 2 asenkron GET istekleri</td><td>Canlı USD/TRY kuru ve şube hava sıcaklıkları çekildi; çevrimdışı yedek değerler çalıştı.</td></tr>
+      <tr><td>GPS sensörü ve en yakın mağaza</td><td>LocationManager ve Haversine</td><td>Çalışma zamanı konum izni alındı, 5 şube km uzaklığına göre doğru sıralandı.</td></tr>
+      <tr><td>Veri miktarı ve veritabanı yedeği</td><td>Katalog ve Firestore JSON dışa aktarım</td><td>63 ürün, 11 kullanıcı, 6 sipariş ve 5 şube kaydı yedek dosyasında doğrulandı.</td></tr>
+      <tr><td>Birim testleri ve APK derlemesi</td><td>JUnit 4 ve Gradle assembleDebug</td><td>5 test sınıfındaki 21 birim testi sıfır hata ile geçti ve kurulum APK'sı üretildi.</td></tr>
+    </table>
+  </div>
+
+  <h2 class="ieee-sec">IV. SONUÇ</h2>
+  <p>Bu proje kapsamında Android platformunda çok ekranlı arayüz tasarımı, Firebase Authentication ile rol tabanlı oturum yönetimi, Cloud Firestore NoSQL veritabanı üzerinde gerçek zamanlı veri işlemleri, Retrofit ile iki farklı dış REST API tüketimi ve cihazın GPS konum sensörünün kullanımı birlikte uygulanmıştır. Geliştirme sürecinde özellikle ağ bağlantısının kesilmesi veya API yanıtının gecikmesi gibi durumlarda uygulamanın hata vermeden varsayılan değerlerle çalışmayı sürdürmesi ve çalışma zamanı izinlerinin doğru yönetilmesi konularında pratik tecrübe kazanılmıştır. İlerleyen çalışmalarda uygulamaya çevrimiçi kartla ödeme adımı, sipariş onaylandığında anlık bildirim gönderimi ve barkod okutarak hızlı ürün arama özelliklerinin eklenmesi planlanmaktadır.</p>
+
+  <h2 class="ieee-sec">KAYNAKÇA</h2>
+  <ul class="ref-list">
+    <li>[1] Google Developers, "Guide to app architecture," Android Documentation. [Çevrimiçi]. Erişim: https://developer.android.com/topic/architecture</li>
+    <li>[2] Firebase, "Firebase Authentication and Cloud Firestore for Android," Google Cloud Documentation. [Çevrimiçi]. Erişim: https://firebase.google.com/docs/android/setup</li>
+    <li>[3] Square Inc., "Retrofit: A type-safe HTTP client for Android and Java." [Çevrimiçi]. Erişim: https://square.github.io/retrofit/</li>
+    <li>[4] Frankfurter, "Open-source foreign exchange rates and currency API." [Çevrimiçi]. Erişim: https://www.frankfurter.app/docs/</li>
+    <li>[5] Open-Meteo, "Free weather forecast REST API documentation." [Çevrimiçi]. Erişim: https://open-meteo.com/en/docs</li>
+    <li>[6] Google Material, "Material Design 3 guidelines and components for Android." [Çevrimiçi]. Erişim: https://m3.material.io/</li>
+    <li>[7] R. W. Sinnott, "Virtues of the Haversine," <i>Sky and Telescope</i>, cilt 68, no. 2, s. 159, 1984.</li>
+  </ul>
+
 </div>
-<div class="grid">
-  <div class="cell"><img src="../Ekran_Goruntuleri/05_Sepet_ve_Odeme_Ekrani.png"><div class="cap">(e) Sepet ve sipariş özeti</div></div>
-  <div class="cell"><img src="../Ekran_Goruntuleri/06_Profil_ve_Siparis_Takibi_Ekrani.png"><div class="cap">(f) Profil ve sipariş durumu</div></div>
-  <div class="cell"><img src="../Ekran_Goruntuleri/07_Admin_Urun_ve_Stok_Yonetimi_Ekrani.png"><div class="cap">(g) Admin ürün yönetimi</div></div>
-  <div class="cell"><img src="../Ekran_Goruntuleri/08_Admin_Siparis_ve_Kullanici_CRUD_Ekrani.png"><div class="cap">(h) Admin sipariş ve kullanıcılar</div></div>
-</div>
-<p style="text-align:center;font-size:9pt;font-style:italic;margin-top:-2px">Şekil 3. Uygulamanın sekiz ana ekranına ait çalışma görüntüleri</p>
-
-<h3>3.1. Uygulama Ekranlarının İşlevleri</h3>
-<ol class="plain">
-  <li>Giriş ve kayıt ekranında kullanıcılar yeni hesap açabilmekte, mevcut hesaplarıyla oturum açabilmekte ve şifre sıfırlama bağlantısı talep edebilmektedir.</li>
-  <li>Ana vitrin ekranında ürünler kategorilere göre ayrılmakta, arama çubuğu ile ürün veya marka aranabilmekte, fiyata ve isme göre sıralama ile liste veya ızgara görünümü seçilebilmektedir.</li>
-  <li>Ürün detay ekranında gramaj ve aroma değiştirildiğinde ilgili kutunun fotoğrafı, servis başı fiyatı ve Frankfurter API'den alınan güncel dolar karşılığı ekranda güncellenmektedir.</li>
-  <li>Mağazalar ekranında GPS konumuna göre en yakın şube üstte gösterilmekte, Open-Meteo API ile şubenin hava sıcaklığı yazdırılmakta ve haritada yol tarifi ya da telefonla arama başlatılabilmektedir.</li>
-  <li>Sepet ekranında ürün adedi artırılıp azaltılabilmekte, toplam tutarın TL ve USD karşılığı görülerek sipariş Firestore veritabanına kaydedilebilmektedir.</li>
-  <li>Profil ekranında kullanıcı ad-soyad, e-posta ve şifresini güncelleyebilmekte, geçmiş siparişlerinin onay durumunu görebilmekte ve isterse hesabını dondurabilmektedir.</li>
-  <li>Admin ürün yönetimi ekranında yönetici yeni ürün ekleyebilmekte, mevcut ürünlerin fiyat, stok, açıklama ve fotoğrafını değiştirebilmekte veya ürünü satıştan kaldırıp silebilmektedir.</li>
-  <li>Admin sipariş ve kullanıcı ekranında bekleyen müşteri siparişleri onaylanabilmekte ve sistemdeki ondan fazla kayıtlı kullanıcının bilgileri güncellenip hesapları dondurulabilmektedir.</li>
-</ol>
-
-<h3>3.2. Test ve Gereksinim Doğrulama Özeti</h3>
-<table class="t">
-  <tr><th style="width:32%">Kontrol Edilen Özellik</th><th style="width:26%">Uygulanan Yöntem</th><th>Gözlenen Sonuç</th></tr>
-  <tr><td>Kimlik doğrulama ve roller</td><td>Firebase Auth ve Firestore</td><td>Kayıt, giriş, şifre sıfırlama ve admin/müşteri menü ayrımı çalıştı.</td></tr>
-  <tr><td>Yönetici ve müşteri CRUD</td><td>Uygulama içi form ve diyaloglar</td><td>Ürün ekleme/silme/güncelleme, sipariş onayı ve hesap dondurma doğrulandı.</td></tr>
-  <tr><td>Dış REST API servisleri (2 adet)</td><td>Retrofit 2 HTTP GET istekleri</td><td>Canlı USD/TRY kuru ve şube hava sıcaklıkları çekildi; çevrimdışı yedek değerler çalıştı.</td></tr>
-  <tr><td>GPS sensörü ve mesafe hesabı</td><td>LocationManager ve Haversine</td><td>Konum izni alındı, 5 şube kullanıcıya olan km uzaklığına göre sıralandı.</td></tr>
-  <tr><td>Veri miktarı ve veritabanı yedeği</td><td>Katalog ve Firestore JSON çıktısı</td><td>63 ürün, 11 kullanıcı, 6 sipariş ve 5 şube kaydı yedek dosyasında doğrulandı.</td></tr>
-  <tr><td>Birim testleri ve derleme</td><td>JUnit 4 ve Gradle assembleDebug</td><td>5 test sınıfındaki 21 birim testi hata almadan geçti ve APK üretildi.</td></tr>
-</table>
-
-<h2>4. SONUÇ</h2>
-<p>Bu proje çalışması ile mobil uygulama geliştirme sürecinde arayüz tasarımı, ekranlar arası veri aktarımı, bulut tabanlı NoSQL veritabanı kullanımı, dış web servislerinden JSON veri çekilmesi ve telefonun GPS donanımının kullanılması pratik olarak uygulanmıştır. Özellikle asenkron çalışan ağ isteklerinde internet bağlantısı kesildiğinde uygulamanın kapanmaması için varsayılan değerlerin tanımlanması ve çalışma zamanında konum izni alınması konularında önemli deneyim kazanılmıştır. İlerleyen aşamalarda uygulamaya çevrimiçi kartla ödeme adımı, kargo takip numarası bildirimi ve barkod okutarak ürün bulma özellikleri eklenerek proje daha kapsamlı hale getirilebilir.</p>
-
-<h2>5. KAYNAKÇA</h2>
-<ol class="refs">
-  <li>Google Developers, "Guide to app architecture," Android Documentation. Erişim: https://developer.android.com/topic/architecture</li>
-  <li>Firebase, "Firebase Authentication and Cloud Firestore for Android," Google Cloud. Erişim: https://firebase.google.com/docs/android/setup</li>
-  <li>Square Inc., "Retrofit HTTP client documentation." Erişim: https://square.github.io/retrofit/</li>
-  <li>Frankfurter, "Currency data and exchange rates API." Erişim: https://www.frankfurter.app/docs/</li>
-  <li>Open-Meteo, "Weather forecast REST API documentation." Erişim: https://open-meteo.com/en/docs</li>
-  <li>Google Material, "Material Design 3 guidelines for Android." Erişim: https://m3.material.io/</li>
-  <li>R. W. Sinnott, "Virtues of the Haversine," Sky and Telescope, cilt 68, no. 2, s. 159, 1984.</li>
-</ol>
 
 </body>
 </html>

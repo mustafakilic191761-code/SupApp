@@ -58,7 +58,7 @@ Uygulamada kullanıcı girişi ve rol ayrımı (yönetici / müşteri) için Fir
 
 ## Proje Dosyaları ve Belgeler
 
-- Proje Raporu (PDF): [`docs/ogrencino.pdf`](docs/ogrencino.pdf)
+- Proje Raporu (PDF): [`docs/251307013.pdf`](docs/251307013.pdf)
 - Proje Raporu (Markdown): [`docs/SuppApp_Proje_Raporu.md`](docs/SuppApp_Proje_Raporu.md)
 - ERD ve Mimari Diyagramlar: [`docs/ERD_ve_Mimari_Diyagramlar.md`](docs/ERD_ve_Mimari_Diyagramlar.md)
 - Veritabanı Yedeği (Firestore JSON): [`database_backup/suppapp_firestore_export.json`](database_backup/suppapp_firestore_export.json)

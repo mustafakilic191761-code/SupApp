@@ -7,9 +7,9 @@
 | Bilgi | Değer |
 |---|---|
 | Hazırlayan | Mustafa Kılıç |
-| Öğrenci No | ÖĞRENCİ NO |
+| Öğrenci No | 251307013 |
 | GitHub Deposu | https://github.com/mustafakilic191761-code/SupApp |
-| Google Drive (ZIP) | DRIVE LİNKİ |
+| Google Drive (ZIP) | https://drive.google.com/file/d/17fa22BQ5R6aDIaUgddPhzfyZtfv7quQ2/view?usp=sharing |
 
 ---
 

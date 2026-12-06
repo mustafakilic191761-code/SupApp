@@ -60,10 +60,11 @@ def add_dir_to_zip(zf, src_dir, arc_prefix):
 
 
 def build_package():
-    # Temizlik: test_rapor.pdf varsa kaldir
-    test_pdf = os.path.join(ROOT, "docs", "test_rapor.pdf")
-    if os.path.exists(test_pdf):
-        os.remove(test_pdf)
+    # Temizlik: eski gecici / ogrencino.pdf dosyalari varsa kaldir
+    for old_name in ("test_rapor.pdf", "ogrencino.pdf"):
+        old_p = os.path.join(ROOT, "docs", old_name)
+        if os.path.exists(old_p):
+            os.remove(old_p)
 
     if os.path.exists(LOCAL_PKG):
         shutil.rmtree(LOCAL_PKG)
@@ -96,13 +97,19 @@ def build_package():
         os.path.join(dir_pdf, "Raporu_PDF_Guncelle.bat"),
     )
 
-    pdf_out = os.path.join(dir_pdf, "ogrencino.pdf")
+    pdf_out = os.path.join(dir_pdf, "251307013.pdf")
     pages, pdf_bytes = render_pdf(editable_html_path, pdf_out)
     assert 4 <= pages <= 6, f"PDF sayfa sayisi 4-6 araliginda olmali! Bulunan: {pages}"
 
-    # docs/ altina da resmi PDF kopyasini koy
-    docs_pdf = os.path.join(ROOT, "docs", "ogrencino.pdf")
+    # docs/, Desktop ve Downloads altina da resmi 251307013.pdf kopyalarini koy
+    docs_pdf = os.path.join(ROOT, "docs", "251307013.pdf")
     shutil.copy2(pdf_out, docs_pdf)
+    for extra_dest in (
+        r"C:\Users\LENOVO\Downloads\251307013.pdf",
+        r"C:\Users\LENOVO\Desktop\251307013.pdf",
+    ):
+        os.makedirs(os.path.dirname(extra_dest), exist_ok=True)
+        shutil.copy2(pdf_out, extra_dest)
 
     # 3) 2_Google_Drive_Yuklenecek_ZIP/SuppApp_MustafaKilic_Proje_Paketi.zip olustur
     zip_path = os.path.join(dir_zip, "SuppApp_MustafaKilic_Proje_Paketi.zip")
@@ -152,13 +159,13 @@ def build_package():
         zf.write(apk_src, "APK/SuppApp-v1.0-debug.apk")
 
         # Resmi Proje Raporu + Dokumantasyon
-        zf.write(pdf_out, "Proje_Raporu/ogrencino.pdf")
+        zf.write(pdf_out, "Proje_Raporu/251307013.pdf")
         for df in [
             "SuppApp_Proje_Raporu.md",
             "SuppApp_Proje_Raporu_Baski.html",
             "ERD_ve_Mimari_Diyagramlar.md",
             "Sunum_ve_Kod_Hakimiyeti_Kamp_Rehberi.md",
-            "ogrencino.pdf",
+            "251307013.pdf",
         ]:
             p = os.path.join(ROOT, "docs", df)
             if os.path.isfile(p):
