@@ -1,38 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="48dp"
     android:height="48dp"
-    android:viewportWidth="48"
-    android:viewportHeight="48">
+    android:viewportWidth="512"
+    android:viewportHeight="512">
 
-    <!-- Yuvarlak Yarı Saydam Beyaz Rozet Zemin -->
+    <!-- Yuvarlatılmış Squircle Zemin (rx=112, #0B1535 -> #112A6E -> #1D4ED8 + ince #22F8FAFC çerçeve) -->
     <path
-        android:fillColor="#26FFFFFF"
-        android:pathData="M24,2 A22,22 0 1,1 23.99,2 Z" />
+        android:pathData="M112,8 H400 A104,104 0 0,1 504,112 V400 A104,104 0 0,1 400,504 H112 A104,104 0 0,1 8,400 V112 A104,104 0 0,1 112,8 Z"
+        android:strokeWidth="8"
+        android:strokeColor="#22F8FAFC">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="512"
+                android:endY="512"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF0B1535"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF112A6E"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF1D4ED8"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- Modern SuppApp Shaker Kapağı -->
+    <!-- İnce Çapraz Kinetik Enerji Çizgisi -->
     <path
-        android:fillColor="#E0F2FE"
-        android:pathData="M16.5,11 L31.5,11 C32.6,11 33.5,11.9 33.5,13 L33.5,14.5 L14.5,14.5 L14.5,13 C14.5,11.9 15.4,11 16.5,11 Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M20,8.5 L28,8.5 C28.8,8.5 29.5,9.2 29.5,10 L29.5,11.2 L18.5,11.2 L18.5,10 C18.5,9.2 19.2,8.5 20,8.5 Z" />
+        android:pathData="M96,392 L416,120"
+        android:strokeWidth="14"
+        android:strokeAlpha="0.28"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round" />
 
-    <!-- Shaker Gövdesi -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M13.5,15.5 L34.5,15.5 C35.3,15.5 35.9,16.2 35.8,17 L33.2,35.6 C32.9,37.6 31.2,39 29.2,39 L18.8,39 C16.8,39 15.1,37.6 14.8,35.6 L12.2,17 C12.1,16.2 12.7,15.5 13.5,15.5 Z" />
+    <!-- Ana Beyaz Geometrik 'S' Monogramı (#FFFFFF -> #DCE1FF) -->
+    <path android:pathData="M160,124 H356 L324,184 H194 L168,232 H316 C346.928,232 372,257.072 372,288 V332 C372,362.928 346.928,388 316,388 H144 L176,328 H308 V292 H160 C129.072,292 104,266.928 104,236 V180 C104,149.072 129.072,124 160,124 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="372"
+                android:endY="388"
+                android:startX="104"
+                android:startY="124"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFFFF"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FFDCE1FF"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- İç Kalkan -->
-    <path
-        android:fillColor="#1E3A8A"
-        android:pathData="M16.5,18.5 L31.5,18.5 L29.8,33.5 C29.6,35 28.4,36 27,36 L21,36 C19.6,36 18.4,35 18.2,33.5 Z" />
+    <!-- Üst Zümrüt-Mint Kesik (#10B981 -> #34D399) -->
+    <path android:pathData="M356,124 L396,124 L352,204 L312,204 L356,124 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="396"
+                android:endY="124"
+                android:startX="312"
+                android:startY="204"
+                android:type="linear">
+                <item
+                    android:color="#FF10B981"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF34D399"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- Zümrüt Yeşili + Altın Dinamik Yıldırım -->
-    <path
-        android:fillColor="#10B981"
-        android:pathData="M25.5,20 L19.2,28.2 L23.5,28.2 L22,34.8 L29,26.2 L24.6,26.2 Z" />
-    <path
-        android:fillColor="#FBBF24"
-        android:pathData="M25.5,20 L22.2,26.2 L24.8,26.2 L22,34.8 L27.8,26.8 L24.4,26.8 Z" />
+    <!-- Alt Zümrüt-Mint Kesik (#10B981 -> #34D399) -->
+    <path android:pathData="M104,388 L144,388 L188,308 L148,308 L104,388 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="188"
+                android:endY="308"
+                android:startX="104"
+                android:startY="388"
+                android:type="linear">
+                <item
+                    android:color="#FF10B981"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF34D399"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

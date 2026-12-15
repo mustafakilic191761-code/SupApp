@@ -6,7 +6,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Safir Lacivert -> Atletik Mavi Diyagonal Gradyan Arka Plan -->
+    <!-- Google Stitch SuppApp Arkaplan: #0B1535 (0%) -> #112A6E (55%) -> #1D4ED8 (100%) -->
     <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -16,43 +16,15 @@
                 android:startY="0"
                 android:type="linear">
                 <item
-                    android:color="#FF0F172A"
+                    android:color="#FF0B1535"
                     android:offset="0.0" />
                 <item
-                    android:color="#FF1E3A8A"
-                    android:offset="0.52" />
-                <item
-                    android:color="#FF2563EB"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
-
-    <!-- Merkez Yumuşak Stüdyo Işık Halkası -->
-    <path android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:centerX="54"
-                android:centerY="54"
-                android:gradientRadius="42"
-                android:type="radial">
-                <item
-                    android:color="#3810B981"
-                    android:offset="0.0" />
-                <item
-                    android:color="#1A38BDF8"
+                    android:color="#FF112A6E"
                     android:offset="0.55" />
                 <item
-                    android:color="#000F172A"
+                    android:color="#FF1D4ED8"
                     android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
-
-    <!-- Zarif Atletik Çember Vurgusu -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M54,19 A35,35 0 1,1 53.99,19 Z"
-        android:strokeWidth="1.2"
-        android:strokeColor="#2EFFFFFF" />
 </vector>
