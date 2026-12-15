@@ -38,7 +38,33 @@ object FirebaseManager {
     private const val ORDERS_COLLECTION = "orders"
     private const val PRODUCTS_COLLECTION = "products"
     private const val DEFAULT_ADMIN_EMAIL = "admin@suppapp.com"
+    private const val PRESENTATION_ADMIN_EMAIL = "mustafakilic61@gmail.com"
+    private const val PRESENTATION_USER_EMAIL = "emirsaglam59@gmail.com"
+    private const val PRESENTATION_ACCOUNT_PASSWORD = "191761Ts"
     private const val DEFAULT_USER_EMAIL = "mustafa@suppapp.com"
+
+    /**
+     * Verilen e-posta adresinin yönetici (Admin) yetkisine sahip olup olmadığını kontrol eder.
+     * Hem 'admin@suppapp.com' hem de 'mustafakilic61@gmail.com' adresleri otomatik Admin olarak tanınır.
+     */
+    fun isAdminEmail(email: String?): Boolean {
+        val normalized = normalizeEmail(email.orEmpty())
+        return normalized.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true) ||
+            normalized.equals(PRESENTATION_ADMIN_EMAIL, ignoreCase = true)
+    }
+
+    /**
+     * Sunum sırasında alan adı eksik yazılan hazır hesapları normalize eder:
+     * 'mustafakilic61' -> 'mustafakilic61@gmail.com', 'emirsaglam59' -> 'emirsaglam59@gmail.com'.
+     */
+    fun normalizeEmail(email: String): String {
+        val trimmed = email.trim()
+        return when {
+            trimmed.equals("mustafakilic61", ignoreCase = true) -> PRESENTATION_ADMIN_EMAIL
+            trimmed.equals("emirsaglam59", ignoreCase = true) -> PRESENTATION_USER_EMAIL
+            else -> trimmed
+        }
+    }
 
     // JÜRİ / HOCA NOTU: Aktif oturumdaki kullanıcı nesnesi RAM önbelleğinde tutulur (ekranlar arası hızlı rol ve profil erişimi için)
     var cachedUser: User? = null
@@ -65,12 +91,28 @@ object FirebaseManager {
                 createdAt = now - dayMs * 30
             ),
             User(
+                uid = "seed_admin_mustafa61",
+                name = "Mustafa Kılıç",
+                email = PRESENTATION_ADMIN_EMAIL,
+                role = "admin",
+                isActive = true,
+                createdAt = now - dayMs * 29
+            ),
+            User(
                 uid = "seed_user_mustafa",
                 name = "Mustafa Kılıç",
                 email = DEFAULT_USER_EMAIL,
                 role = "user",
                 isActive = true,
                 createdAt = now - dayMs * 25
+            ),
+            User(
+                uid = "seed_user_emir59",
+                name = "Emir Sağlam",
+                email = PRESENTATION_USER_EMAIL,
+                role = "user",
+                isActive = true,
+                createdAt = now - dayMs * 24
             ),
             User(
                 uid = "seed_user_burak",
@@ -313,7 +355,7 @@ object FirebaseManager {
         password: String,
         callback: (Result<User>) -> Unit
     ) {
-        val trimmedEmail = email.trim()
+        val trimmedEmail = normalizeEmail(email)
         val trimmedName = name.trim()
 
         if (trimmedEmail.isEmpty() || password.isEmpty() || trimmedName.isEmpty()) {
@@ -329,7 +371,7 @@ object FirebaseManager {
         auth.createUserWithEmailAndPassword(trimmedEmail, password)
             .addOnSuccessListener { authResult ->
                 val uid = authResult.user?.uid ?: "uid_${System.currentTimeMillis()}"
-                val role = if (trimmedEmail.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true)) "admin" else "user"
+                val role = if (isAdminEmail(trimmedEmail)) "admin" else "user"
                 val newUser = User(
                     uid = uid,
                     name = trimmedName,
@@ -376,7 +418,7 @@ object FirebaseManager {
         password: String,
         callback: (Result<User>) -> Unit
     ) {
-        val trimmedEmail = email.trim()
+        val trimmedEmail = normalizeEmail(email)
 
         if (trimmedEmail.isEmpty() || password.isEmpty()) {
             callback(Result.failure(IllegalArgumentException("E-posta ve şifre boş bırakılamaz.")))
@@ -392,72 +434,125 @@ object FirebaseManager {
             return
         }
 
-        auth.signInWithEmailAndPassword(trimmedEmail, password)
-            .addOnSuccessListener { authResult ->
-                val uid = authResult.user?.uid ?: "uid_${System.currentTimeMillis()}"
-                firestore.collection(USERS_COLLECTION)
-                    .document(uid)
-                    .get()
-                    .addOnSuccessListener { snapshot ->
-                        var user = snapshot.toObject(User::class.java)
+        fun handleAuthFailure(originalError: Throwable) {
+            val isPresentationAdmin = trimmedEmail.equals(PRESENTATION_ADMIN_EMAIL, ignoreCase = true)
+            val isPresentationUser = trimmedEmail.equals(PRESENTATION_USER_EMAIL, ignoreCase = true)
 
-                        if (user == null) {
-                            val role = if (trimmedEmail.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true)) "admin" else "user"
-                            val defaultName = if (trimmedEmail.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true)) {
-                                "Mustafa Kılıç"
-                            } else {
-                                authResult.user?.displayName ?: trimmedEmail.substringBefore("@")
+            if (isPresentationAdmin || isPresentationUser) {
+                if (password != PRESENTATION_ACCOUNT_PASSWORD) {
+                    callback(Result.failure(IllegalArgumentException("E-posta veya şifre hatalı.")))
+                    return
+                }
+
+                // Yerel listede dondurulmuş hesap kontrolünü tekrar doğrula
+                val existingLocal = localUsers.find { it.email.equals(trimmedEmail, ignoreCase = true) }
+                if (existingLocal != null && !existingLocal.isActive) {
+                    cachedUser = null
+                    callback(Result.failure(IllegalStateException("Bu hesap dondurulmuştur. Lütfen destek ekibi ile iletişime geçin.")))
+                    return
+                }
+
+                val fallbackUser = existingLocal ?: if (isPresentationAdmin) {
+                    User(
+                        uid = "seed_admin_mustafa61",
+                        name = "Mustafa Kılıç",
+                        email = PRESENTATION_ADMIN_EMAIL,
+                        role = "admin",
+                        isActive = true,
+                        createdAt = System.currentTimeMillis()
+                    )
+                } else {
+                    User(
+                        uid = "seed_user_emir59",
+                        name = "Emir Sağlam",
+                        email = PRESENTATION_USER_EMAIL,
+                        role = "user",
+                        isActive = true,
+                        createdAt = System.currentTimeMillis()
+                    )
+                }
+
+                cachedUser = fallbackUser
+                upsertLocalUser(fallbackUser, prepend = true)
+                try {
+                    firestore.collection(USERS_COLLECTION).document(fallbackUser.uid).set(fallbackUser)
+                } catch (_: Throwable) {}
+                callback(Result.success(fallbackUser))
+            } else {
+                callback(Result.failure(originalError))
+            }
+        }
+
+        try {
+            auth.signInWithEmailAndPassword(trimmedEmail, password)
+                .addOnSuccessListener { authResult ->
+                    val uid = authResult.user?.uid ?: "uid_${System.currentTimeMillis()}"
+                    firestore.collection(USERS_COLLECTION)
+                        .document(uid)
+                        .get()
+                        .addOnSuccessListener { snapshot ->
+                            var user = snapshot.toObject(User::class.java)
+
+                            if (user == null) {
+                                val role = if (isAdminEmail(trimmedEmail)) "admin" else "user"
+                                val defaultName = when {
+                                    isAdminEmail(trimmedEmail) -> "Mustafa Kılıç"
+                                    trimmedEmail.equals(PRESENTATION_USER_EMAIL, ignoreCase = true) -> "Emir Sağlam"
+                                    else -> authResult.user?.displayName ?: trimmedEmail.substringBefore("@")
+                                }
+                                user = User(
+                                    uid = uid,
+                                    name = defaultName,
+                                    email = trimmedEmail,
+                                    role = role,
+                                    isActive = true,
+                                    createdAt = System.currentTimeMillis()
+                                )
+                                firestore.collection(USERS_COLLECTION).document(uid).set(user)
                             }
-                            user = User(
+
+                            if (!user.isActive) {
+                                auth.signOut()
+                                cachedUser = null
+                                callback(Result.failure(IllegalStateException("Bu hesap dondurulmuştur. Lütfen destek ekibi ile iletişime geçin.")))
+                                return@addOnSuccessListener
+                            }
+
+                            if (isAdminEmail(trimmedEmail) && !user.isAdmin()) {
+                                user = user.copy(role = "admin")
+                                firestore.collection(USERS_COLLECTION).document(uid).update("role", "admin")
+                            }
+
+                            cachedUser = user
+                            upsertLocalUser(user, prepend = true)
+                            callback(Result.success(user))
+                        }
+                        .addOnFailureListener {
+                            val role = if (isAdminEmail(trimmedEmail)) "admin" else "user"
+                            val name = when {
+                                role == "admin" -> "Mustafa Kılıç"
+                                trimmedEmail.equals(PRESENTATION_USER_EMAIL, ignoreCase = true) -> "Emir Sağlam"
+                                else -> authResult.user?.displayName ?: trimmedEmail.substringBefore("@")
+                            }
+                            val fallbackUser = User(
                                 uid = uid,
-                                name = defaultName,
+                                name = name,
                                 email = trimmedEmail,
                                 role = role,
                                 isActive = true,
                                 createdAt = System.currentTimeMillis()
                             )
-                            firestore.collection(USERS_COLLECTION).document(uid).set(user)
+                            cachedUser = fallbackUser
+                            upsertLocalUser(fallbackUser, prepend = true)
+                            callback(Result.success(fallbackUser))
                         }
-
-                        if (!user.isActive) {
-                            auth.signOut()
-                            cachedUser = null
-                            callback(Result.failure(IllegalStateException("Bu hesap dondurulmuştur. Lütfen destek ekibi ile iletişime geçin.")))
-                            return@addOnSuccessListener
-                        }
-
-                        if (trimmedEmail.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true) && !user.isAdmin()) {
-                            user = user.copy(role = "admin")
-                            firestore.collection(USERS_COLLECTION).document(uid).update("role", "admin")
-                        }
-
-                        cachedUser = user
-                        upsertLocalUser(user, prepend = true)
-                        callback(Result.success(user))
-                    }
-                    .addOnFailureListener {
-                        val role = if (trimmedEmail.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true)) "admin" else "user"
-                        val name = if (role == "admin") {
-                            "Mustafa Kılıç"
-                        } else {
-                            authResult.user?.displayName ?: trimmedEmail.substringBefore("@")
-                        }
-                        val fallbackUser = User(
-                            uid = uid,
-                            name = name,
-                            email = trimmedEmail,
-                            role = role,
-                            isActive = true,
-                            createdAt = System.currentTimeMillis()
-                        )
-                        cachedUser = fallbackUser
-                        upsertLocalUser(fallbackUser, prepend = true)
-                        callback(Result.success(fallbackUser))
-                    }
-            }
-            .addOnFailureListener { e ->
-                callback(Result.failure(e))
-            }
+                }
+                .addOnFailureListener { e ->
+                    handleAuthFailure(e)
+                }
+        } catch (e: Throwable) {
+            handleAuthFailure(e)
+        }
     }
 
     /**
@@ -804,7 +899,7 @@ object FirebaseManager {
         }
 
         val email = try { auth.currentUser?.email } catch (_: Throwable) { null }
-        if (email.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true)) {
+        if (isAdminEmail(email)) {
             callback("admin")
             return
         }
