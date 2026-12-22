@@ -14,18 +14,7 @@ import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import java.util.Locale
 
-/**
- * HIQ stüdyo fotoğrafçılığından ilham alan, abartmadan zarif ve kaliteli bir stüdyo atmosferi
- * sunan dinamik Canvas Drawable.
- *
- * 3 Katmanlı Stüdyo Kompozisyonu (0 GC — tüm Paint/Path nesneleri önceden ayrılır):
- * 1. Yumuşak Radyal Stüdyo Işığı: Kenarlarda aromanın yumuşak pastel tonu, merkezde ürünü öne
- *    çıkaran ferah stüdyo aydınlığı (#F2FFFFFF) ve altta zarif zemin gölgesi.
- * 2. Zarif Splash / Sıvı Dalgaları: Kutunun sol/sağ arka omuzlarından yükselen yarı saydam
- *    kavisli dalgalar ve küçük damlacıklar (Birthday Cake için pastel konfeti, Aromasız için sade halkalar).
- * 3. Omuz Motifleri: Kutunun orta gövdesinin arkasında kalmayacak şekilde 4 köşe omuz noktasında
- *    hafif açılı ve derinlik saydamlıklı aroma meyve/lezzet motifleri.
- */
+// Ürün arkası aroma renkli arka plan çizimi
 class AromaBackdropDrawable(
     flavor: String,
     category: String,
@@ -105,7 +94,7 @@ class AromaBackdropDrawable(
         Color.parseColor("#F59E0B")
     )
 
-    // JÜRİ / HOCA NOTU: Shader (LinearGradient/RadialGradient) ve kavisli sıvı dalga Path'leri sadece boyut değiştiğinde (onBoundsChange) 1 kez hesaplanır; böylece draw() 0 GC ile 60 FPS çalışır.
+    // Shader (LinearGradient/RadialGradient) ve kavisli sıvı dalga Path'leri sadece boyut değiştiğinde (onBoundsChange) 1 kez hesaplanır; böylece draw() 0 GC ile 60 FPS çalışır.
     override fun onBoundsChange(bounds: Rect) {
         super.onBoundsChange(bounds)
         val w = bounds.width().toFloat()
@@ -178,7 +167,7 @@ class AromaBackdropDrawable(
         rightWavePath.close()
     }
 
-    // JÜRİ / HOCA NOTU: Canvas üzerinde 3 katmanı sırayla çizer: (1) Pastel stüdyo ışığı + zemin gölgesi, (2) Splash sıvı dalgaları / konfeti / atletik halkalar, (3) 4 omuz aroma motifi.
+    // Canvas üzerinde 3 katmanı sırayla çizer
     override fun draw(canvas: Canvas) {
         val b = bounds
         val w = b.width().toFloat()
@@ -214,7 +203,7 @@ class AromaBackdropDrawable(
         canvas.restoreToCount(saveCount)
     }
 
-    // JÜRİ / HOCA NOTU: Katman 2 (Splash Dalgaları): Kutunun sol/sağ arka omuzlarından yükselen yarı saydam Bezier sıvı dalgalarını çizer.
+    // Katman 2 (Splash Dalgaları)
     private fun drawSplashWaves(canvas: Canvas, w: Float, h: Float) {
         val outerAlpha = if (compact) 24 else 32
         val innerAlpha = if (compact) 34 else 46
@@ -300,7 +289,7 @@ class AromaBackdropDrawable(
         canvas.drawCircle(w * 0.86f, h * 0.58f, minDim * 0.015f, dropletPaint)
     }
 
-    // JÜRİ / HOCA NOTU: Katman 3 (Omuz Motifleri): Kutunun tam ortasında kaybolmaması için 4 köşe omuz noktasına hafif açılı (-18°, +20°, +14°, -15°) meyve/aroma motifleri çizer.
+    // Katman 3 (Omuz Motifleri)
     private fun drawShoulderMotifs(canvas: Canvas, w: Float, h: Float) {
         val minDim = minOf(w, h)
         val baseEmojiSize = if (compact) minDim * 0.135f else minDim * 0.145f
@@ -359,7 +348,7 @@ class AromaBackdropDrawable(
             .trim()
     }
 
-    // JÜRİ / HOCA NOTU: Seçilen aroma ve kategori adını analiz ederek 21 farklı stüdyo renk/emoji temasından (Muz, Çikolata, Çilek, Hibiskus, Birthday Cake vb.) uygun olanı eşler.
+    // Seçilen aroma ve kategori adını analiz ederek 21 farklı stüdyo renk/emoji temasından (Muz, Çikolata, Çilek, Hibiskus, Birthday Cake vb.) uygun olanı eşler.
     private fun resolveThemeSpec(flavor: String, category: String): ThemeSpec {
         val norm = normalize(flavor)
         return when {

@@ -3,18 +3,7 @@ package com.example.suppapp.data.catalog
 import com.example.suppapp.data.Product
 import com.example.suppapp.data.ProductVariant
 
-/**
- * Whey Protein Kataloğu — Bölüm B (ID: 6–11 | 6 Ürün).
- *
- * JÜRİ / HOCA NOTU (MODÜLER TEMİZ MİMARİ):
- * - Neden Ayrı Dosya?: Protein kategorisi en zengin varyant ve aroma sayısına sahip olduğu için
- *   okunabilirliği artırmak ve dosya boyutunu kontrol altında tutmak amacıyla A ve B modüllerine ayrılmıştır.
- * - Kapsanan 6 Ürün: Scitec Whey Professional (6), Hardline %100 Whey (7), Supplementler.com Whey (8),
- *   Olimp Whey Protein (9), Kingsize Nutrition Whey (10), Weider Premium Whey (11).
- * - Varyant × Aroma Görsel Eşleme Mantığı: Kullanıcı detay ekranında hem gramaj hem aroma değiştirdiğinde
- *   ViewPager2 galerisi 1. sayfayı anında 'variant.flavorImages[selectedFlavor]' görseliyle tazeler;
- *   arka etiket ve besin tablosu fotoğrafları ise 'galleryImages' listesinde yer alır.
- */
+// Whey protein ürünleri (2. grup)
 object WheyCatalogB {
     val items: List<Product> = listOf(
         Product(

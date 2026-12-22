@@ -8,15 +8,7 @@ import com.example.suppapp.R
 import com.example.suppapp.databinding.ItemGalleryImageBinding
 import com.example.suppapp.ui.theme.WhiteBackgroundRemoverTransformation
 
-/**
- * Ürün detay ekranındaki büyük görsel alanını yatay kaydırılabilir galeri (ViewPager2)
- * şeklinde yöneten Adapter sınıfı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Seçili aroma ve gramaj ambalaj görseli ilk sırada yer alır.
- * 2. Ürünün veya gramaj varyantının varsa arka etiket, besin tablosu ve farklı açı fotoğrafları galeride devam eder.
- * 3. Coil 'Size.ORIGINAL' ve 'allowHardware(true)' ile görseller sıkıştırma kaybı olmadan en net haliyle yüklenir.
- */
+// Ürün detay görsel galerisi adaptörü
 class GalleryAdapter(
     private var images: List<String> = emptyList()
 ) : RecyclerView.Adapter<GalleryAdapter.GalleryViewHolder>() {

@@ -3,21 +3,8 @@ package com.example.suppapp.data
 import com.example.suppapp.data.catalog.*
 import java.util.Locale
 
-/**
- * SuppApp Merkezi Ürün Kataloğu, Kategori ve Sepet Veri Deposu (Singleton).
- *
- * JÜRİ / HOCA NOTU (MODÜLER KATALOG & CANLI CRUD MİMARİSİ):
- * 1. Modüler Birleştirme (Composition): 50+ ürün tek bir dev dosyaya yığılmak yerine
- *    kategori bazlı 6 ayrı modüle (WheyCatalogA, WheyCatalogB, CreatineCatalog, PreWorkoutCatalog,
- *    AminoCatalog, VitaminCatalog) bölünmüş ve burada tek bir 'products' listesinde birleştirilmiştir.
- * 2. Canlı Admin CRUD Katmanı: Sabit katalog listeleri salt-okunur (immutable) tutulduğu için
- *    Admin panelinden yapılan ekleme ('customProducts'), güncelleme ('productOverrides') ve
- *    silme ('deletedProductIds') işlemleri orijinal veriyi bozmadan anlık olarak vitrine yansır.
- * 3. Aktif Sepet Deposu: 'cartItems' listesi tüm Fragment'lar arasında ortak paylaşılarak
- *    ürün detaydan eklenen ürünlerin Sepet ekranında anında görünmesini sağlar.
- */
+// Ürün kataloğu, kategoriler ve sepet verileri
 object MockData {
-    // JÜRİ / HOCA NOTU: Vitrin (HomeFragment) ekranındaki yatay kategori filtre çiplerini (ChipGroup) besleyen liste
     val categories = listOf(
         "Tümü",
         "Protein",
@@ -29,21 +16,15 @@ object MockData {
         "Atıştırmalık"
     )
 
-    // JÜRİ / HOCA NOTU: Kullanıcının sepete eklediği ürün kalemlerini (aroma, boyut, fiyat, adet ve ambalaj görseliyle) tutar
     val cartItems = mutableListOf<CartItem>()
 
-    // JÜRİ / HOCA NOTU: Admin panelinden canlı olarak yeni eklenen ürünleri vitrinin en başında göstermek için tutulan liste
     val customProducts = mutableListOf<Product>()
 
-    // JÜRİ / HOCA NOTU: Admin tarafından silinen ürün ID'lerini tutar; 'products' getter'ında filtrelenerek vitrinden gizlenir
     private val deletedProductIds = mutableSetOf<String>()
 
-    // JÜRİ / HOCA NOTU: Admin tarafından güncellenen (fiyat, ad, açıklama, stok, görsel) ürünlerin güncel kopyalarını ID bazlı saklar
     private val productOverrides = mutableMapOf<String, Product>()
 
-    /**
-     * Wave 13 Doğrulanmış Ek Katalog Ürünleri (Gainer, Atıştırmalık, Pre-Workout, Amino & Vitamin)
-     */
+    // Ek katalog ürünleri (Gainer, Atıştırmalık, Pre-Workout, Amino ve Vitamin)
     private val extraCatalogProducts: List<Product> = listOf(
         Product(
             id = 501,
@@ -286,7 +267,7 @@ object MockData {
         )
     )
 
-    // JÜRİ / HOCA NOTU: Tüm kategori modüllerini tek bir temel katalog listesinde birleştiren hesaplanmış özellik (computed property)
+    // Tüm kategori kataloglarını birleştirir
     private val baseCatalog: List<Product>
         get() = WheyCatalogA.items +
                 WheyCatalogB.items +
@@ -296,21 +277,13 @@ object MockData {
                 VitaminCatalog.items +
                 extraCatalogProducts
 
-    // JÜRİ / HOCA NOTU: Uygulamanın tüm ekranlarının okuduğu canlı ürün listesi:
-    // 1) Admin'in eklediği yeni ürünler en başa konur (customProducts + baseCatalog)
-    // 2) Admin'in sildiği ürünler 'deletedProductIds' üzerinden filtrelenir
-    // 3) Admin'in güncellediği ürünler 'productOverrides' haritasından güncel haliyle değiştirilir
+    // Eklenen, güncellenen ve silinen ürünleri yansıtan aktif katalog listesi
     val products: List<Product>
         get() = (customProducts + baseCatalog)
             .filter { it.id !in deletedProductIds }
             .map { productOverrides[it.id] ?: it }
 
-    /**
-     * Yeni özel ürünü benzersiz ID ile katalog listesinin en başına (index 0) canlı olarak ekler.
-     *
-     * JÜRİ / HOCA NOTU: Admin yeni ürün eklediğinde vitrine dönüldüğü anda ilk sırada görünmesi için
-     * 'add(0, finalProduct)' ile listenin başına eklenir ve olası eski silme/override kayıtları temizlenir.
-     */
+    // Yeni ürünü listenin başına ekler
     fun addCustomProduct(product: Product) {
         val uniqueId = if (product.id.isBlank()) "custom_${System.currentTimeMillis()}" else product.id
         val finalProduct = if (product.id == uniqueId) product else product.copy(id = uniqueId)
@@ -320,15 +293,7 @@ object MockData {
         customProducts.add(0, finalProduct)
     }
 
-    /**
-     * Admin tarafından seçilen ürünün adını, açıklamasını, fiyatını, stok/satış durumunu ve fotoğrafını canlı günceller.
-     *
-     * JÜRİ / HOCA NOTU (STOK KONTROLÜ & SATIŞA SUNMA/KALDIRMA MANTIĞI):
-     * - 'isOnSale == false' veya 'newStock <= 0' ise ürün etiketi "Satışa Kapalı / Stok Tükendi" yapılır.
-     * - Vitrin kartı (ProductAdapter) bu etiketi görünce kırmızı "Stok Tükendi" rozeti basar;
-     *   Detay ekranı (ProductDetailFragment) ise "Sepete Ekle" butonunu otomatik olarak devre dışı bırakır.
-     * - İlk varyantın fiyatı ve görseli de güncellenerek vitrin ve detay ekranlarının birebir senkron kalması sağlanır.
-     */
+    // Seçili ürünün ad, açıklama, fiyat, stok ve görsel bilgilerini günceller
     fun updateProduct(
         productId: String,
         newName: String,
@@ -343,7 +308,6 @@ object MockData {
             ?: currentList.find { it.name.equals(newName, ignoreCase = true) }
             ?: return null
 
-        // JÜRİ / HOCA NOTU: Stok > 0 ve satış anahtarı açıksa ürün satışta, aksi halde satışa kapalı kabul edilir
         val activeSale = isOnSale && newStock > 0
         val newTag = if (activeSale) {
             "Satışta • Stok: $newStock Adet"
@@ -351,14 +315,12 @@ object MockData {
             "Satışa Kapalı / Stok Tükendi (0 Adet)"
         }
 
-        // JÜRİ / HOCA NOTU: Fotoğraf URL boş bırakılırsa görsel kaldırılmış olur; doluysa yeni görsel uygulanır
         val resolvedImage = if (newImageUrl.isNotBlank()) newImageUrl.trim() else ""
         val resolvedDescription = newDescription.trim().ifBlank { existing.description }
         val servingsCount = if (existing.servings > 0) existing.servings else 30
         val perServing = Math.round((newPrice / servingsCount) * 100.0) / 100.0
         val perServingText = String.format(Locale.US, "%.2f TL / Servis", perServing)
 
-        // JÜRİ / HOCA NOTU: Başlangıç varyantının (index 0) fiyat ve görselini yeni değerlerle eşitle
         val updatedVariants = if (existing.variants.isNotEmpty()) {
             existing.variants.mapIndexed { index, variant ->
                 if (index == 0) {
@@ -382,7 +344,6 @@ object MockData {
             )
         }
 
-        // JÜRİ / HOCA NOTU: Kotlin 'copy()' ile değişmez yeni Product örneği oluştur (DiffUtil değişiklikleri anında algılar)
         val updatedProduct = existing.copy(
             name = newName.trim().ifEmpty { existing.name },
             description = resolvedDescription,
@@ -401,11 +362,7 @@ object MockData {
         return updatedProduct
     }
 
-    /**
-     * Admin tarafından seçilen ürünü katalogdan kaldırır.
-     *
-     * JÜRİ / HOCA NOTU: ID 'deletedProductIds' kümesine eklendiği için hem sabit katalogdan hem özel listeden anında gizlenir.
-     */
+    // Ürünü katalogdan kaldırır
     fun removeProduct(productId: String) {
         deletedProductIds.add(productId)
         productOverrides.remove(productId)

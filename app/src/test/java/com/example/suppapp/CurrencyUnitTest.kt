@@ -5,9 +5,7 @@ import com.example.suppapp.data.api.CurrencyResponse
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * Wave 6 REST API ve Döviz Dönüşüm Mantığı Birim Testleri.
- */
+// Döviz kuru API ve fiyat dönüşüm testleri
 class CurrencyUnitTest {
 
     @Test

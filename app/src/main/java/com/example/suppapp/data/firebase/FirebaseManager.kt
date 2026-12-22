@@ -14,26 +14,12 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
 import java.util.Locale
 
-/**
- * SuppApp Firebase Yöneticisi (Singleton).
- *
- * Firebase Authentication ve Cloud Firestore NoSQL veritabanı işlemlerini
- * merkezi, güvenli ve çevrimdışı/demo senkronizasyon destekli olarak yönetir.
- *
- * Özellikler:
- * - Rol Tabanlı Erişim: Admin vs Normal Kullanıcı ayrımı ('admin@suppapp.com' otomatik Admin atanır).
- * - Hesap Dondurma: Dondurulmuş hesapların (isActive == false) hem Auth hem Demo girişi engellenir.
- * - Bellek-İçi (In-Memory) Senkronizasyon ('localUsers' & 'localOrders'): Demo girişinde veya
- *   Firestore ağ/kural kesintisinde dahi 10+ kullanıcı, sipariş oluşturma, onaylama, profil
- *   güncelleme ve admin CRUD işlemleri kesintisiz çalışır.
- */
+// Firebase Auth ve Firestore işlemleri yöneticisi
 object FirebaseManager {
 
-    // JÜRİ / HOCA NOTU: 'by lazy' ile FirebaseAuth ve Cloud Firestore istemcileri ilk kullanımda güvenli başlatılır
     private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
     private val firestore: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
 
-    // JÜRİ / HOCA NOTU: Cloud Firestore NoSQL veritabanındaki 3 ana koleksiyon adı ("users", "orders", "products")
     private const val USERS_COLLECTION = "users"
     private const val ORDERS_COLLECTION = "orders"
     private const val PRODUCTS_COLLECTION = "products"
@@ -43,20 +29,14 @@ object FirebaseManager {
     private const val PRESENTATION_ACCOUNT_PASSWORD = "191761Ts"
     private const val DEFAULT_USER_EMAIL = "mustafa@suppapp.com"
 
-    /**
-     * Verilen e-posta adresinin yönetici (Admin) yetkisine sahip olup olmadığını kontrol eder.
-     * Hem 'admin@suppapp.com' hem de 'mustafakilic61@gmail.com' adresleri otomatik Admin olarak tanınır.
-     */
+    // E-posta adresinin admin yetkisine sahip olup olmadığını kontrol eder
     fun isAdminEmail(email: String?): Boolean {
         val normalized = normalizeEmail(email.orEmpty())
         return normalized.equals(DEFAULT_ADMIN_EMAIL, ignoreCase = true) ||
             normalized.equals(PRESENTATION_ADMIN_EMAIL, ignoreCase = true)
     }
 
-    /**
-     * Sunum sırasında alan adı eksik yazılan hazır hesapları normalize eder:
-     * 'mustafakilic61' -> 'mustafakilic61@gmail.com', 'emirsaglam59' -> 'emirsaglam59@gmail.com'.
-     */
+    // Kısa kullanıcı adlarını tam e-posta adresine çevirir
     fun normalizeEmail(email: String): String {
         val trimmed = email.trim()
         return when {
@@ -66,13 +46,10 @@ object FirebaseManager {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Aktif oturumdaki kullanıcı nesnesi RAM önbelleğinde tutulur (ekranlar arası hızlı rol ve profil erişimi için)
     var cachedUser: User? = null
         private set
 
-    // JÜRİ / HOCA NOTU (OFFLINE-FIRST & DEMO SENKRONİZASYONU):
-    // Hızlı Demo Girişi veya geçici ağ kesintilerinde dahi Admin panelindeki 10+ kullanıcı listesi,
-    // sipariş oluşturma/onaylama ve hesap dondurma işlemlerinin kesintisiz çalışması için bellek-içi senkron listeler tutulur.
+    // Çevrimdışı veya demo kullanımında veri tutarlılığı için yerel listeler
     private val localUsers: MutableList<User> = createInitialSeedUsers().toMutableList()
     private val localOrders: MutableList<Order> = createInitialSeedOrders().toMutableList()
     private val deletedUserIds = mutableSetOf<String>()
@@ -312,43 +289,25 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Kullanıcının oturum açıp açmadığını döner.
-     */
     fun isUserLoggedIn(): Boolean = try {
         auth.currentUser != null || cachedUser != null
     } catch (_: Throwable) {
         cachedUser != null
     }
 
-    /**
-     * Aktif kullanıcının Auth UID'sini döner.
-     */
     fun getCurrentUserId(): String? = try {
         auth.currentUser?.uid ?: cachedUser?.uid
     } catch (_: Throwable) {
         cachedUser?.uid
     }
 
-    /**
-     * Aktif kullanıcının e-postasını döner.
-     */
     fun getCurrentUserEmail(): String? = try {
         auth.currentUser?.email ?: cachedUser?.email
     } catch (_: Throwable) {
         cachedUser?.email
     }
 
-    /**
-     * Yeni bir kullanıcı kaydı oluşturur.
-     *
-     * JÜRİ / HOCA NOTU (KAYIT AKIŞI - ŞARTNAME MADDE 2.1):
-     * 1. Önce boş alan ve minimum 6 karakter şifre doğrulaması yapılır.
-     * 2. 'auth.createUserWithEmailAndPassword' ile Firebase Authentication üzerinde hesap açılır.
-     * 3. E-posta 'admin@suppapp.com' ise role="admin", diğer tüm hesaplara role="user" atanır.
-     * 4. Kullanıcı belgesi hem yerel listeye ('localUsers') hem Firestore 'users/{uid}' koleksiyonuna yazılır.
-     * 5. Firestore kuralları/ağ gecikmesi yaşansa bile Auth kaydı başarılı olduğundan kullanıcı içeri alınır.
-     */
+    // Yeni kullanıcı kaydı oluşturur
     fun register(
         name: String,
         email: String,
@@ -405,14 +364,7 @@ object FirebaseManager {
             }
     }
 
-    /**
-     * Mevcut kullanıcı girişi yapar.
-     *
-     * JÜRİ / HOCA NOTU (GİRİŞ & HESAP DONDURMA KONTROLÜ - ŞARTNAME MADDE 2.1 & 2.2):
-     * 1. Önce yerel listede ve Firestore 'users/{uid}' belgesinde 'isActive' alanı denetlenir.
-     * 2. 'isActive == false' ise (hesap dondurulmuşsa) 'auth.signOut()' ile oturum anında sonlandırılır ve giriş engellenir.
-     * 3. Firestore erişim hatası yaşanırsa Auth kullanıcı verisiyle güvenli fallback yapılır; kullanıcı kilitlenmez.
-     */
+    // Kullanıcı girişi yapar ve hesap dondurma durumunu kontrol eder
     fun login(
         email: String,
         password: String,
@@ -555,11 +507,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Firebase Auth konsol ayarı veya internet bağlantısı olmadığında bile
-     * tek tıkla Admin veya Normal Kullanıcı olarak test oturumu açmayı sağlar.
-     * İlgili hesap Admin veya kullanıcı tarafından dondurulmuşsa ('isActive == false') girişi engeller.
-     */
+    // Hızlı test girişi (admin veya normal kullanıcı)
     fun demoLogin(isAdmin: Boolean = true, callback: (Result<User>) -> Unit) {
         val targetEmail = if (isAdmin) DEFAULT_ADMIN_EMAIL else DEFAULT_USER_EMAIL
         val targetUid = if (isAdmin) "seed_admin_mustafa" else "seed_user_mustafa"
@@ -586,10 +534,7 @@ object FirebaseManager {
         callback(Result.success(demoUser))
     }
 
-    /**
-     * Şifre sıfırlama bağlantısını e-posta adresine gönderir.
-     * Geçerli bir e-posta girildiğinde demo/ağ hatası durumunda dahi kullanıcıyı bloklamaz.
-     */
+    // Şifre sıfırlama e-postası gönderir
     fun sendPasswordResetEmail(email: String, callback: (Result<Unit>) -> Unit) {
         val trimmedEmail = email.trim()
         if (trimmedEmail.isEmpty() || !trimmedEmail.contains("@")) {
@@ -610,10 +555,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Kullanıcı profil bilgilerini (Ad Soyad, E-posta ve isteğe bağlı Yeni Şifre) günceller.
-     * Hem 'cachedUser', hem 'localUsers' hem de Firebase Auth & Firestore üzerinde senkronize eder.
-     */
+    // Kullanıcı profil bilgilerini günceller
     fun updateProfile(
         name: String,
         email: String,
@@ -673,9 +615,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Kullanıcı hesabını dondurur (isActive = false yapar) ve oturumu kapatır.
-     */
+    // Hesabı dondurur ve oturumu kapatır
     fun freezeAccount(callback: (Result<Unit>) -> Unit) {
         val uid = getCurrentUserId()
         if (uid == null) {
@@ -708,14 +648,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Sepetteki ürünlerden yeni bir sipariş oluşturur; anında 'localOrders' başına ekler
-     * ve Firestore 'orders' koleksiyonuna kaydeder (demo/çevrimdışı durumda da başarılı döner).
-     *
-     * JÜRİ / HOCA NOTU (SİPARİŞ OLUŞTURMA AKIŞI):
-     * - Sepetteki her 'CartItem', seçili aroma, boyut, adet ve spesifik aroma fotoğrafıyla 'OrderItem' nesnesine dönüştürülür.
-     * - Sipariş varsayılan olarak "Bekliyor" statüsüyle kaydedilir; Admin panelinde onaylandığında "Onaylandı" olur.
-     */
+    // Sepetteki ürünlerden yeni sipariş oluşturur
     fun createOrder(
         items: List<CartItem>,
         totalPrice: Double,
@@ -777,14 +710,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Tüm siparişleri tarihe göre azalan (en yeni ilk) sırada listeler.
-     *
-     * JÜRİ / HOCA NOTU (FIRESTORE + BELLEK-İÇİ BİRLEŞTİRME):
-     * - Firestore'daki 'orders' koleksiyonunu 'orderDate' azalan sırada çeker.
-     * - Demo modda eklenen yeni siparişler ve onaylanan ('approvedOrderIds') kayıtlar 'LinkedHashMap' ile
-     *   ID bazlı birleştirilir; böylece çevrimdışı/demo senaryolarında da veri tutarlılığı %100 korunur.
-     */
+    // Siparişleri en yeniden eskiye listeler
     fun getOrders(callback: (Result<List<Order>>) -> Unit) {
         try {
             firestore.collection(ORDERS_COLLECTION)
@@ -816,9 +742,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Sipariş durumunu hem 'localOrders' hem Firestore üzerinde "Onaylandı" olarak günceller.
-     */
+    // Siparişi onaylar
     fun approveOrder(orderId: String, callback: (Result<Unit>) -> Unit) {
         if (orderId.isBlank()) {
             callback(Result.failure(IllegalArgumentException("Geçersiz sipariş kimliği.")))
@@ -846,10 +770,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin paneli için kayıtlı tüm kullanıcıları (10+ kullanıcı) listeler.
-     * Firestore verilerini 'localUsers' ile birleştirir, silinmiş kullanıcıları gizler.
-     */
+    // Kayıtlı tüm kullanıcıları listeler
     fun getUsers(callback: (Result<List<User>>) -> Unit) {
         val activeLocal = localUsers.filter { it.uid !in deletedUserIds }
         try {
@@ -883,9 +804,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Mevcut kullanıcının rolünü döndürür ("admin", "user" veya giriş yapılmamışsa "guest").
-     */
+    // Aktif kullanıcının rolünü döner
     fun getCurrentUserRole(callback: (String) -> Unit) {
         cachedUser?.let {
             callback(it.role)
@@ -917,9 +836,7 @@ object FirebaseManager {
             }
     }
 
-    /**
-     * Aktif oturumdaki kullanıcının güncel bilgilerini Firestore'dan çeker ve önbelleğe alır.
-     */
+    // Aktif kullanıcının güncel bilgilerini getirir
     fun fetchCurrentUser(callback: (User?) -> Unit) {
         val uid = getCurrentUserId()
         if (uid == null) {
@@ -946,14 +863,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin panelinden yeni bir ürün ekler.
-     *
-     * JÜRİ / HOCA NOTU (ADMIN ÜRÜN CRUD - CREATE, ŞARTNAME MADDE 2.2.1):
-     * - Admin fotoğraf URL'si girerse o URL kullanılır; boş bırakırsa ürünün kategorisine göre
-     *   (Protein, Kreatin, Pre-Workout, Amino Asit, Vitamin, Gainer, Atıştırmalık) uygun varsayılan CDN görseli atanır.
-     * - Ürün önce 'MockData.addCustomProduct' ile canlı vitrinin en başına eklenir, ardından Firestore 'products' koleksiyonuna yazılır.
-     */
+    // Admin panelinden yeni ürün ekler
     fun addCustomProductToFirestore(
         name: String,
         brand: String = "SuppApp Nutrition",
@@ -1049,10 +959,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin tarafından mevcut bir ürünün adını, açıklamasını, fiyatını, stok adedini, fotoğrafını ve
-     * satışta olma durumunu (Satışa Sun / Satıştan Kaldır) hem bellekte hem Firestore'da günceller.
-     */
+    // Mevcut ürünü günceller
     fun updateProductByAdmin(
         productId: String,
         newName: String,
@@ -1105,9 +1012,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin tarafından seçilen ürünü hem canlı vitrinden (MockData) hem de Firestore 'products' koleksiyonundan siler.
-     */
+    // Ürünü katalogdan ve Firestore'dan siler
     fun deleteProductByAdmin(productId: String, callback: (Result<Unit>) -> Unit) {
         if (productId.isBlank()) {
             callback(Result.failure(IllegalArgumentException("Geçersiz ürün kimliği.")))
@@ -1131,9 +1036,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin tarafından bir kullanıcının hesabını dondurur (isActive = false) veya tekrar aktifleştirir (isActive = true).
-     */
+    // Kullanıcı hesabını dondurur veya aktifleştirir
     fun toggleUserStatusByAdmin(uid: String, isActive: Boolean, callback: (Result<Unit>) -> Unit) {
         if (uid.isBlank()) {
             callback(Result.failure(IllegalArgumentException("Geçersiz kullanıcı kimliği.")))
@@ -1163,9 +1066,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin tarafından bir kullanıcının adını ve (isteğe bağlı) e-postasını günceller.
-     */
+    // Kullanıcının adını ve e-postasını günceller
     fun updateUserNameByAdmin(
         uid: String,
         newName: String,
@@ -1214,9 +1115,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Admin tarafından bir kullanıcı kaydını hem 'localUsers' hem Firestore 'users' koleksiyonundan siler.
-     */
+    // Kullanıcı kaydını siler
     fun deleteUserByAdmin(uid: String, callback: (Result<Unit>) -> Unit) {
         if (uid.isBlank()) {
             callback(Result.failure(IllegalArgumentException("Geçersiz kullanıcı kimliği.")))
@@ -1241,17 +1140,7 @@ object FirebaseManager {
         }
     }
 
-    /**
-     * Firestore 'users', 'orders' ve 'products' koleksiyonlarını kontrol eder.
-     *
-     * JÜRİ / HOCA NOTU (OTOMATİK VERİ TOHUMLAMA / SEEDING - ŞARTNAME MADDE 2.3 VERİ MİKTARI İSTERİ):
-     * - KOÜ TBL223 şartnamesi Madde 2.3 ("Projede ürünlere ait veya kullanıcılara ait en az 10'ar farklı kayıt bulunmalıdır")
-     *   gereği uygulama ilk açıldığında:
-     *   1) 'users' koleksiyonunda 10'dan az kayıt varsa 10 gerçekçi kullanıcı (1 Admin, 8 Aktif Müşteri, 1 Dondurulmuş Hesap),
-     *   2) 'orders' koleksiyonunda 3'ten az kayıt varsa 5 gerçekçi örnek sipariş ("Bekliyor" ve "Onaylandı"),
-     *   3) 'products' koleksiyonunda 10'dan az kayıt varsa katalogdaki 15 ürün ('MockData.products.take(15)')
-     *   'firestore.batch()' toplu yazma (atomic batch write) işlemiyle Cloud Firestore bulut veritabanına tek seferde tohumlanır.
-     */
+    // Firestore koleksiyonları boşsa başlangıç verilerini ekler
     fun seedInitialDataIfNeeded(onComplete: ((Boolean) -> Unit)? = null) {
         try {
             firestore.collection(USERS_COLLECTION)
@@ -1306,9 +1195,7 @@ object FirebaseManager {
             }
     }
 
-    // JÜRİ / HOCA NOTU (FIRESTORE 'products' 15 ÜRÜN OTOMATİK TOHUMLAMA - ŞARTNAME MADDE 2.3):
-    // Bulut veritabanındaki 'products' koleksiyonunda 10'dan az belge varsa MockData'daki ilk 15 ürün
-    // tek bir 'firestore.batch()' işlemiyle buluta yazılır; böylece Firebase Console incelendiğinde 15+ ürün kaydı hazır görünür.
+    // Başlangıç ürün kayıtlarını Firestore'a yazar
     private fun seedProductsIfNeeded(onComplete: ((Boolean) -> Unit)?) {
         firestore.collection(PRODUCTS_COLLECTION)
             .get()
@@ -1347,9 +1234,7 @@ object FirebaseManager {
             }
     }
 
-    /**
-     * Oturumu kapatır ve önbelleği temizler.
-     */
+    // Oturumu kapatır
     fun logout() {
         try { auth.signOut() } catch (_: Throwable) {}
         cachedUser = null

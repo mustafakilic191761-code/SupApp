@@ -21,27 +21,16 @@ import com.example.suppapp.data.model.StoreLocation
 import com.example.suppapp.databinding.FragmentStoresBinding
 import java.util.Locale
 
-/**
- * SuppApp Fiziksel Mağaza Şubelerini (Sultanbeyli, İzmit, Kadıköy, Trabzon, Ankara),
- * cihazın GPS sensörü (LocationManager) üzerinden Haversine mesafe formülüyle en yakından
- * en uzağa sıralayan ve Open-Meteo REST Web API ile canlı şube hava durumunu gösteren Fragment.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Donanım / Sensör Kullanımı (GPS LocationManager): Cihazın ACCESS_FINE_LOCATION /
- *    ACCESS_COARSE_LOCATION izinlerini kontrol eder ve gerçek GPS enlem/boylam koordinatını okur.
- * 2. Haversine Mesafe Sıralaması: Kullanıcının koordinatına göre 5 mağazanın kuş uçuşu uzaklığını
- *    hesaplayarak en yakın mağazayı "⭐ Size En Yakın Şube" rozetiyle en üstte listeler.
- * 3. 2. Dış REST Web API (Open-Meteo): Her mağazanın kendi koordinatındaki anlık sıcaklığı canlı çeker.
- */
+// Mağazalar, GPS mesafe ve hava durumu ekranı
 class StoresFragment : Fragment() {
 
-    // JÜRİ / HOCA NOTU: ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı (memory leak) önlenir.
+    // ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı (memory leak) önlenir.
     private var _binding: FragmentStoresBinding? = null
     private val binding get() = _binding!!
 
     private lateinit var storeAdapter: StoreAdapter
 
-    // JÜRİ / HOCA NOTU: Emülatörde gerçek GPS sinyali yoksa farklı Türkiye illeri için Haversine sıralamasını test edebilmek adına tanımlı hazır koordinatlar.
+    // Emülatörde gerçek GPS sinyali yoksa farklı Türkiye illeri için Haversine sıralamasını test edebilmek adına tanımlı hazır koordinatlar.
     private data class PresetLocation(val label: String, val lat: Double, val lon: Double)
 
     private val presetLocations = listOf(
@@ -53,7 +42,7 @@ class StoresFragment : Fragment() {
     )
     private var currentPresetIndex = 0
 
-    // JÜRİ / HOCA NOTU: Android 6+ çalışma zamanı konum izni (Runtime Permission) Modern ActivityResult API ile istenir; izin verilirse GPS okunur, reddedilirse varsayılan koordinatla uygulama çökmeden çalışır.
+    // Android 6+ çalışma zamanı konum izni (Runtime Permission) Modern ActivityResult API ile istenir
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -98,7 +87,7 @@ class StoresFragment : Fragment() {
             checkPermissionAndFetchGps()
         }
 
-        // "Konum: İzmit / İstanbul" hızlı geçiş butonu (Jüri ve emülatör demosu için)
+        // "Konum: İzmit / İstanbul" hızlı geçiş butonu
         binding.btnToggleCity.setOnClickListener {
             currentPresetIndex = (currentPresetIndex + 1) % presetLocations.size
             val preset = presetLocations[currentPresetIndex]
@@ -111,7 +100,7 @@ class StoresFragment : Fragment() {
         checkPermissionAndFetchGps()
     }
 
-    // JÜRİ / HOCA NOTU: Cihazın hassas (ACCESS_FINE_LOCATION) veya kaba (ACCESS_COARSE_LOCATION) konum iznine sahip olup olmadığını denetler; yoksa kullanıcıdan izin penceresi açarak ister.
+    // Cihazın hassas (ACCESS_FINE_LOCATION) veya kaba (ACCESS_COARSE_LOCATION) konum iznine sahip olup olmadığını denetler; yoksa kullanıcıdan izin penceresi açarak ister.
     private fun checkPermissionAndFetchGps() {
         val ctx = context ?: return
         val hasFine = ContextCompat.checkSelfPermission(
@@ -138,7 +127,7 @@ class StoresFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Donanım GPS sensörünü (LocationManager) kullanarak GPS, Ağ (Network) ve Pasif konum sağlayıcılarından son bilinen enlem/boylam verisini okur.
+    // Donanım GPS sensörünü (LocationManager) kullanarak GPS, Ağ (Network) ve Pasif konum sağlayıcılarından son bilinen enlem/boylam verisini okur.
     @SuppressLint("MissingPermission")
     private fun fetchDeviceGpsAndRefreshStores() {
         val locationManager =
@@ -180,7 +169,7 @@ class StoresFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: StoreRepository.getStoresWithDistance() ile Haversine küresel mesafe hesabını tetikler, en yakın şubeyi üst kartta vurgular.
+    // StoreRepository
     private fun applyLocationAndSort(lat: Double, lon: Double, sourceName: String) {
         val sortedStores = StoreRepository.getStoresWithDistance(lat, lon)
         storeAdapter.updateStores(sortedStores)
@@ -195,7 +184,7 @@ class StoresFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Implicit Intent (ACTION_VIEW + geo: URI) kullanarak cihazdaki Google Haritalar uygulamasını şube koordinatıyla açar; harita uygulaması yoksa tarayıcıya yönlendirir.
+    // Implicit Intent (ACTION_VIEW + geo
     private fun openMapDirections(store: StoreLocation) {
         try {
             val geoUri = Uri.parse(
@@ -215,7 +204,7 @@ class StoresFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Implicit Intent (ACTION_DIAL + tel: URI) ile kullanıcıdan CALL_PHONE izni istemeden telefonun arama ekranına şube numarasını taşır.
+    // Implicit Intent (ACTION_DIAL + tel
     private fun dialStorePhone(store: StoreLocation) {
         try {
             val cleanPhone = store.phone.replace(" ", "")
@@ -226,7 +215,7 @@ class StoresFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Fragment görünümü yok edildiğinde _binding referansını sıfırlayarak bellek sızıntısını engeller.
+    // Fragment görünümü yok edildiğinde _binding referansını sıfırlayarak bellek sızıntısını engeller.
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

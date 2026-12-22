@@ -3,18 +3,7 @@ package com.example.suppapp.data.catalog
 import com.example.suppapp.data.Product
 import com.example.suppapp.data.ProductVariant
 
-/**
- * Vitamin & Mineral Kategorisi Kataloğu (ID: 400–411 | 12 Ürün).
- *
- * JÜRİ / HOCA NOTU (MODÜLER TEMİZ MİMARİ):
- * - Neden Ayrı Dosya?: Kapsül, tablet ve softjel formundaki sporcu vitaminleri (ID: 400–499) kendi
- *   modülünde yönetilir ve 'MockData.kt' üzerinden vitrine otomatik olarak dahil edilir.
- * - Kapsanan 12 Ürün: Multivitamin, Omega-3 Balık Yağı, ZMA, Magnezyum, D3+K2, C Vitamini, Çinko ve B12
- *   (HIQ, Ocean/Orzax, Hardline, Bigjoy, Proteinocean — 5 farklı marka).
- * - Varyant × Aroma Görsel Eşleme Mantığı: Tablet/kapsül ürünlerde boyut = adet (30/60/90/120 Kapsül) olarak
- *   modellenmiş, 'flavors = listOf("Aromasız")' kullanılarak arayüzde sadeleştirilmiş ve her boyutun kendi
- *   kutu fotoğrafı 'variants[i].imageUrl' içine yerleştirilmiştir.
- */
+// Vitamin ve mineral kategorisi ürünleri
 object VitaminCatalog {
     val items: List<Product> = listOf(
         Product(

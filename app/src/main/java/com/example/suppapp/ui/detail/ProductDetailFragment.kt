@@ -23,17 +23,7 @@ import com.example.suppapp.ui.theme.AromaBackdropDrawable
 import com.example.suppapp.ui.theme.FlavorThemeHelper
 import java.util.Locale
 
-/**
- * Ürünün görsel detaylarının incelendiği, gramaj ve aroma seçimlerinin yapılıp sepete eklendiği Fragment.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Dinamik Gramaj & Fiyat Senkronizasyonu: Kullanıcı açılır menüden (Spinner / AutoCompleteTextView)
- *    farklı bir boyut seçtiğinde, ekrandaki Fiyat, Servis Başı Maliyet Etiketi VE görseller (ana ambalaj + galeri) ANINDA GÜNCELLENİR.
- * 2. Yatay Kaydırılabilir Galeri (ViewPager2) + Nokta Göstergesi: Seçili aroma ve gramaj ambalajı ilk sayfada,
- *    varsa arka etiket, besin tablosu ve farklı açı fotoğrafları galeride devam eder.
- * 3. Yatay Yuvarlak Aroma İkon Listesi: Aromalar dairesel ambalaj ikonları ve isimleriyle gösterilir.
- * 4. Tıklanınca Açılan Besin Değerleri ve Açıklama Akordeonu (Expandable CardView).
- */
+// Ürün detay, varyant ve aroma seçim ekranı
 class ProductDetailFragment : Fragment() {
 
     private var _binding: FragmentProductDetailBinding? = null
@@ -105,9 +95,7 @@ class ProductDetailFragment : Fragment() {
         }
     }
 
-    /**
-     * ViewPager2 ürün görsel galerisini ve sayfa değişim dinleyicisini ayarlar.
-     */
+    // ViewPager2 ürün görsel galerisini ve sayfa değişim dinleyicisini ayarlar.
     private fun setupGalleryViewPager() {
         galleryAdapter = GalleryAdapter()
         binding.vpGallery.adapter = galleryAdapter
@@ -120,9 +108,7 @@ class ProductDetailFragment : Fragment() {
         })
     }
 
-    /**
-     * Ürünün başlık, açıklama, besin değerleri tablosu ve vurgu etiketini UI bileşenlerine aktarır.
-     */
+    // Ürünün başlık, açıklama, besin değerleri tablosu ve vurgu etiketini UI bileşenlerine aktarır.
     private fun setupProductDetails(product: Product) {
         binding.tvCategory.text = product.category
         binding.tvProductName.text = product.name
@@ -131,10 +117,7 @@ class ProductDetailFragment : Fragment() {
         binding.tvDescription.text = product.description
     }
 
-    /**
-     * Gramaj varyantlarını açılır menü (AutoCompleteTextView Dropdown) içerisinde listeler.
-     * Kullanıcı gramaj seçeneğini değiştirdiğinde Fiyat, Servis Başı Maliyet ve Görseller anında güncellenir.
-     */
+    // Gramaj varyantlarını açılır menü (AutoCompleteTextView Dropdown) içerisinde listeler.
     private fun setupVariantsDropdown(product: Product) {
         if (product.variants.isNotEmpty()) {
             binding.cvVariantSelector.visibility = View.VISIBLE
@@ -171,9 +154,7 @@ class ProductDetailFragment : Fragment() {
         }
     }
 
-    /**
-     * Kullanıcı yeni bir gramaj seçtiğinde fiyatı ve aroma görsel setini günceller.
-     */
+    // Kullanıcı yeni bir gramaj seçtiğinde fiyatı ve aroma görsel setini günceller.
     private fun onVariantSelected(product: Product, variant: ProductVariant) {
         selectedVariant = variant
         updatePriceAndVariantInfo(variant)
@@ -189,10 +170,7 @@ class ProductDetailFragment : Fragment() {
         updateGallery(product, flavorToDisplay)
     }
 
-    /**
-     * Ekranda görünen Fiyat ve Servis/Tablet/Kapsül Başı Maliyet metinlerini günceller.
-     * Varyant metnindeki birim ("TL / Tablet", "TL / Kapsül", "TL / Servis") doğrudan korunur.
-     */
+    // Ekranda görünen Fiyat ve Servis/Tablet/Kapsül Başı Maliyet metinlerini günceller.
     private fun updatePriceAndVariantInfo(variant: ProductVariant) {
         binding.tvPrice.text = "${variant.price} TL"
         val servingText = variant.pricePerServing.ifEmpty {
@@ -207,38 +185,24 @@ class ProductDetailFragment : Fragment() {
         updateUsdPrice(variant.price)
     }
 
-    /**
-     * TL tutarının canlı döviz kuru (USD/TRY) üzerinden Dolar karşılığını 'tv_usd_price' alanına yazar.
-     */
     private fun updateUsdPrice(tryPrice: Double, rate: Double = CurrencyRepository.cachedRate) {
         val usdText = CurrencyRepository.formatTryAsUsd(tryPrice, rate)
         val rateFormatted = String.format(Locale.US, "%.2f", rate)
         binding.tvUsdPrice.text = "≈ $usdText (Canlı Kur: 1$ = $rateFormatted ₺)"
     }
 
-    /**
-     * Seçili gramaja ve ürüne ait aktif aroma görselleri haritasını döndürür.
-     * Varyantın kendi haritası varsa o, yoksa ürünün genel haritası kullanılır.
-     */
+    // Seçili gramaja ve ürüne ait aktif aroma görselleri haritasını döndürür.
     private fun getActiveFlavorImages(product: Product): Map<String, String> {
         val variantImages = selectedVariant?.flavorImages.orEmpty()
         return if (variantImages.isNotEmpty()) variantImages else product.flavorImages
     }
 
-    /**
-     * Seçili gramaja ait ana ambalaj görselini döndürür (yoksa ürünün ana görseli).
-     */
+    // Seçili gramaja ait ana ambalaj görselini döndürür (yoksa ürünün ana görseli).
     private fun getActiveMainImage(product: Product): String {
         return selectedVariant?.imageUrl?.takeIf { it.isNotBlank() } ?: product.imageUrl
     }
 
-    /**
-     * Belirtilen aroma için uygun görsel URL'sini döndürür:
-     * 1. Seçili aroma "Aromasız" (veya boş) ise: Doğrudan seçilen varyantın kendi ambalaj görseli (variant.imageUrl) gösterilir.
-     * 2. Seçili varyanta ait özel aroma görseli (variant.flavorImages[flavor]) varsa: O gösterilir.
-     * 3. Ürünün genel aroma haritasında (product.flavorImages[flavor]) varsa: O gösterilir.
-     * 4. Aksi takdirde (özel aroma fotosu yoksa): Seçilen varyantın ambalaj görseli (getActiveMainImage) fallback olarak gösterilir.
-     */
+    // Belirtilen aroma için uygun görsel URL'sini döndürür:
     private fun getActiveFlavorImage(product: Product, flavor: String): String {
         val variantImage = getActiveMainImage(product)
 
@@ -258,10 +222,6 @@ class ProductDetailFragment : Fragment() {
         return variantImage
     }
 
-    /**
-     * ViewPager2 galerisini seçilen aroma×gramaj ambalaj görseli ve ek galeri fotoğraflarıyla günceller.
-     * Galeri içeriği = [seçili aroma×gramaj ana görseli] + [selectedVariant.galleryImages / product.galleryImages]
-     */
     private fun updateGallery(product: Product, flavor: String) {
         val mainImage = getActiveFlavorImage(product, flavor)
         val variantGallery = selectedVariant?.galleryImages.orEmpty()
@@ -278,10 +238,7 @@ class ProductDetailFragment : Fragment() {
         applyFlavorTheme(product, flavor)
     }
 
-    /**
-     * Seçili aroma ve ürün kategorisine göre başlık, aroma etiketi, rozet (tv_tag),
-     * fiyat vurgusu ve buton renklerini dinamik olarak aromayla uyumlu hale getirir.
-     */
+    // Seçili aroma ve ürün kategorisine göre başlık, aroma etiketi, rozet (tv_tag),
     private fun applyFlavorTheme(product: Product, flavor: String) {
         val isFlavorless = flavor.isBlank() ||
                 flavor.equals("Aromasız", ignoreCase = true) ||
@@ -351,9 +308,7 @@ class ProductDetailFragment : Fragment() {
         )
     }
 
-    /**
-     * Galeri altındaki nokta sayfa göstergesini (Dots Indicator) dinamik olarak oluşturur.
-     */
+    // Galeri altındaki nokta sayfa göstergesini (Dots Indicator) dinamik olarak oluşturur.
     private fun setupGalleryIndicator(totalCount: Int) {
         binding.llDotIndicators.removeAllViews()
         if (totalCount <= 1) {
@@ -377,9 +332,7 @@ class ProductDetailFragment : Fragment() {
         }
     }
 
-    /**
-     * Aktif sayfa değiştiğinde seçili nokta göstergesini günceller.
-     */
+    // Aktif sayfa değiştiğinde seçili nokta göstergesini günceller.
     private fun updateIndicatorSelection(selectedIndex: Int) {
         val count = binding.llDotIndicators.childCount
         for (i in 0 until count) {
@@ -388,10 +341,7 @@ class ProductDetailFragment : Fragment() {
         }
     }
 
-    /**
-     * Aromaları dairesel ikonlar ve isimleri ile yatay kaydırılabilir RecyclerView olarak listeler.
-     * Vitamin/kapsül veya tek elemanlı "Aromasız" ürünlerde aroma seçim kartı gizlenir.
-     */
+    // Aromaları dairesel ikonlar ve isimleri ile yatay kaydırılabilir RecyclerView olarak listeler.
     private fun setupFlavorsHorizontalList(product: Product) {
         val hasMultipleFlavors = product.flavors.size > 1 ||
                 (product.flavors.size == 1 && !product.flavors[0].equals("Aromasız", ignoreCase = true))
@@ -429,9 +379,6 @@ class ProductDetailFragment : Fragment() {
         }
     }
 
-    /**
-     * Besin Değerleri ve Açıklama kartına tıklandığında sekmenin açılıp kapanmasını ve ok simgesinin dönmesini sağlar.
-     */
     private fun setupAccordionToggle() {
         binding.rlAccordionHeader.setOnClickListener {
             isAccordionExpanded = !isAccordionExpanded
@@ -447,9 +394,7 @@ class ProductDetailFragment : Fragment() {
         }
     }
 
-    /**
-     * Seçilen ürün, aroma ve gramaj varyantını sepet listesine ekler veya miktarını artırır.
-     */
+    // Seçilen ürün, aroma ve gramaj varyantını sepet listesine ekler veya miktarını artırır.
     private fun addToCart(product: Product) {
         val isOutOfStock = product.tag.contains("Kapalı", ignoreCase = true) ||
                 product.tag.contains("Tükendi", ignoreCase = true)

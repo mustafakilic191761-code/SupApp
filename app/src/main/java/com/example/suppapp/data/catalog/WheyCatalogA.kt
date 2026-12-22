@@ -3,19 +3,7 @@ package com.example.suppapp.data.catalog
 import com.example.suppapp.data.Product
 import com.example.suppapp.data.ProductVariant
 
-/**
- * Whey Protein Kataloğu — Bölüm A (ID: 1–5 | 5 Ürün).
- *
- * JÜRİ / HOCA NOTU (MODÜLER TEMİZ MİMARİ):
- * - Neden Ayrı Dosya?: Tüm ürün kataloğu (60+ ürün, 280+ görsel URL) tek bir 'MockData.kt' dosyasında
- *   tutulsaydı 2500+ satırlık okunaksız bir dosya oluşurdu. Bakım kolaylığı, paralel geliştirme ve
- *   Temiz Mimari (Clean Architecture) prensipleri gereği kategori ve marka gruplarına bölünmüştür.
- * - Kapsanan 5 Ürün: Proteinocean Whey Protein (1), Optimum Nutrition Gold Standard (2),
- *   Bigjoy Big Whey Classic (3), Hardline Whey 3 Matrix (4), HIQ High Pro+ Whey (5).
- * - Varyant × Aroma Görsel Eşleme Mantığı: Her boyut varyantı ('variants') kendi gerçek ambalaj 'imageUrl'
- *   değerine ve o boyuttaki her aroma için özgün 'flavorImages[aroma]' haritasına sahiptir. Ürünün ana
- *   'imageUrl' alanı, vitrinde gösterilen başlangıç fiyatıyla çelişmemesi için ilk varyantla (küçük boy) eşittir.
- */
+// Whey protein ürünleri (1. grup)
 object WheyCatalogA {
     val items: List<Product> = listOf(
         Product(

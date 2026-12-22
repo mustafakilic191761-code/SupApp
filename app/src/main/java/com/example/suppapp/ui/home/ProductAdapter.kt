@@ -17,20 +17,12 @@ import com.example.suppapp.ui.theme.FlavorThemeHelper
 import com.example.suppapp.ui.theme.WhiteBackgroundRemoverTransformation
 import java.util.Locale
 
-/**
- * Vitrin (Home) ekranındaki ürünleri RecyclerView içerisinde listeleyen Adapter sınıfı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. 'ListAdapter' ve 'DiffUtil' kullanımı ile akıcı, titremesiz liste güncellemeleri.
- * 2. HIQ Tarzı Aroma Stüdyo Arka Planı & Beyaz Dekupe: Ürün görselinin arkasına aromayla uyumlu
- *    'AromaBackdropDrawable' ve düz beyaz JPEG'leri şeffaflaştıran 'WhiteBackgroundRemoverTransformation' uygulanır.
- * 3. Marka/Kategori Satırı, Sağ Üst Aroma/Stok Rozeti ve İlk Varyant Fiyat/Görsel Senkronizasyonu.
- */
+// Vitrin ürün kartları adaptörü
 class ProductAdapter(
     private val onProductClick: (Product) -> Unit
 ) : ListAdapter<Product, ProductAdapter.ProductViewHolder>(ProductDiffCallback()) {
 
-    // JÜRİ / HOCA NOTU: item_product.xml kart layout'unu ViewBinding ile şişirip ViewHolder döndürür.
+    // item_product.xml kart layout'unu ViewBinding ile şişirip ViewHolder döndürür.
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
         val binding = ItemProductBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
@@ -38,13 +30,13 @@ class ProductAdapter(
         return ProductViewHolder(binding)
     }
 
-    // JÜRİ / HOCA NOTU: ListAdapter'ın getItem() metodu ile ilgili sıradaki ürünü alıp ViewHolder'a bağlar.
+    // ListAdapter'ın getItem() metodu ile ilgili sıradaki ürünü alıp ViewHolder'a bağlar.
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
         val product = getItem(position)
         holder.bind(product)
     }
 
-    // JÜRİ / HOCA NOTU: ViewHolder tek bir vitrin ürün kartını tutar; init bloğunda tıklama dinleyicisi bir kez atanır (bindingAdapterPosition ile güvenli pozisyon alınır).
+    // ViewHolder tek bir vitrin ürün kartını tutar
     inner class ProductViewHolder(private val binding: ItemProductBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
@@ -57,7 +49,7 @@ class ProductAdapter(
             }
         }
 
-        // JÜRİ / HOCA NOTU: Ürün kartının marka/kategori başlığını, stok/aroma rozetini, aroma renkli tipografisini, ilk varyant fiyat-görsel eşlemesini ve HIQ stüdyo arka planlı Coil yüklemesini bağlar.
+        // Ürün kartının marka/kategori başlığını, stok/aroma rozetini, aroma renkli tipografisini, ilk varyant fiyat-görsel eşlemesini ve HIQ stüdyo arka planlı Coil yüklemesini bağlar.
         fun bind(product: Product) {
             val cardStyle = FlavorThemeHelper.resolveProductCardStyle(product)
             val density = binding.root.resources.displayMetrics.density
@@ -140,14 +132,14 @@ class ProductAdapter(
     }
 }
 
-// JÜRİ / HOCA NOTU: DiffUtil, eski ve yeni ürün listesini arka plan thread'inde karşılaştırıp sadece değişen kartları güncelleyerek RecyclerView performansını maksimize eder.
+// DiffUtil, eski ve yeni ürün listesini arka plan thread'inde karşılaştırıp sadece değişen kartları güncelleyerek RecyclerView performansını maksimize eder.
 class ProductDiffCallback : DiffUtil.ItemCallback<Product>() {
-    // JÜRİ / HOCA NOTU: İki satırın aynı ürün kimliğine (id) sahip olup olmadığını denetler.
+    // İki satırın aynı ürün kimliğine (id) sahip olup olmadığını denetler.
     override fun areItemsTheSame(oldItem: Product, newItem: Product): Boolean {
         return oldItem.id == newItem.id
     }
 
-    // JÜRİ / HOCA NOTU: Ürün içeriğinde (fiyat, stok, ad, görsel) değişiklik olup olmadığını data class equals() ile denetler.
+    // Ürün içeriğinde (fiyat, stok, ad, görsel) değişiklik olup olmadığını data class equals() ile denetler.
     override fun areContentsTheSame(oldItem: Product, newItem: Product): Boolean {
         return oldItem == newItem
     }

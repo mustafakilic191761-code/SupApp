@@ -19,21 +19,10 @@ import com.example.suppapp.data.model.Order
 import com.example.suppapp.data.model.User
 import com.example.suppapp.databinding.FragmentProfileBinding
 
-/**
- * Kullanıcının kimlik özeti, profil/şifre güncelleme, şifre sıfırlama, canlı sipariş durumu takibi,
- * hesap dondurma ve çıkış yapma işlemlerini yöneten modern 4 kartlı Profil Fragment'ı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK (Şartname Madde 2.1 & 2.2.2):
- * 1. Kimlik Özeti Kartı: Kullanıcının baş harfleri, adı ve rol rozeti anlık gösterilir.
- * 2. Profil & Şifre Güncelleme: Ad Soyad, E-posta ve isteğe bağlı Yeni Şifre alanları
- *    FirebaseManager.updateProfile(name, email, newPassword) üzerinden güncellenir.
- * 3. Siparişlerim & Onay Durumu Takibi: Müşterinin verdiği siparişler ve Admin onayı
- *    ("⏳ Bekliyor" / "✅ Onaylandı") canlı olarak takip edilir.
- * 4. Hesap Dondurma & Şifre Sıfırlama: Kullanıcı hesabını dondurabilir veya şifre sıfırlama bağlantısı alabilir.
- */
+// Kullanıcı profili, şifre güncelleme ve sipariş takibi ekranı
 class ProfileFragment : Fragment() {
 
-    // JÜRİ / HOCA NOTU: ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
+    // ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
 
@@ -52,7 +41,7 @@ class ProfileFragment : Fragment() {
 
         loadUserProfile()
 
-        // JÜRİ / HOCA NOTU: Şartname Madde 2.2.2 gereği kullanıcının Ad Soyad, E-posta ve isteğe bağlı Yeni Şifre bilgilerini doğrulayıp FirebaseManager.updateProfile() ile günceller.
+        // kullanıcının Ad Soyad, E-posta ve isteğe bağlı Yeni Şifre bilgilerini doğrulayıp FirebaseManager
         binding.btnUpdateProfile.setOnClickListener {
             val name = binding.etProfileName.text?.toString().orEmpty().trim()
             val email = binding.etProfileEmail.text?.toString().orEmpty().trim()
@@ -91,7 +80,7 @@ class ProfileFragment : Fragment() {
             }
         }
 
-        // JÜRİ / HOCA NOTU: Şartname Madde 2.1/2.2.2 gereği aktif kullanıcının e-postasına Firebase Auth şifre sıfırlama bağlantısı gönderir.
+        // aktif kullanıcının e-postasına Firebase Auth şifre sıfırlama bağlantısı gönderir.
         binding.btnResetPassword.setOnClickListener {
             val email = FirebaseManager.getCurrentUserEmail()
                 ?: binding.etProfileEmail.text?.toString().orEmpty().trim()
@@ -124,7 +113,7 @@ class ProfileFragment : Fragment() {
             }
         }
 
-        // JÜRİ / HOCA NOTU: Kullanıcı hesabını dondurmadan önce AlertDialog ile onay alır; onaylanırsa isActive=false yapar, oturumu kapatır ve Auth ekranına döner.
+        // Kullanıcı hesabını dondurmadan önce AlertDialog ile onay alır
         binding.btnFreezeAccount.setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle("Hesabı Dondur")
@@ -170,10 +159,7 @@ class ProfileFragment : Fragment() {
         loadUserProfile()
     }
 
-    /**
-     * Firestore/bellek üzerinden aktif kullanıcının güncel bilgilerini ve siparişlerini yükler.
-     */
-    // JÜRİ / HOCA NOTU: Aktif kullanıcının kimlik özetini (baş harf avatarı, rol rozeti) ve form alanlarını Firestore/önbellekten yükler, ardından sipariş geçmişini çeker.
+    // Aktif kullanıcının kimlik özetini (baş harf avatarı, rol rozeti) ve form alanlarını Firestore/önbellekten yükler, ardından sipariş geçmişini çeker.
     private fun loadUserProfile() {
         FirebaseManager.fetchCurrentUser { user ->
             if (_binding == null) return@fetchCurrentUser
@@ -216,10 +202,7 @@ class ProfileFragment : Fragment() {
         }
     }
 
-    /**
-     * Kullanıcının verdiği siparişleri ve güncel onay durumlarını Profil kartına dinamik olarak basar.
-     */
-    // JÜRİ / HOCA NOTU: Kullanıcının verdiği siparişleri FirebaseManager.getOrders() üzerinden okuyarak Admin onay durumunu ('Bekliyor' / 'Onaylandı') canlı gösterir.
+    // Kullanıcının verdiği siparişleri FirebaseManager
     private fun loadProfileOrders(user: User) {
         FirebaseManager.getOrders { result ->
             if (_binding == null) return@getOrders
@@ -239,7 +222,7 @@ class ProfileFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Sipariş satırlarını onay durumuna göre renkli (Onaylandı -> yeşil, Bekliyor -> kehribar) yuvarlak kartlar halinde dinamik olarak oluşturur.
+    // Sipariş satırlarını onay durumuna göre renkli (Onaylandı -> yeşil, Bekliyor -> kehribar) yuvarlak kartlar halinde dinamik olarak oluşturur.
     private fun renderProfileOrders(orders: List<Order>) {
         val container = binding.llProfileOrdersContainer
         container.removeAllViews()

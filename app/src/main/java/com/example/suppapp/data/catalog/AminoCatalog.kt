@@ -3,17 +3,7 @@ package com.example.suppapp.data.catalog
 import com.example.suppapp.data.Product
 import com.example.suppapp.data.ProductVariant
 
-/**
- * Amino Asit Kategorisi Kataloğu (ID: 300–311 | 12 Ürün).
- *
- * JÜRİ / HOCA NOTU (MODÜLER TEMİZ MİMARİ):
- * - Neden Ayrı Dosya?: Amino Asit kategorisindeki farklı ürün tipleri (BCAA 2:1:1, BCAA 4:1:1, EAA,
- *   L-Glutamin, L-Karnitin likit/toz, Sitrülin Malat, L-Arjinin) tek bir sorumlu modülde (ID: 300–399) toplanmıştır.
- * - Kapsanan 12 Ürün: Proteinocean, HIQ Nutrition, Hardline Nutrition ve Bigjoy Sports markalarının
- *   toz, tablet ve likit formdaki 12 farklı amino asit takviyesi.
- * - Varyant × Aroma Görsel Eşleme Mantığı: Tüm varyantlar küçük/ekonomik boydan büyük boya doğru artan fiyatla
- *   sıralanmıştır; ana 'imageUrl' ilk varyantın ambalajıyla birebir eşleşir ve her aroma kendi kutu görseline bağlıdır.
- */
+// Amino asit kategorisi ürünleri
 object AminoCatalog {
     val items: List<Product> = listOf(
         Product(

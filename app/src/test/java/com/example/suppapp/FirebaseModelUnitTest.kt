@@ -8,9 +8,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Wave 5 Firebase Veri Modelleri ve Rol Tabanlı Mantık Birim Testleri.
- */
+// Kullanıcı ve sipariş veri modeli testleri
 class FirebaseModelUnitTest {
 
     @Test

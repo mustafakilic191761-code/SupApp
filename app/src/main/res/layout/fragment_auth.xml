@@ -221,7 +221,7 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Hızlı Demo Giriş Kartı (Jüri Sunumu & Çevrimdışı Test Kolaylığı) -->
+        <!-- Hızlı demo giriş kartı -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cv_quick_demo"
             android:layout_width="match_parent"
@@ -245,7 +245,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="8dp"
-                    android:text="Tek Tıkla Hızlı Giriş (Test &amp; Jüri Sunumu)"
+                    android:text="Hızlı Giriş (Demo)"
                     android:textColor="@color/text_subtitle"
                     android:textSize="12sp"
                     android:textStyle="bold" />

@@ -18,21 +18,10 @@ import com.example.suppapp.databinding.FragmentAdminProductBinding
 import com.example.suppapp.ui.theme.AromaBackdropDrawable
 import com.example.suppapp.ui.theme.WhiteBackgroundRemoverTransformation
 
-/**
- * Yönetici (Admin) panelinde tam kapsamlı Ürün CRUD Yönetimi Fragment'ı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK (Şartname Madde 2.2.1):
- * 1. Ürün Ekleme & Fotoğraf Ekleme: Yeni ürün adı, marka, kategori, fiyat, stok ve fotoğraf URL'si ile
- *    hem Cloud Firestore 'products' koleksiyonuna hem de canlı vitrine (MockData) anında eklenir.
- * 2. Ürün Güncelleme (Ad, Açıklama, Fiyat, Stok) & Canlı Fotoğraf Önizleme / Silme:
- *    Mevcut ürün seçildiğinde gerçek stok adedi, açıklaması ve fotoğrafı canlı önizleme ile yüklenir.
- * 3. Satışa Sunma / Satıştan Kaldırma (Stok Kontrolü): 'switchProductOnSale' ve stok adedi ile
- *    ürün satışa açılır veya "Satışa Kapalı / Stok Tükendi" durumuna alınır.
- * 4. Ürün Silme: Seçilen ürün hem Firestore hem canlı vitrinden kalıcı olarak silinir.
- */
+// Admin ürün ekleme, güncelleme ve silme ekranı
 class AdminProductFragment : Fragment() {
 
-    // JÜRİ / HOCA NOTU: ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
+    // ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
     private var _binding: FragmentAdminProductBinding? = null
     private val binding get() = _binding!!
 
@@ -61,7 +50,7 @@ class AdminProductFragment : Fragment() {
             findNavController().navigate(R.id.action_adminProductFragment_to_adminOrderUserFragment)
         }
 
-        // JÜRİ / HOCA NOTU: Yeni ürün ekleme (Şartname 2.2.1); girilen bilgiler doğrulanır ve hem Cloud Firestore 'products' koleksiyonuna hem canlı vitrine anında eklenir.
+        // Yeni ürün ekleme
         binding.btnSaveProduct.setOnClickListener {
             val category = binding.actvAdminCategory.text?.toString().orEmpty().ifBlank { "Protein" }
             val name = binding.etAdminProductName.text?.toString().orEmpty().trim()
@@ -122,7 +111,7 @@ class AdminProductFragment : Fragment() {
             }
         }
 
-        // JÜRİ / HOCA NOTU: Ürün fotoğrafı silme (Şartname 2.2.1); URL alanı temizlenir ve canlı önizleme görseli anında sıfırlanır.
+        // Ürün fotoğrafı silme ; URL alanı temizlenir ve canlı önizleme görseli anında sıfırlanır.
         binding.btnClearProductImage.setOnClickListener {
             binding.etEditProductImage.setText("")
             binding.ivEditProductPreview.setImageResource(R.drawable.ic_placeholder_error)
@@ -133,7 +122,7 @@ class AdminProductFragment : Fragment() {
             ).show()
         }
 
-        // JÜRİ / HOCA NOTU: Mevcut ürün güncelleme ve stok/satış kontrolü (Şartname 2.2.1); Ad, Açıklama, Fiyat, Stok, Fotoğraf ve Satışa Sun/Kaldır durumu Firestore ve vitrinde güncellenir.
+        // Mevcut ürün güncelleme ve stok/satış kontrolü
         binding.btnUpdateExistingProduct.setOnClickListener {
             val product = selectedExistingProduct
             if (product == null) {
@@ -176,7 +165,7 @@ class AdminProductFragment : Fragment() {
             }
         }
 
-        // JÜRİ / HOCA NOTU: Ürün silme (Şartname 2.2.1); yanlışlıkla silmeyi önlemek için AlertDialog onayı ister, onaylanırsa Firestore ve vitrinden kalıcı olarak siler.
+        // Ürün silme ; yanlışlıkla silmeyi önlemek için AlertDialog onayı ister, onaylanırsa Firestore ve vitrinden kalıcı olarak siler.
         binding.btnDeleteExistingProduct.setOnClickListener {
             val product = selectedExistingProduct
             if (product == null) {
@@ -242,7 +231,7 @@ class AdminProductFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Seçilen ürünün ad, açıklama, fiyat, Regex ile gerçek stok adedi, satış durumu ve HIQ stüdyo arka planlı canlı fotoğraf önizlemesini forma doldurur.
+    // Seçilen ürünün ad, açıklama, fiyat, Regex ile gerçek stok adedi, satış durumu ve HIQ stüdyo arka planlı canlı fotoğraf önizlemesini forma doldurur.
     private fun populateEditFields(product: Product) {
         selectedExistingProduct = product
         binding.etEditProductName.setText(product.name)

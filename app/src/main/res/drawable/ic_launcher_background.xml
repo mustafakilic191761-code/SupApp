@@ -6,7 +6,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Google Stitch SuppApp Arkaplan: #0B1535 (0%) -> #112A6E (55%) -> #1D4ED8 (100%) -->
+    <!-- Arkaplan gradient -->
     <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
         <aapt:attr name="android:fillColor">
             <gradient

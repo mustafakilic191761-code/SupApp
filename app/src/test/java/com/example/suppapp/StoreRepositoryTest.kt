@@ -10,10 +10,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Wave 8 Mağaza Şubeleri, GPS Haversine Mesafe Hesaplama, Open-Meteo Hava Durumu
- * ve Dinamik Ürün Ekleme Birim Testleri.
- */
+// Mağaza şubeleri, mesafe hesabı ve hava durumu testleri
 class StoreRepositoryTest {
 
     @Test

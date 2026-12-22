@@ -9,10 +9,7 @@ import android.text.style.ForegroundColorSpan
 import com.example.suppapp.data.Product
 import java.util.Locale
 
-/**
- * Ürün aromaları ve kategorilerine göre dinamik renk paleti, emoji ve çok renkli (Birthday Cake)
- * tipografi üreten merkezi görsel tema yardımcısı.
- */
+// Aroma ve kategori renk teması yardımcısı
 object FlavorThemeHelper {
 
     data class FlavorVisualStyle(
@@ -32,7 +29,7 @@ object FlavorThemeHelper {
         Color.parseColor("#EF4444")  // Mercan Kırmızısı
     )
 
-    // JÜRİ / HOCA NOTU: Türkçe karakterleri (İ/ı, Ş/ş, Ç/ç, Ğ/ğ, Ü/ü, Ö/ö) küçük İngilizce harfe normalize ederek aroma eşleştirmesini hatasız kılar.
+    // Türkçe karakterleri (İ/ı, Ş/ş, Ç/ç, Ğ/ğ, Ü/ü, Ö/ö) küçük İngilizce harfe normalize ederek aroma eşleştirmesini hatasız kılar.
     private fun normalize(text: String): String {
         return text
             .lowercase(Locale.forLanguageTag("tr-TR"))
@@ -46,10 +43,7 @@ object FlavorThemeHelper {
             .trim()
     }
 
-    /**
-     * Verilen aroma adına göre uyumlu ana renk, yumuşak rozet arka planı ve emoji döndürür.
-     */
-    // JÜRİ / HOCA NOTU: Girilen aroma metnine göre (örn. Muz -> Kehribar Sarı + 🍌, Birthday Cake -> Çok Renkli Gökkuşağı + 🎂) uyumlu tema nesnesi döndürür.
+    // Girilen aroma metnine göre (örn
     fun getStyleForFlavor(flavor: String): FlavorVisualStyle {
         val norm = normalize(flavor)
         return when {
@@ -173,10 +167,7 @@ object FlavorThemeHelper {
         }
     }
 
-    /**
-     * Kategori adına göre canlı ve ayırt edici vurgu renkleri döndürür.
-     */
-    // JÜRİ / HOCA NOTU: Aromasız veya standart ürünlerde her kategoriye (Protein, Kreatin, Pre-Workout, Amino Asit, Vitamin, Gainer, Atıştırmalık) özgün renk paleti üretir.
+    // Aromasız veya standart ürünlerde her kategoriye (Protein, Kreatin, Pre-Workout, Amino Asit, Vitamin, Gainer, Atıştırmalık) özgün renk paleti üretir.
     fun getStyleForCategory(category: String): FlavorVisualStyle {
         val norm = normalize(category)
         return when {
@@ -223,10 +214,7 @@ object FlavorThemeHelper {
         }
     }
 
-    /**
-     * Vitrin kartı için ürünün baskın aromasına veya kategorisine en uygun canlı görsel stili belirler.
-     */
-    // JÜRİ / HOCA NOTU: Vitrin kartında önce ürünün baskın aromasına, yoksa ürün adına, o da yoksa kategorisine bakarak kartın renk ve emoji temasını seçer.
+    // Vitrin kartında önce ürünün baskın aromasına, yoksa ürün adına, o da yoksa kategorisine bakarak kartın renk ve emoji temasını seçer.
     fun resolveProductCardStyle(product: Product): FlavorVisualStyle {
         // Önce ürünün ilk belirgin aromasına bak ("Aromasız" veya "Standart" değilse aroma rengini kullan)
         val primaryFlavor = product.flavors.firstOrNull().orEmpty()
@@ -252,11 +240,7 @@ object FlavorThemeHelper {
         return getStyleForCategory(product.category)
     }
 
-    /**
-     * Birthday Cake gibi çok renkli temalarda metnin her harfini canlı parti renkleriyle boyar;
-     * diğer aromalarda metni aromanın kendi primaryColor rengiyle vurgular.
-     */
-    // JÜRİ / HOCA NOTU: Android SpannableString + ForegroundColorSpan kullanarak Birthday Cake'de her harfi ayrı gökkuşağı rengiyle, diğer aromalarda metni aroma rengiyle boyar.
+    // Android SpannableString + ForegroundColorSpan kullanarak Birthday Cake'de her harfi ayrı gökkuşağı rengiyle, diğer aromalarda metni aroma rengiyle boyar.
     fun createStyledText(text: String, style: FlavorVisualStyle): CharSequence {
         val spannable = SpannableString(text)
         if (style.isRainbow) {
@@ -285,11 +269,7 @@ object FlavorThemeHelper {
         return spannable
     }
 
-    /**
-     * Etiket (tv_tag) veya vurgu rozetleri için aroma renginde kavisli arka plan drawable üretir.
-     * Birthday Cake seçildiğinde çok renkli parti gradyanı uygular.
-     */
-    // JÜRİ / HOCA NOTU: Ürün üzerindeki etiket (tv_tag) ve vitrin köşe rozeti için programatik kavisli GradientDrawable üretir (Birthday Cake için 3 renkli parti gradyanı).
+    // Ürün üzerindeki etiket (tv_tag) ve vitrin köşe rozeti için programatik kavisli GradientDrawable üretir (Birthday Cake için 3 renkli parti gradyanı).
     fun createTagBadgeDrawable(style: FlavorVisualStyle, cornerRadiusPx: Float): GradientDrawable {
         return if (style.isRainbow) {
             GradientDrawable(
@@ -310,9 +290,7 @@ object FlavorThemeHelper {
         }
     }
 
-    /**
-     * Servis başı maliyet rozeti için yumuşak pastel arka planlı kavisli drawable üretir.
-     */
+    // Servis başı maliyet rozeti için yumuşak pastel arka planlı kavisli drawable üretir.
     fun createSoftPillDrawable(style: FlavorVisualStyle, cornerRadiusPx: Float): GradientDrawable {
         return GradientDrawable().apply {
             setColor(style.softBgColor)

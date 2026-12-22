@@ -10,17 +10,7 @@ import com.example.suppapp.R
 import com.example.suppapp.databinding.ItemFlavorBinding
 import com.example.suppapp.ui.theme.FlavorThemeHelper
 
-/**
- * Aromaları yatay olarak yuvarlak ikonlar halinde listeleyen RecyclerView Adapter sınıfı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Aroma Bazlı Dinamik Renk & Tipografi: Her aroma kendi özel rengiyle (Muz -> Sarı/Kehribar,
- *    Birthday Cake -> Çok Renkli Gökkuşağı, Çilek -> Mercan Kırmızı, Çikolata -> Moka Kahve vb.)
- *    vurgulanır; seçili kartın kenarlık (stroke), arka plan ve metin rengi aromayla birebir eşleşir.
- * 2. Dinamik Gramaj Görsel Desteği: Gramaj değiştiğinde 'updateImageMap' çağrılarak
- *    aroma ikonlarının görselleri seçili gramaja ait resim haritası ile yenilenir.
- * 3. Performans Optimizasyonu: Coil otomatik boyutlandırma ve hardware bitmap ile akıcı kaydırma sağlar.
- */
+// Yatay aroma seçim listesi adaptörü
 class FlavorAdapter(
     private val flavors: List<String>,
     initialFlavorImages: Map<String, String>,
@@ -31,18 +21,14 @@ class FlavorAdapter(
     private var selectedPosition = 0
     private var currentImageMap: Map<String, String> = initialFlavorImages
 
-    /**
-     * Gramaj değiştiğinde aroma ikon görsellerini anlık güncellemek için kullanılır.
-     */
+    // Gramaj değiştiğinde aroma ikon görsellerini anlık güncellemek için kullanılır.
     fun updateImageMap(newImages: Map<String, String>, newDefaultUrl: String = defaultImageUrl) {
         currentImageMap = newImages
         defaultImageUrl = newDefaultUrl
         notifyDataSetChanged()
     }
 
-    /**
-     * Seçili olan aktif aromanın adını döndürür.
-     */
+    // Seçili olan aktif aromanın adını döndürür.
     fun getSelectedFlavor(): String {
         return if (flavors.isNotEmpty() && selectedPosition in flavors.indices) {
             flavors[selectedPosition]

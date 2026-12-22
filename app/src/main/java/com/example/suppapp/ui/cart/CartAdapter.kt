@@ -13,20 +13,7 @@ import com.example.suppapp.databinding.ItemCartBinding
 import com.example.suppapp.ui.theme.AromaBackdropDrawable
 import com.example.suppapp.ui.theme.WhiteBackgroundRemoverTransformation
 
-/**
- * Sepet ekranındaki (CartFragment) ögeleri listeleyen ve adet/silme işlemlerini yöneten Adapter.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Callback Yapısı: Artırma (onIncrease), Azaltma (onDecrease) ve Silme (onDelete) buton tıklamaları
- *    lambda fonksiyonları vasıtasıyla CartFragment'a iletilir.
- * 2. Dinamik Fiyat Hesabı: Her sepet satırındaki toplam fiyat = (Seçilen Varyant Fiyatı * Adet) formülüyle anlık hesaplanır.
- * 3. Variant String Oluşturma: buildString kullanılarak aroma ve gramaj bilgileri şık bir formatta (Aroma: Çikolata • Gramaj: 1000g) birleştirilir.
- * 4. DiffUtil Eşleşmesi: 'areItemsTheSame' metodu iki sepet ögesini Ürün ID + Aroma + Varyant kombinasyonu ile kıyaslar.
- *
- * @property onIncrease Ürün adedini 1 artıracak callback
- * @property onDecrease Ürün adedini 1 azaltacak callback
- * @property onDelete Ürünü sepetten tamamen silecek callback
- */
+// Sepet ürün listesi adaptörü
 class CartAdapter(
     private val onIncrease: (CartItem) -> Unit,
     private val onDecrease: (CartItem) -> Unit,
@@ -42,9 +29,7 @@ class CartAdapter(
         holder.bind(getItem(position))
     }
 
-    /**
-     * Sepetteki tek bir ürün satırının arayüz elemanlarını bağlayan ViewHolder sınıfı.
-     */
+    // Sepetteki tek bir ürün satırının arayüz elemanlarını bağlayan ViewHolder sınıfı.
     inner class CartViewHolder(private val binding: ItemCartBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
@@ -102,23 +87,16 @@ class CartAdapter(
     }
 }
 
-/**
- * CartItem nesnelerini karşılaştırarak RecyclerView güncellemelerini optimize eden DiffUtil sınıfı.
- */
 class CartDiffCallback : DiffUtil.ItemCallback<CartItem>() {
     
-    /**
-     * İki sepet ögesinin aynı 'Ürün + Aroma + Gramaj' bileşimine sahip olup olmadığını denetler.
-     */
+    // İki sepet ögesinin aynı 'Ürün + Aroma + Gramaj' bileşimine sahip olup olmadığını denetler.
     override fun areItemsTheSame(oldItem: CartItem, newItem: CartItem): Boolean {
         return oldItem.product.id == newItem.product.id &&
                 oldItem.selectedFlavor == newItem.selectedFlavor &&
                 oldItem.selectedVariant == newItem.selectedVariant
     }
 
-    /**
-     * Miktar (quantity) veya fiyat değişimi olup olmadığını kontrol eder.
-     */
+    // Miktar (quantity) veya fiyat değişimi olup olmadığını kontrol eder.
     override fun areContentsTheSame(oldItem: CartItem, newItem: CartItem): Boolean {
         return oldItem.quantity == newItem.quantity &&
                 oldItem.selectedPrice == newItem.selectedPrice &&

@@ -12,25 +12,14 @@ import com.example.suppapp.data.firebase.FirebaseManager
 import com.example.suppapp.databinding.FragmentAuthBinding
 import com.google.android.material.tabs.TabLayout
 
-/**
- * Kullanıcı Giriş Yapma (Login), Kayıt Olma (Register) ve Şifre Sıfırlama
- * akışlarını Firebase Auth ve Firestore üzerinden canlı yöneten Fragment.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Sekmeli Arayüz (TabLayout): "Giriş Yap" ve "Kayıt Ol" sekmeleri TabLayout üzerinden yönetilir.
- *    Kayıt modunda Ad Soyad alanı ('tilName') en üstte açılarak zorunlu tutulur.
- * 2. Açıklayıcı Türkçe Hata Çevirmeni: Firebase Auth kaynaklı İngilizce hata mesajları kullanıcı dostu
- *    Türkçe yönergelere dönüştürülür.
- * 3. Hızlı Demo Girişi: Firebase konsol ayarlarından veya ağ durumundan bağımsız olarak tek tıkla
- *    Admin (Mustafa Kılıç) veya Müşteri oturumu açılmasını sağlar.
- */
+// Kullanıcı giriş, kayıt ve şifre sıfırlama ekranı
 class AuthFragment : Fragment() {
 
-    // JÜRİ / HOCA NOTU: ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı engellenir.
+    // ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı engellenir.
     private var _binding: FragmentAuthBinding? = null
     private val binding get() = _binding!!
 
-    // JÜRİ / HOCA NOTU: Ekranın 'Giriş Yap' (true) mı yoksa 'Kayıt Ol' (false) sekmesinde olduğunu takip eden durum bayrağı.
+    // Ekranın 'Giriş Yap' (true) mı yoksa 'Kayıt Ol' (false) sekmesinde olduğunu takip eden durum bayrağı.
     private var isLoginMode = true
 
     override fun onCreateView(
@@ -145,10 +134,7 @@ class AuthFragment : Fragment() {
         }
     }
 
-    /**
-     * Firebase ile kullanıcı girişi gerçekleştirir.
-     */
-    // JÜRİ / HOCA NOTU: Giriş formunu doğrular ve FirebaseManager.login() üzerinden kimlik + dondurulmuş hesap + rol ('admin'/'user') kontrolü yapar.
+    // Giriş formunu doğrular ve FirebaseManager
     private fun performLogin(email: String, password: String) {
         var hasError = false
 
@@ -198,11 +184,7 @@ class AuthFragment : Fragment() {
         }
     }
 
-    /**
-     * Firebase ile yeni kullanıcı kaydı oluşturur.
-     * Ad Soyad alanının girilmesini zorunlu kılar.
-     */
-    // JÜRİ / HOCA NOTU: Kayıt formunda Ad Soyad, E-posta ve en az 6 karakterli Şifre doğrulamasını yapıp FirebaseManager.register() ile Auth + Firestore kaydı oluşturur.
+    // Kayıt formunda Ad Soyad, E-posta ve en az 6 karakterli Şifre doğrulamasını yapıp FirebaseManager
     private fun performRegister(name: String, email: String, password: String) {
         var hasError = false
 
@@ -263,10 +245,7 @@ class AuthFragment : Fragment() {
         }
     }
 
-    /**
-     * Firebase Auth İngilizce hata mesajlarını kullanıcı dostu Türkçe açıklamalara çevirir.
-     */
-    // JÜRİ / HOCA NOTU: Firebase Auth'tan dönen teknik İngilizce istisna mesajlarını (invalid-credential, already in use, network vb.) kullanıcı dostu Türkçe açıklamalara çevirir.
+    // Firebase Auth'tan dönen teknik İngilizce istisna mesajlarını (invalid-credential, already in use, network vb.) kullanıcı dostu Türkçe açıklamalara çevirir.
     private fun translateAuthError(error: Throwable): String {
         val raw = error.localizedMessage ?: error.message ?: ""
         return when {
@@ -299,10 +278,7 @@ class AuthFragment : Fragment() {
         }
     }
 
-    /**
-     * Giriş ve Kayıt moduna göre UI bileşenlerinin görünürlük ve metinlerini günceller.
-     */
-    // JÜRİ / HOCA NOTU: TabLayout seçimi ile Ad Soyad alanının görünürlüğü, ana buton yazısı ve 'Şifremi Unuttum' bağlantısını çift yönlü senkronize eder.
+    // TabLayout seçimi ile Ad Soyad alanının görünürlüğü, ana buton yazısı ve 'Şifremi Unuttum' bağlantısını çift yönlü senkronize eder.
     private fun updateModeUI() {
         // Hata mesajlarını temizle
         binding.tilName.error = null
@@ -328,9 +304,7 @@ class AuthFragment : Fragment() {
         }
     }
 
-    /**
-     * İşlem esnasında buton ve yükleme göstergesini yönetir.
-     */
+    // İşlem esnasında buton ve yükleme göstergesini yönetir.
     private fun setLoading(isLoading: Boolean) {
         binding.pbAuth.visibility = if (isLoading) View.VISIBLE else View.GONE
         binding.btnLogin.isEnabled = !isLoading

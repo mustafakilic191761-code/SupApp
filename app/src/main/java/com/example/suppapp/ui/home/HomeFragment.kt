@@ -26,21 +26,10 @@ import com.example.suppapp.databinding.FragmentHomeBinding
 import com.google.android.material.chip.Chip
 import java.util.Locale
 
-/**
- * Uygulamanın vitrin (ana sayfa) ekranını yöneten Fragment sınıfı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Türkçe Karakter Duyarsız Çoklu Alan Arama ('normalizeTurkish'):
- *    Kullanıcı "cikolata", "çikolata", "fistik", "gainer", "kreatin" veya marka/aroma/açıklama
- *    yazdığında Türkçe-İngilizce karakter farkı gözetmeksizin tüm ürünleri canlı bulur.
- * 2. Çok Kriterli Filtreleme (Kategori + Marka + Fiyat Aralığı + Stok Durumu):
- *    Kategori çipleri, marka seçimi, fiyat aralığı ve stok durumu filtreleri eşzamanlı çalışır.
- * 3. Dinamik Sıralama (Sort): Popülerlik, Fiyat Artan, Fiyat Azalan, İsim A-Z ve İsim Z-A sıralamaları.
- * 4. Görünüm Değiştirme (Grid 2 Sütun <-> Liste 1 Sütun): 'GridLayoutManager.spanCount' canlı değiştirilir.
- */
+// Ana vitrin, arama, sıralama ve filtreleme ekranı
 class HomeFragment : Fragment() {
 
-    // JÜRİ / HOCA NOTU: ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
+    // ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private lateinit var productAdapter: ProductAdapter
@@ -105,10 +94,7 @@ class HomeFragment : Fragment() {
         filterProducts()
     }
 
-    /**
-     * Toolbar sağ köşesine "Tazele / Yenile" ikonu ekler ve tıklama olayını bağlar.
-     */
-    // JÜRİ / HOCA NOTU: Toolbar sağ köşesine 'Yenile' (ic_menu_rotate) menü ikonu ekler; tıklandığında kategorileri ve vitrin listesini anında tazeler.
+    // Toolbar sağ köşesine 'Yenile' (ic_menu_rotate) menü ikonu ekler
     private fun setupToolbar() {
         binding.toolbar.menu.clear()
         val refreshItem = binding.toolbar.menu.add(0, MENU_ID_REFRESH, 0, "Yenile")
@@ -132,7 +118,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    // JÜRİ / HOCA NOTU: Başka bir ekrandan (örn. Admin panelinden yeni ürün ekleyip) vitrine dönüldüğünde liste otomatik tazelenir.
+    // Başka bir ekrandan (örn. Admin panelinden yeni ürün ekleyip) vitrine dönüldüğünde liste otomatik tazelenir.
     override fun onResume() {
         super.onResume()
         // Admin panelinden yeni ürün eklendiğinde veya güncellendiğinde vitrini anında tazele
@@ -140,7 +126,7 @@ class HomeFragment : Fragment() {
         filterProducts()
     }
 
-    // JÜRİ / HOCA NOTU: RecyclerView için GridLayoutManager (2 sütun Grid / 1 sütun Liste) ve 12 elemanlı görünüm önbelleği kurar; tıklanan ürünün ID'si Bundle ile Detay ekranına aktarılır.
+    // RecyclerView için GridLayoutManager (2 sütun Grid / 1 sütun Liste) ve 12 elemanlı görünüm önbelleği kurar
     private fun setupRecyclerView() {
         productAdapter = ProductAdapter { product ->
             val bundle = Bundle().apply {
@@ -156,10 +142,7 @@ class HomeFragment : Fragment() {
         binding.rvProducts.adapter = productAdapter
     }
 
-    /**
-     * MockData üzerindeki kategori isimlerini okuyarak dinamik Chip bileşenleri üretir.
-     * Çip sayısı zaten mevcut kategorilerle aynıysa yeniden çizim yapmayarak kasma/titremeyi önler.
-     */
+    // MockData üzerindeki kategori isimlerini okuyarak dinamik Chip bileşenleri üretir.
     private fun setupCategories(forceRebuild: Boolean = false) {
         val categories = MockData.categories
         if (!forceRebuild && binding.cgCategories.childCount == categories.size) {
@@ -186,10 +169,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    /**
-     * Arama kutusuna (EditText) yazılan metni 180ms debounce ile süzerek akıcı UI performansı sağlar.
-     */
-    // JÜRİ / HOCA NOTU: Arama çubuğuna hızlı harf girildiğinde her tuşta ana thread'i yormamak için 180ms gecikmeli (debounce) Handler/Runnable mekanizması kullanılır.
+    // Arama çubuğuna hızlı harf girildiğinde her tuşta ana thread'i yormamak için 180ms gecikmeli (debounce) Handler/Runnable mekanizması kullanılır.
     private fun setupSearch() {
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -215,10 +195,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    /**
-     * Sırala, Filtrele ve Liste/Grid görünüm değiştirme butonlarını yapılandırır.
-     */
-    // JÜRİ / HOCA NOTU: Sırala (5 seçenekli AlertDialog), Filtrele (Marka/Fiyat/Stok diyaloğu) ve Grid<->Liste görünüm değiştirme (spanCount 2 <-> 1) kontrol çubuğunu bağlar.
+    // Sırala (5 seçenekli AlertDialog), Filtrele (Marka/Fiyat/Stok diyaloğu) ve Grid<->Liste görünüm değiştirme (spanCount 2 <-> 1) kontrol çubuğunu bağlar.
     private fun setupControlBar() {
         // 1. SIRALA BUTONU
         binding.btnSort.setOnClickListener {
@@ -260,9 +237,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    /**
-     * Marka, Fiyat Aralığı ve Stok Durumu filtreleme penceresini açar.
-     */
+    // Marka, Fiyat Aralığı ve Stok Durumu filtreleme penceresini açar.
     private fun showFilterDialog() {
         val ctx = requireContext()
         val allBrands = listOf("Tüm Markalar") + MockData.products
@@ -353,11 +328,7 @@ class HomeFragment : Fragment() {
         filterProducts(shouldScrollToTop = true)
     }
 
-    /**
-     * Türkçe karakterleri normalize ederek ("Çikolata" == "cikolata", "Fıstık" == "fistik")
-     * hatasız ve esnek metin araması sağlar.
-     */
-    // JÜRİ / HOCA NOTU: Türkçe karakterleri (İ/ı->i, Ş/ş->s, Ç/ç->c, Ğ/ğ->g, Ü/ü->u, Ö/ö->o) normalize ederek kullanıcı 'cikolata' yazsa bile 'Çikolata' ürünlerini bulmasını sağlar.
+    // Türkçe karakterleri (İ/ı->i, Ş/ş->s, Ç/ç->c, Ğ/ğ->g, Ü/ü->u, Ö/ö->o) normalize ederek kullanıcı 'cikolata' yazsa bile 'Çikolata' ürünlerini bulmasını sağlar.
     private fun normalizeTurkish(input: String): String {
         return input
             .lowercase(Locale.forLanguageTag("tr-TR"))
@@ -371,11 +342,7 @@ class HomeFragment : Fragment() {
             .trim()
     }
 
-    /**
-     * Kategori, Türkçe karakter duyarsız arama, marka, fiyat aralığı, stok durumu ve
-     * seçilen sıralama kriterini birlikte uygulayarak süzülen listeyi Adapter'a iletir.
-     */
-    // JÜRİ / HOCA NOTU: 6 aşamalı filtreleme + sıralama motoru (Kategori + Çok kelimeli Türkçe arama + Marka + Fiyat Aralığı + Stok + Sıralama); submitList(result.toList()) ile DiffUtil'i kesin tetikler.
+    // 6 aşamalı filtreleme + sıralama motoru (Kategori + Çok kelimeli Türkçe arama + Marka + Fiyat Aralığı + Stok + Sıralama); submitList(result.toList()) ile DiffUtil'i kesin tetikler.
     private fun filterProducts(shouldScrollToTop: Boolean = false): Int {
         val rawQuery = currentSearchQuery.trim()
         val normalizedQuery = normalizeTurkish(rawQuery)

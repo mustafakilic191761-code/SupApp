@@ -11,9 +11,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Wave 15 Admin/User Ayrı Giriş Rolleri ve Katalog Boyut-Fiyat-Görsel Senkronizasyon Birim Testleri.
- */
+// Kullanıcı rolleri, giriş ve katalog birim testleri
 class AuthAndCatalogRoleTest {
 
     @Test
@@ -87,8 +85,8 @@ class AuthAndCatalogRoleTest {
     @Test
     fun mockData_updateProduct_updatesDescriptionAndSaleStatus() {
         val testProduct = Product(
-            id = "test_wave17_desc",
-            name = "Test Wave 17 Ürünü",
+            id = "test_urun_desc",
+            name = "Test Ürünü",
             brand = "SuppApp",
             category = "Protein",
             totalPrice = 1500.0,
@@ -98,8 +96,8 @@ class AuthAndCatalogRoleTest {
         MockData.addCustomProduct(testProduct)
 
         val updated = MockData.updateProduct(
-            productId = "test_wave17_desc",
-            newName = "Güncellenmiş Wave 17 Ürünü",
+            productId = "test_urun_desc",
+            newName = "Güncellenmiş Test Ürünü",
             newPrice = 1750.0,
             newStock = 0,
             newImageUrl = testProduct.imageUrl,
@@ -108,13 +106,13 @@ class AuthAndCatalogRoleTest {
         )
 
         assertNotNull(updated)
-        assertEquals("Güncellenmiş Wave 17 Ürünü", updated?.name)
+        assertEquals("Güncellenmiş Test Ürünü", updated?.name)
         assertEquals("Admin tarafından güncellenmiş yeni açıklama metni.", updated?.description)
         assertEquals(1750.0, updated?.totalPrice ?: 0.0, 0.01)
         assertTrue(updated?.tag?.contains("Kapalı", ignoreCase = true) == true)
         assertTrue(updated?.tag?.contains("Tükendi", ignoreCase = true) == true)
 
-        MockData.removeProduct("test_wave17_desc")
+        MockData.removeProduct("test_urun_desc")
     }
 
     @Test

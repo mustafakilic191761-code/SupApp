@@ -19,21 +19,10 @@ import com.example.suppapp.data.model.Order
 import com.example.suppapp.data.model.User
 import com.example.suppapp.databinding.FragmentAdminOrderUserBinding
 
-/**
- * Yönetici (Admin) panelinde Cloud Firestore 'orders' koleksiyonundaki siparişleri
- * ve 'users' koleksiyonundaki 10+ kayıtlı kullanıcıyı canlı görüntüleme, onaylama,
- * güncelleme, dondurma/aktifleştirme ve silme Fragment'ı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK (Şartname Madde 2.2.1 & 2.4):
- * 1. Otomatik Veri Tohumlama & Listeleme: 'seedInitialDataIfNeeded' ile en az 10 kullanıcı ve 5 sipariş
- *    bulut veritabanında hazır tutulur.
- * 2. Canlı Sipariş Onaylama: "Onayla" butonu Firestore 'orders/{id}' belgesini "Onaylandı" yapar.
- * 3. Canlı Kullanıcı Yönetimi (Görüntüleme / Güncelleme / Dondurma / Silme):
- *    Admin tüm kullanıcıların hesaplarını dondurabilir/aktifleştirebilir, adını güncelleyebilir veya silebilir.
- */
+// Admin sipariş onaylama ve kullanıcı yönetimi ekranı
 class AdminOrderUserFragment : Fragment() {
 
-    // JÜRİ / HOCA NOTU: ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
+    // ViewBinding nesnesi; onDestroyView'da null yapılarak bellek sızıntısı önlenir.
     private var _binding: FragmentAdminOrderUserBinding? = null
     private val binding get() = _binding!!
 
@@ -45,11 +34,11 @@ class AdminOrderUserFragment : Fragment() {
         return binding.root
     }
 
-    // JÜRİ / HOCA NOTU: Ekran açıldığında en az 10 kullanıcı ve 5 siparişin Firestore'da hazır olduğundan emin olup (seedInitialDataIfNeeded) canlı listeleri çeker.
+    // Ekran açıldığında en az 10 kullanıcı ve 5 siparişin Firestore'da hazır olduğundan emin olup (seedInitialDataIfNeeded) canlı listeleri çeker.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // JÜRİ / HOCA NOTU: Üst çubuktaki geri butonuna tıklandığında Jetpack Navigation ile bir önceki Admin ekranına döner.
+        // Üst çubuktaki geri butonuna tıklandığında Jetpack Navigation ile bir önceki Admin ekranına döner.
         binding.toolbarOrders.setNavigationOnClickListener {
             findNavController().navigateUp()
         }
@@ -63,18 +52,14 @@ class AdminOrderUserFragment : Fragment() {
         }
     }
 
-    /**
-     * Siparişleri ve kullanıcıları Firestore üzerinden eşzamanlı çeker.
-     */
+    // Siparişleri ve kullanıcıları Firestore üzerinden eşzamanlı çeker.
     private fun loadData() {
         binding.pbAdminLoading.visibility = View.VISIBLE
         loadOrders()
         loadUsers()
     }
 
-    /**
-     * Firestore 'orders' koleksiyonundaki siparişleri çeker ve UI'a dinamik kartlar olarak ekler.
-     */
+    // Firestore 'orders' koleksiyonundaki siparişleri çeker ve UI'a dinamik kartlar olarak ekler.
     private fun loadOrders() {
         FirebaseManager.getOrders { result ->
             if (_binding == null) return@getOrders
@@ -95,10 +80,7 @@ class AdminOrderUserFragment : Fragment() {
         }
     }
 
-    /**
-     * Sipariş listesini `ll_orders_container` içine kart olarak basar.
-     */
-    // JÜRİ / HOCA NOTU: Her sipariş için item_admin_order.xml kartını şişirir; bekleyen siparişlerde 'Onayla' butonu FirebaseManager.approveOrder() ile durumu canlı 'Onaylandı' yapar.
+    // Her sipariş için item_admin_order.xml kartını şişirir
     private fun populateOrders(orders: List<Order>) {
         binding.llOrdersContainer.removeAllViews()
 
@@ -170,9 +152,7 @@ class AdminOrderUserFragment : Fragment() {
         }
     }
 
-    /**
-     * Firestore 'users' koleksiyonundaki kayıtlı kullanıcıları çeker ve listeler.
-     */
+    // Firestore 'users' koleksiyonundaki kayıtlı kullanıcıları çeker ve listeler.
     private fun loadUsers() {
         FirebaseManager.getUsers { result ->
             if (_binding == null) return@getUsers
@@ -192,10 +172,7 @@ class AdminOrderUserFragment : Fragment() {
         }
     }
 
-    /**
-     * Kullanıcı listesini `ll_users_container` içine yönetim butonlarıyla ekler.
-     */
-    // JÜRİ / HOCA NOTU: Şartname Madde 2.2.1 gereği tüm kayıtlı kullanıcıları (10+ kullanıcı) listeler; her satırda Dondur/Aktifleştir, Ad/E-posta Güncelle ve Sil CRUD butonlarını bağlar.
+    // tüm kayıtlı kullanıcıları (10+ kullanıcı) listeler
     private fun populateUsers(users: List<User>) {
         binding.llUsersContainer.removeAllViews()
 

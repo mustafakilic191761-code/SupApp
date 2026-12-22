@@ -3,24 +3,9 @@ package com.example.suppapp.data.catalog
 import com.example.suppapp.data.Product
 import com.example.suppapp.data.ProductVariant
 
-/**
- * Kreatin Kategorisi Kataloğu (ID: 12–16 & 100–105 | 11 Ürün).
- *
- * JÜRİ / HOCA NOTU (MODÜLER TEMİZ MİMARİ):
- * - Neden Ayrı Dosya?: Her kategori bağımsız bir Kotlin Singleton ('object') dosyasında tutularak
- *   'MockData.kt' içinde birleştirilir; yeni bir marka/ürün eklendiğinde diğer kategoriler etkilenmez.
- * - Kapsanan 11 Ürün: Saf 200 Mesh mikronize kreatinler, Alman patentli Creapure® serileri ve
- *   aromalandırılmış kreatinler (Proteinocean, Hardline, Bigjoy, HIQ, Optimum, Supplementler.com, Kingsize).
- * - Varyant × Aroma Görsel Eşleme Mantığı: Her gramaj (120g, 250g, 300g, 500g, 1000g) kendi gerçek
- *   kutu fotoğrafına sahiptir. Aromasız saf kreatinlerde 'flavors = listOf("Aromasız")' tanımlanarak
- *   detay ekranında gereksiz aroma seçici otomatik gizlenir; aromalılarda her aroma kendi görseliyle eşlenir.
- */
+// Kreatin kategorisi ürünleri
 object CreatineCatalog {
     val items: List<Product> = listOf(
-        // =========================================================================
-        // MEVCUT ÜRÜNLER (ID 12 - 16)
-        // =========================================================================
-
         Product(
             id = 12,
             name = "Proteinocean Creatine Monohydrate",
@@ -225,10 +210,6 @@ object CreatineCatalog {
                 )
             )
         ),
-
-        // =========================================================================
-        // YENİ EKLENEN ÜRÜNLER (ID 100 - 105)
-        // =========================================================================
 
         Product(
             id = 100,

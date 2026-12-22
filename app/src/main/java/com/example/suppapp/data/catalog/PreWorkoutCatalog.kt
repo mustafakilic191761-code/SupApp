@@ -3,18 +3,7 @@ package com.example.suppapp.data.catalog
 import com.example.suppapp.data.Product
 import com.example.suppapp.data.ProductVariant
 
-/**
- * Pre-Workout (Antrenman Öncesi) Kategorisi Kataloğu (ID: 200–207 | 8 Ürün).
- *
- * JÜRİ / HOCA NOTU (MODÜLER TEMİZ MİMARİ):
- * - Neden Ayrı Dosya?: Kategori bazlı dosya ayrımı (Separation of Concerns) ile veri bakımı kolaylaştırılmış
- *   ve her kategorinin kendi ID aralığına (Pre-Workout: 200–299) sahip olması garanti altına alınmıştır.
- * - Kapsanan 8 Ürün: Proteinocean Supreme, HIQ Smash Pro, Bigjoy Predator, Hardline Nox 2 vb.
- *   kafein, beta-alanin, sitrülin ve arjinin içerikli yüksek performanslı antrenman öncesi takviyeler.
- * - Varyant × Aroma Görsel Eşleme Mantığı: Her aroma (Tiger Blood, Yeşil Elma, Limonata, Tropical Punch,
- *   Freezy Cola vb.) hem kendi ambalaj fotoğrafıyla ('flavorImages') hem de 'FlavorThemeHelper' üzerinden
- *   uyumlu renk ve 'AromaBackdropDrawable' stüdyo arka planıyla dinamik olarak eşleşir.
- */
+// Pre-Workout kategorisi ürünleri
 object PreWorkoutCatalog {
     val items: List<Product> = listOf(
         Product(

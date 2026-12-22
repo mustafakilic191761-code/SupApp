@@ -5,28 +5,13 @@ import android.graphics.Color
 import coil.size.Size
 import coil.transform.Transformation
 
-/**
- * Ürün görsellerindeki düz stüdyo beyazı (#FFFFFF) arka planı yalnızca dış kenarlardan başlayarak
- * hızlı primitive IntArray BFS (flood-fill) algoritması ile şeffaflaştıran (dekupe eden) Coil Transformation.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Sıfır Maliyetli Hızlı Çıkış (0ms Early-Exit):
- *    - Görüntünün 4 köşesi şeffafsa (Proteinocean / Bigjoy .webp), bitmap'e hiç dokunmadan doğrudan döner.
- *    - Görüntünün 4 köşesi renkli/stüdyo fonluysa (HIQ aromalı kreatinlerin kendi meyveli arka planı),
- *      orijinal HIQ stüdyo arka planını korumak için hiçbir işlem yapmadan doğrudan döner.
- * 2. İç Beyaz Yazıların %100 Korunması:
- *    - Yalnızca resmin dış kenarlarından ulaşılabilen kesintisiz beyaz arka plan pikselleri temizlenir.
- *      Kutunun üzerindeki beyaz logolar ve yazılar ("WHEY", "ON", "ZÜBER") tamamen korunur.
- * 3. Yumuşak Anti-Alias Kenar Geçişi:
- *    - 232..244 RGB aralığındaki sınır piksellerine kademeli saydamlık (alpha feathering) uygulanarak
- *      kutu çevresinde tırtıklı beyaz hale oluşması engellenir.
- */
+// Düz beyaz arka planı şeffaflaştıran Coil dönüşümü
 class WhiteBackgroundRemoverTransformation : Transformation {
 
-    // JÜRİ / HOCA NOTU: Coil bu anahtarı kullanarak dekupe edilmiş görseli bellek/disk önbelleğinde saklar; aynı ürün tekrar çizilirken BFS tekrar çalışmaz.
+    // Coil bu anahtarı kullanarak dekupe edilmiş görseli bellek/disk önbelleğinde saklar
     override val cacheKey: String = CACHE_KEY
 
-    // JÜRİ / HOCA NOTU: Coil tarafından arka plan thread'inde çağrılır; 4 köşe düz beyaz değilse 0ms'de erken çıkış yapar, beyazsa dış kenarlardan primitive IntArray BFS ile sadece dış fonu şeffaflaştırır.
+    // Coil tarafından arka plan thread'inde çağrılır
     override suspend fun transform(input: Bitmap, size: Size): Bitmap {
         val w = input.width
         val h = input.height
@@ -139,7 +124,7 @@ class WhiteBackgroundRemoverTransformation : Transformation {
         return output
     }
 
-    // JÜRİ / HOCA NOTU: BFS komşu pikseli değerlendirir; saf beyazsa kuyruğa ekler, 234..244 sınır tonundaysa yumuşak alpha (anti-alias) verip kutu içine girmeden durur.
+    // BFS komşu pikseli değerlendirir
     private fun processNeighbor(
         pixels: IntArray,
         visited: BooleanArray,

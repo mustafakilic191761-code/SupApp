@@ -11,17 +11,7 @@ import com.example.suppapp.data.api.CurrencyRepository
 import com.example.suppapp.data.firebase.FirebaseManager
 import com.example.suppapp.databinding.FragmentCartBinding
 
-/**
- * Kullanıcının sepetindeki ürünleri listelediği, adedini düzenlediği ve siparişi tamamladığı Fragment.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Dinamik Toplam Tutar Hesabı: 'updateUI' metodu içerisinde Kotlin 'sumOf' yüksek seviyeli fonksiyonu kullanılarak:
- *    Toplam = sumOf { it.selectedPrice * it.quantity } formülüyle sepetteki genel toplam tutar anlık hesaplanır.
- * 2. Boş Sepet Görünümü (Empty State): Sepet boşaldığında RecyclerView ve Alt Ödeme Barı gizlenir,
- *    kullanıcıya "Sepetiniz Boş" uyarısı gösterilir.
- * 3. Adet Azaltma Mantığı: Ürün adedi 1 iken eksi (-) butonuna basılırsa ürün sepetten tamamen silinir.
- * 4. Sipariş Tamamlama: Sipariş Ver butonuna basıldığında MockData.cartItems temizlenir ve onay mesajı verilir.
- */
+// Sepet listeleme, adet düzenleme ve sipariş oluşturma ekranı
 class CartFragment : Fragment() {
 
     private var _binding: FragmentCartBinding? = null
@@ -87,9 +77,7 @@ class CartFragment : Fragment() {
         }
     }
 
-    /**
-     * CartAdapter'ı artırma, azaltma ve silme aksiyonları ile birlikte başlatır.
-     */
+    // Sepet adaptörünü kurar
     private fun setupRecyclerView() {
         cartAdapter = CartAdapter(
             onIncrease = { cartItem ->
@@ -115,9 +103,7 @@ class CartFragment : Fragment() {
         binding.rvCart.adapter = cartAdapter
     }
 
-    /**
-     * Sepetin son durumuna göre listeyi, boş sepet uyarısını ve genel toplam tutarı güncelleyen kritik metod.
-     */
+    // Sepet listesini ve toplam tutarı günceller
     private fun updateUI() {
         // ListAdapter'a yeni listenin kopyasını göndererek DiffUtil tetiklenmesini sağlıyoruz
         cartAdapter.submitList(MockData.cartItems.toList())

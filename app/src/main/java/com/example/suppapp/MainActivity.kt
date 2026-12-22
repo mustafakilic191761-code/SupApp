@@ -9,17 +9,7 @@ import androidx.navigation.ui.setupWithNavController
 import com.example.suppapp.data.firebase.FirebaseManager
 import com.example.suppapp.databinding.ActivityMainBinding
 
-/**
- * Uygulamanın ana konteynırı olan Single-Activity mimarisine sahip MainActivity sınıfı.
- *
- * JÜRİ NOTU / KRİTİK MANTIK:
- * 1. Aydınlık Tema Zorlaması: 'AppCompatDelegate.MODE_NIGHT_NO' ile tüm cihazlarda tutarlı,
- *    ferah ve yüksek okunabilirlikli aydınlık arayüz garanti altına alınır.
- * 2. Otomatik Firestore Tohumlama: Uygulama açılışında 'FirebaseManager.seedInitialDataIfNeeded()'
- *    çağrılarak Cloud Firestore'da en az 10 kullanıcı ve 5 örnek siparişin hazır bulunması sağlanır.
- * 3. Single-Activity Mimarisi & Rol Tabanlı Alt Menü: Jetpack Navigation ile 8 ekran yönetilir,
- *    Admin sekmesi yalnızca 'admin' rolündeki kullanıcıda görünür olur.
- */
+// Tek Activity mimarisi ve alt menü yönetimi
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -67,9 +57,7 @@ class MainActivity : AppCompatActivity() {
         updateAdminMenuVisibility()
     }
 
-    /**
-     * Firebase'den aktif kullanıcının rolünü sorgulayarak Admin sekmesinin görünürlüğünü günceller.
-     */
+    // Admin sekmesinin görünürlüğünü kullanıcı rolüne göre günceller
     fun updateAdminMenuVisibility() {
         FirebaseManager.getCurrentUserRole { role ->
             val isAdmin = role.equals("admin", ignoreCase = true)

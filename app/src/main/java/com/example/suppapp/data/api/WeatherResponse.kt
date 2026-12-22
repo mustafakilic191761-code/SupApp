@@ -2,9 +2,7 @@ package com.example.suppapp.data.api
 
 import com.google.gson.annotations.SerializedName
 
-/**
- * Open-Meteo REST Web API Anlık Hava Durumu Veri Modeli.
- */
+// Anlık hava durumu modeli
 data class CurrentWeather(
     @SerializedName("temperature") val temperature: Double = 19.5,
     @SerializedName("windspeed") val windspeed: Double = 0.0,
@@ -13,9 +11,7 @@ data class CurrentWeather(
     @SerializedName("time") val time: String = ""
 )
 
-/**
- * Open-Meteo REST Web API ('https://api.open-meteo.com/v1/forecast?current_weather=true') Yanıt Sınıfı.
- */
+// Open-Meteo API yanıt modeli
 data class WeatherResponse(
     @SerializedName("latitude") val latitude: Double = 0.0,
     @SerializedName("longitude") val longitude: Double = 0.0,
